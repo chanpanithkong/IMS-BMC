@@ -1,0 +1,5590 @@
+{
+ "meta": {
+  "source": "SRS.md",
+  "doc_id": "ICTBMC-IMS-SRS-2026-001",
+  "system_name": "Installment Management System",
+  "acronym": "IMS",
+  "organisation": "ICT BMC"
+ },
+ "modules": [
+  {
+   "code": "ORG",
+   "name": "Tenant, branch and staff administration",
+   "summary": {
+    "Phase": "1",
+    "Depends on": "-",
+    "Type": "lead: Owner"
+   }
+  },
+  {
+   "code": "CUS",
+   "name": "Customer and guarantor records",
+   "summary": {
+    "Phase": "1",
+    "Depends on": "ORG",
+    "Type": "lead: Sales officer"
+   }
+  },
+  {
+   "code": "SKU",
+   "name": "Products, assets and reservations",
+   "summary": {
+    "Phase": "1",
+    "Depends on": "ORG",
+    "Type": "lead: Inventory officer"
+   }
+  },
+  {
+   "code": "PLN",
+   "name": "Plan design and quotation",
+   "summary": {
+    "Phase": "1",
+    "Depends on": "SKU",
+    "Type": "lead: Finance manager"
+   }
+  },
+  {
+   "code": "APP",
+   "name": "Applications and decisions",
+   "summary": {
+    "Phase": "1",
+    "Depends on": "CUS, PLN, SKU",
+    "Type": "lead: Credit reviewer"
+   }
+  },
+  {
+   "code": "CTR",
+   "name": "Agreements, deposits and delivery",
+   "summary": {
+    "Phase": "1",
+    "Depends on": "APP",
+    "Type": "lead: Branch manager"
+   }
+  },
+  {
+   "code": "SCH",
+   "name": "Installment schedule engine",
+   "summary": {
+    "Phase": "1",
+    "Depends on": "CTR",
+    "Type": "lead: Finance manager"
+   }
+  },
+  {
+   "code": "PAY",
+   "name": "Cash and Bakong KHQR collection",
+   "summary": {
+    "Phase": "1",
+    "Depends on": "CTR, SCH, FIN",
+    "Type": "lead: Cashier"
+   }
+  },
+  {
+   "code": "ALC",
+   "name": "Payment allocation and adjustments",
+   "summary": {
+    "Phase": "1",
+    "Depends on": "PAY",
+    "Type": "lead: Accountant"
+   }
+  },
+  {
+   "code": "ARR",
+   "name": "Overdue monitoring and charges",
+   "summary": {
+    "Phase": "1",
+    "Depends on": "SCH, ALC",
+    "Type": "lead: Collections lead"
+   }
+  },
+  {
+   "code": "COL",
+   "name": "Collections and respectful communication",
+   "summary": {
+    "Phase": "2",
+    "Depends on": "ARR",
+    "Type": "lead: Collector"
+   }
+  },
+  {
+   "code": "SET",
+   "name": "Early payoff and closure",
+   "summary": {
+    "Phase": "2",
+    "Depends on": "ALC",
+    "Type": "lead: Finance manager"
+   }
+  },
+  {
+   "code": "AMD",
+   "name": "Rescheduling, returns and loss review",
+   "summary": {
+    "Phase": "2",
+    "Depends on": "SCH",
+    "Type": "lead: Credit reviewer"
+   }
+  },
+  {
+   "code": "FIN",
+   "name": "Cash control and settlement",
+   "summary": {
+    "Phase": "1",
+    "Depends on": "ORG",
+    "Type": "lead: Accountant"
+   }
+  },
+  {
+   "code": "WEB",
+   "name": "Customer portal and Telegram",
+   "summary": {
+    "Phase": "2",
+    "Depends on": "CUS, PAY",
+    "Type": "lead: Customer"
+   }
+  },
+  {
+   "code": "OPS",
+   "name": "Reporting, audit and resilience",
+   "summary": {
+    "Phase": "1",
+    "Depends on": "all",
+    "Type": "lead: Administrator"
+   }
+  }
+ ],
+ "prefix_to_module": {},
+ "roles": [
+  {
+   "code": "ORG",
+   "name": "",
+   "description": ""
+  },
+  {
+   "code": "CUS",
+   "name": "",
+   "description": ""
+  },
+  {
+   "code": "SKU",
+   "name": "",
+   "description": ""
+  },
+  {
+   "code": "PLN",
+   "name": "",
+   "description": ""
+  },
+  {
+   "code": "APP",
+   "name": "",
+   "description": ""
+  },
+  {
+   "code": "CTR",
+   "name": "",
+   "description": ""
+  },
+  {
+   "code": "SCH",
+   "name": "",
+   "description": ""
+  },
+  {
+   "code": "PAY",
+   "name": "",
+   "description": ""
+  },
+  {
+   "code": "ALC",
+   "name": "",
+   "description": ""
+  },
+  {
+   "code": "ARR",
+   "name": "",
+   "description": ""
+  },
+  {
+   "code": "COL",
+   "name": "",
+   "description": ""
+  },
+  {
+   "code": "SET",
+   "name": "",
+   "description": ""
+  },
+  {
+   "code": "AMD",
+   "name": "",
+   "description": ""
+  },
+  {
+   "code": "FIN",
+   "name": "",
+   "description": ""
+  },
+  {
+   "code": "WEB",
+   "name": "",
+   "description": ""
+  },
+  {
+   "code": "OPS",
+   "name": "",
+   "description": ""
+  }
+ ],
+ "rbac_matrix": {},
+ "records": {
+  "other": [
+   {
+    "Reviewer": "Retail owner",
+    "Required decision": "Branches, goods, payment channels and limits",
+    "Status": "Pending",
+    "_heading": "4. Approvals"
+   },
+   {
+    "Reviewer": "Cambodian legal adviser",
+    "Required decision": "Permitted product structure, licensing, disclosures, enforceability, contact and retention rules",
+    "Status": "Pending",
+    "_heading": "4. Approvals"
+   },
+   {
+    "Reviewer": "Finance lead",
+    "Required decision": "Allocation order, charge basis, accounting treatment, concessions and settlement",
+    "Status": "Pending",
+    "_heading": "4. Approvals"
+   },
+   {
+    "Reviewer": "Security lead",
+    "Required decision": "Customer evidence, role conflicts, recovery and export controls",
+    "Status": "Pending",
+    "_heading": "4. Approvals"
+   },
+   {
+    "Reviewer": "QA lead",
+    "Required decision": "Parallel calculations, race tests and reconciliation evidence",
+    "Status": "Pending",
+    "_heading": "4. Approvals"
+   },
+   {
+    "ID": "FR-001",
+    "Function": "Onboarding",
+    "Required behavior": "The system shall activate a merchant workspace only after verifying its owner and billing identity.",
+    "Acceptance check": "Replaying the invitation creates one owner membership.",
+    "_heading": "7.1 Tenant, branch and staff administration"
+   },
+   {
+    "ID": "FR-002",
+    "Function": "Branch register",
+    "Required behavior": "The system shall maintain bilingual names, address, contact, operating hours and unique branch code.",
+    "Acceptance check": "PP01 cannot repeat within one tenant but may exist at another.",
+    "_heading": "7.1 Tenant, branch and staff administration"
+   },
+   {
+    "ID": "FR-003",
+    "Function": "Merchant accounts",
+    "Required behavior": "The system shall version the approved beneficiary per branch and currency with separate approval.",
+    "Acceptance check": "Changing the beneficiary disables new intents until reviewed.",
+    "_heading": "7.1 Tenant, branch and staff administration"
+   },
+   {
+    "ID": "FR-004",
+    "Function": "Operator scope",
+    "Required behavior": "The system shall limit each user to assigned branches and effective role dates.",
+    "Acceptance check": "A PP01 cashier receives no SR01 portfolio data.",
+    "_heading": "7.1 Tenant, branch and staff administration"
+   },
+   {
+    "ID": "FR-005",
+    "Function": "Duty separation",
+    "Required behavior": "The system shall prevent an employee from approving their own application or reversal through another account.",
+    "Acceptance check": "Matching employee identities block approval.",
+    "_heading": "7.1 Tenant, branch and staff administration"
+   },
+   {
+    "ID": "FR-006",
+    "Function": "Terminal access",
+    "Required behavior": "The system shall pair one device to one active cash desk and require named sessions.",
+    "Acceptance check": "A transfer to another desk revokes the previous pairing.",
+    "_heading": "7.1 Tenant, branch and staff administration"
+   },
+   {
+    "ID": "FR-007",
+    "Function": "Branch suspension",
+    "Required behavior": "The system shall stop new sales while allowing authorized repayment, statements and dispute handling.",
+    "Acceptance check": "A suspended selling branch cannot open a new application.",
+    "_heading": "7.1 Tenant, branch and staff administration"
+   },
+   {
+    "ID": "FR-008",
+    "Function": "Offboarding",
+    "Required behavior": "The system shall end grants, revoke sessions and reassign unresolved cases with audit history.",
+    "Acceptance check": "The next request after revocation is denied.",
+    "_heading": "7.1 Tenant, branch and staff administration"
+   },
+   {
+    "ID": "FR-009",
+    "Function": "Registration",
+    "Required behavior": "The system shall assign a tenant-local customer number and preserve Khmer and Latin names separately.",
+    "Acceptance check": "A search by either approved spelling returns one customer.",
+    "_heading": "7.2 Customer and guarantor records"
+   },
+   {
+    "ID": "FR-010",
+    "Function": "Contact verification",
+    "Required behavior": "The system shall verify the selected channel and record its date, purpose and consent status.",
+    "Acceptance check": "An unverified replacement number cannot receive account links.",
+    "_heading": "7.2 Customer and guarantor records"
+   },
+   {
+    "ID": "FR-011",
+    "Function": "Duplicate check",
+    "Required behavior": "The system shall flag exact protected identifier matches for review without automatically merging profiles.",
+    "Acceptance check": "A shared family phone cannot merge two customers.",
+    "_heading": "7.2 Customer and guarantor records"
+   },
+   {
+    "ID": "FR-012",
+    "Function": "Identity evidence",
+    "Required behavior": "The system shall accept approved document types through a private quarantine and review workflow.",
+    "Acceptance check": "An unreadable file prevents verified status.",
+    "_heading": "7.2 Customer and guarantor records"
+   },
+   {
+    "ID": "FR-013",
+    "Function": "Privacy controls",
+    "Required behavior": "The system shall mask identifiers by default and record purpose for each authorized reveal.",
+    "Acceptance check": "The cashier view shows only the last four identifier characters.",
+    "_heading": "7.2 Customer and guarantor records"
+   },
+   {
+    "ID": "FR-014",
+    "Function": "Guarantor linkage",
+    "Required behavior": "The system shall capture a separate verified identity and explicit agreement scope when a plan requires a guarantor.",
+    "Acceptance check": "An emergency contact is never automatically designated a guarantor.",
+    "_heading": "7.2 Customer and guarantor records"
+   },
+   {
+    "ID": "FR-015",
+    "Function": "Profile changes",
+    "Required behavior": "The system shall preserve previous reviewed details and require renewed verification after sensitive edits.",
+    "Acceptance check": "A corrected identifier invalidates pending approval but preserves signed documents.",
+    "_heading": "7.2 Customer and guarantor records"
+   },
+   {
+    "ID": "FR-016",
+    "Function": "Customer history",
+    "Required behavior": "The system shall display authorized agreements, payment history and unresolved disputes across permitted branches.",
+    "Acceptance check": "A closed contract remains readable without exposing another household.",
+    "_heading": "7.2 Customer and guarantor records"
+   },
+   {
+    "ID": "FR-017",
+    "Function": "Catalogue",
+    "Required behavior": "The system shall maintain category, unit, warranty term and branch availability.",
+    "Acceptance check": "An inactive model cannot enter a new quote.",
+    "_heading": "7.3 Products, assets and reservations"
+   },
+   {
+    "ID": "FR-018",
+    "Function": "Serial tracking",
+    "Required behavior": "The system shall enforce unique normalized serial numbers for tracked goods.",
+    "Acceptance check": "The same serial cannot back two active agreements.",
+    "_heading": "7.3 Products, assets and reservations"
+   },
+   {
+    "ID": "FR-019",
+    "Function": "Cash price",
+    "Required behavior": "The system shall retain the effective cash selling price and approved discount separately.",
+    "Acceptance check": "USD 1050 less 50 yields a cash basis of 1000.",
+    "_heading": "7.3 Products, assets and reservations"
+   },
+   {
+    "ID": "FR-020",
+    "Function": "Inventory check",
+    "Required behavior": "The system shall exclude damaged, held or delivered units from new reservations.",
+    "Acceptance check": "Of five units with two held and one damaged only two remain available.",
+    "_heading": "7.3 Products, assets and reservations"
+   },
+   {
+    "ID": "FR-021",
+    "Function": "Exclusive hold",
+    "Required behavior": "The system shall lock the serial before reserving it for a pending agreement.",
+    "Acceptance check": "Two simultaneous requests for the last device yield one hold.",
+    "_heading": "7.3 Products, assets and reservations"
+   },
+   {
+    "ID": "FR-022",
+    "Function": "Hold expiry",
+    "Required behavior": "The system shall release an unused quote reservation after 30 minutes unless extended by an authorized decision.",
+    "Acceptance check": "A cleanup retry never releases a contracted unit.",
+    "_heading": "7.3 Products, assets and reservations"
+   },
+   {
+    "ID": "FR-023",
+    "Function": "Substitution",
+    "Required behavior": "The system shall require a new customer-confirmed quote after a model or price change.",
+    "Acceptance check": "Replacing the device invalidates the prior approval digest.",
+    "_heading": "7.3 Products, assets and reservations"
+   },
+   {
+    "ID": "FR-024",
+    "Function": "Handover evidence",
+    "Required behavior": "The system shall preserve the exact serial, condition, branch and recipient acknowledgment at delivery.",
+    "Acceptance check": "The invoice and handover show the same device identifier.",
+    "_heading": "7.3 Products, assets and reservations"
+   },
+   {
+    "ID": "FR-025",
+    "Function": "Plan lifecycle",
+    "Required behavior": "The system shall require separate review of each plan version and effective interval before sales use.",
+    "Acceptance check": "A draft revision cannot replace an active approved version.",
+    "_heading": "7.4 Plan design and quotation"
+   },
+   {
+    "ID": "FR-026",
+    "Function": "Currency",
+    "Required behavior": "The system shall restrict a contract to one currency using USD cents or whole KHR.",
+    "Acceptance check": "KHR 1000.50 fails and USD 10.25 passes.",
+    "_heading": "7.4 Plan design and quotation"
+   },
+   {
+    "ID": "FR-027",
+    "Function": "Down payment",
+    "Required behavior": "The system shall validate configured minimum deposit against net cash price and display the shortfall.",
+    "Acceptance check": "At a 20 percent minimum on 1000 a deposit of 150 is short by 50.",
+    "_heading": "7.4 Plan design and quotation"
+   },
+   {
+    "ID": "FR-028",
+    "Function": "Tenor",
+    "Required behavior": "The system shall offer only approved term counts and payment frequencies.",
+    "Acceptance check": "A 13-month request against a 3, 6 or 12 month plan fails.",
+    "_heading": "7.4 Plan design and quotation"
+   },
+   {
+    "ID": "FR-029",
+    "Function": "Calculation method",
+    "Required behavior": "The system shall separate zero-charge, flat-term and reducing-balance plans with explicit rate units.",
+    "Acceptance check": "A total-term percentage cannot be interpreted as a monthly rate.",
+    "_heading": "7.4 Plan design and quotation"
+   },
+   {
+    "ID": "FR-030",
+    "Function": "Disclosure",
+    "Required behavior": "The system shall show cash price, deposit, financed amount, charge, fees, payment dates and total payable together.",
+    "Acceptance check": "The sum of all scheduled amounts plus deposit equals disclosed total.",
+    "_heading": "7.4 Plan design and quotation"
+   },
+   {
+    "ID": "FR-031",
+    "Function": "Quote lifetime",
+    "Required behavior": "The system shall expire an unsigned price quote after the configured deadline and require a refreshed comparison.",
+    "Acceptance check": "An expired quote cannot become a signed contract.",
+    "_heading": "7.4 Plan design and quotation"
+   },
+   {
+    "ID": "FR-032",
+    "Function": "Comparison",
+    "Required behavior": "The system shall compare up to three eligible plans in the same currency against a common basket.",
+    "Acceptance check": "The lowest installment is not labeled cheapest unless its total also qualifies.",
+    "_heading": "7.4 Plan design and quotation"
+   },
+   {
+    "ID": "FR-033",
+    "Function": "Submission",
+    "Required behavior": "The system shall require a verified customer, current quote, mandatory documents and applicable guarantor evidence.",
+    "Acceptance check": "Missing evidence returns a precise task list without submission.",
+    "_heading": "7.5 Applications and decisions"
+   },
+   {
+    "ID": "FR-034",
+    "Function": "Affordability worksheet",
+    "Required behavior": "The system shall display declared income, commitments and proposed installment separately with source dates.",
+    "Acceptance check": "Income 500 less commitments 150 and proposed 100 leaves 250 before other expenses.",
+    "_heading": "7.5 Applications and decisions"
+   },
+   {
+    "ID": "FR-035",
+    "Function": "Exposure",
+    "Required behavior": "The system shall aggregate open principal and pending approved commitments within the authorized tenant scope.",
+    "Acceptance check": "Existing 300 plus proposed 800 shows 1100 in one currency.",
+    "_heading": "7.5 Applications and decisions"
+   },
+   {
+    "ID": "FR-036",
+    "Function": "Manual review",
+    "Required behavior": "The system shall route decisions to authorized human reviewers and record their stated reasons.",
+    "Acceptance check": "A missing field produces a review task rather than automatic rejection.",
+    "_heading": "7.5 Applications and decisions"
+   },
+   {
+    "ID": "FR-037",
+    "Function": "Approval authority",
+    "Required behavior": "The system shall escalate requests exceeding the active reviewer limit.",
+    "Acceptance check": "At a limit of 1000 a request for 1001 needs a higher authority.",
+    "_heading": "7.5 Applications and decisions"
+   },
+   {
+    "ID": "FR-038",
+    "Function": "Request changes",
+    "Required behavior": "The system shall return incomplete applications with private notes separated from customer-facing corrections.",
+    "Acceptance check": "The portal never exposes internal case notes.",
+    "_heading": "7.5 Applications and decisions"
+   },
+   {
+    "ID": "FR-039",
+    "Function": "Revision binding",
+    "Required behavior": "The system shall invalidate authorization if principal, rate, tenor, deposit, asset or signatory changes.",
+    "Acceptance check": "Changing six periods to twelve requires renewed approval.",
+    "_heading": "7.5 Applications and decisions"
+   },
+   {
+    "ID": "FR-040",
+    "Function": "Decision history",
+    "Required behavior": "The system shall retain prior outcomes, evidence references and reviewer identity when a case is appealed.",
+    "Acceptance check": "An appeal creates a linked decision without editing the original.",
+    "_heading": "7.5 Applications and decisions"
+   },
+   {
+    "ID": "FR-041",
+    "Function": "Contract issue",
+    "Required behavior": "The system shall generate one immutable agreement number from an approved current application.",
+    "Acceptance check": "Two simultaneous issue attempts return one reference.",
+    "_heading": "7.6 Agreements, deposits and delivery"
+   },
+   {
+    "ID": "FR-042",
+    "Function": "Document preview",
+    "Required behavior": "The system shall render the approved bilingual template with fee schedule and asset references.",
+    "Acceptance check": "A required blank field blocks signing.",
+    "_heading": "7.6 Agreements, deposits and delivery"
+   },
+   {
+    "ID": "FR-043",
+    "Function": "Acceptance",
+    "Required behavior": "The system shall bind the reviewed document digest and signatory evidence to the approved version.",
+    "Acceptance check": "Changing the rendered amount invalidates acceptance.",
+    "_heading": "7.6 Agreements, deposits and delivery"
+   },
+   {
+    "ID": "FR-044",
+    "Function": "Deposit receipt",
+    "Required behavior": "The system shall collect verified deposit funds once and classify them separately from installment repayments.",
+    "Acceptance check": "A USD 200 deposit against 1000 leaves financed principal 800.",
+    "_heading": "7.6 Agreements, deposits and delivery"
+   },
+   {
+    "ID": "FR-045",
+    "Function": "Activation gate",
+    "Required behavior": "The system shall require signed terms, required deposits, valid approval and an assigned asset before delivery.",
+    "Acceptance check": "A pending KHQR never authorizes handover.",
+    "_heading": "7.6 Agreements, deposits and delivery"
+   },
+   {
+    "ID": "FR-046",
+    "Function": "Delivery",
+    "Required behavior": "The system shall atomically record receipt of goods, consume the reservation and activate the schedule.",
+    "Acceptance check": "Replaying delivery creates no second receivable or stock issue.",
+    "_heading": "7.6 Agreements, deposits and delivery"
+   },
+   {
+    "ID": "FR-047",
+    "Function": "Pre-delivery cancellation",
+    "Required behavior": "The system shall release the asset and open a deposit resolution case under the accepted terms.",
+    "Acceptance check": "A cancelled agreement with paid deposit cannot close without documented disposition.",
+    "_heading": "7.6 Agreements, deposits and delivery"
+   },
+   {
+    "ID": "FR-048",
+    "Function": "Customer copy",
+    "Required behavior": "The system shall provide a private agreement PDF, schedule and deposit receipt to the verified customer.",
+    "Acceptance check": "A different customer cannot retrieve any of the files.",
+    "_heading": "7.6 Agreements, deposits and delivery"
+   },
+   {
+    "ID": "FR-049",
+    "Function": "Principal",
+    "Required behavior": "The system shall derive financed principal from approved net cash price less applied deposit.",
+    "Acceptance check": "1000 less 200 yields 800 without adding the deposit to future dues.",
+    "_heading": "7.7 Installment schedule engine"
+   },
+   {
+    "ID": "FR-050",
+    "Function": "Zero-charge split",
+    "Required behavior": "The system shall allocate equal rounded principal across the term and settle residual units on the last row.",
+    "Acceptance check": "USD 100 across three dates gives 33.33, 33.33 and 33.34.",
+    "_heading": "7.7 Installment schedule engine"
+   },
+   {
+    "ID": "FR-051",
+    "Function": "Flat term",
+    "Required behavior": "The system shall compute the approved one-time term charge on original principal and allocate it over the term.",
+    "Acceptance check": "800 at an illustrative total-term 6 percent yields 48 and eight dues of 106.",
+    "_heading": "7.7 Installment schedule engine"
+   },
+   {
+    "ID": "FR-052",
+    "Function": "Reducing balance",
+    "Required behavior": "The system shall calculate each period charge from opening principal using the selected periodic rate.",
+    "Acceptance check": "Opening 800 at a sample monthly 1 percent gives first charge 8.",
+    "_heading": "7.7 Installment schedule engine"
+   },
+   {
+    "ID": "FR-053",
+    "Function": "Date anchoring",
+    "Required behavior": "The system shall derive every date from the original anchor and clamp short months without drift.",
+    "Acceptance check": "31 January 2027 continues on 28 February then 31 March.",
+    "_heading": "7.7 Installment schedule engine"
+   },
+   {
+    "ID": "FR-054",
+    "Function": "Holiday rules",
+    "Required behavior": "The system shall apply an approved business-day shift without changing the original date or adding hidden charges.",
+    "Acceptance check": "A moved due date shows both dates and uses the effective date for arrears.",
+    "_heading": "7.7 Installment schedule engine"
+   },
+   {
+    "ID": "FR-055",
+    "Function": "Integrity",
+    "Required behavior": "The system shall reject a schedule unless opening principal equals summed principal components and closing principal is zero.",
+    "Acceptance check": "A one-cent unexplained difference prevents activation.",
+    "_heading": "7.7 Installment schedule engine"
+   },
+   {
+    "ID": "FR-056",
+    "Function": "Version history",
+    "Required behavior": "The system shall freeze activated rows and supersede future unpaid amounts through a signed amendment only.",
+    "Acceptance check": "A revised schedule preserves every prior payment and original due reference.",
+    "_heading": "7.7 Installment schedule engine"
+   },
+   {
+    "ID": "FR-057",
+    "Function": "Cash posting",
+    "Required behavior": "The system shall record tender, applied amount, change, currency and named drawer.",
+    "Acceptance check": "Tendering 110 against 106 produces change 4 and increases cash by 106.",
+    "_heading": "7.8 Cash and Bakong KHQR collection"
+   },
+   {
+    "ID": "FR-058",
+    "Function": "Dynamic KHQR",
+    "Required behavior": "The system shall reserve an indicated amount and issue an expiring five-minute payment request for the approved payee.",
+    "Acceptance check": "Two refreshes return one active reference.",
+    "_heading": "7.8 Cash and Bakong KHQR collection"
+   },
+   {
+    "ID": "FR-059",
+    "Function": "Authentication",
+    "Required behavior": "The system shall validate contracted gateway authentication before treating an event as trusted.",
+    "Acceptance check": "An altered signed amount produces no allocation.",
+    "_heading": "7.8 Cash and Bakong KHQR collection"
+   },
+   {
+    "ID": "FR-060",
+    "Function": "Payment matching",
+    "Required behavior": "The system shall match payee, transaction reference, final status, amount, currency and contract reference.",
+    "Acceptance check": "A KHR confirmation cannot credit a USD intent.",
+    "_heading": "7.8 Cash and Bakong KHQR collection"
+   },
+   {
+    "ID": "FR-061",
+    "Function": "Replay control",
+    "Required behavior": "The system shall deduplicate provider events and financial transaction IDs across webhook and polling paths.",
+    "Acceptance check": "One hundred callbacks and one status poll yield one posted transfer.",
+    "_heading": "7.8 Cash and Bakong KHQR collection"
+   },
+   {
+    "ID": "FR-062",
+    "Function": "Late settlement",
+    "Required behavior": "The system shall separate delayed notification from a genuinely late transfer using authenticated settlement time.",
+    "Acceptance check": "A second real payment enters review instead of producing negative dues.",
+    "_heading": "7.8 Cash and Bakong KHQR collection"
+   },
+   {
+    "ID": "FR-063",
+    "Function": "Receipt issuance",
+    "Required behavior": "The system shall generate a unique bilingual receipt only after posting confirmed funds.",
+    "Acceptance check": "A printer retry produces a COPY with the same number.",
+    "_heading": "7.8 Cash and Bakong KHQR collection"
+   },
+   {
+    "ID": "FR-064",
+    "Function": "Recovery",
+    "Required behavior": "The system shall query unresolved intents before replacement and show an unknown status during timeouts.",
+    "Acceptance check": "A screenshot never marks the contract paid.",
+    "_heading": "7.8 Cash and Bakong KHQR collection"
+   },
+   {
+    "ID": "FR-065",
+    "Function": "Waterfall",
+    "Required behavior": "The system shall apply confirmed funds to the oldest eligible due using the agreement’s approved component order.",
+    "Acceptance check": "Under principal-first pilot terms a 60 payment on 100 principal plus 6 charge leaves 46.",
+    "_heading": "7.9 Payment allocation and adjustments"
+   },
+   {
+    "ID": "FR-066",
+    "Function": "Partial payments",
+    "Required behavior": "The system shall preserve each installment component’s original, paid and open amounts independently.",
+    "Acceptance check": "Paying the remaining 46 closes the row exactly.",
+    "_heading": "7.9 Payment allocation and adjustments"
+   },
+   {
+    "ID": "FR-067",
+    "Function": "Multiple dues",
+    "Required behavior": "The system shall continue across payable rows in effective-date order without duplicate allocation.",
+    "Acceptance check": "A payment of 150 against two due rows of 106 leaves 62 on the second.",
+    "_heading": "7.9 Payment allocation and adjustments"
+   },
+   {
+    "ID": "FR-068",
+    "Function": "Unapplied funds",
+    "Required behavior": "The system shall record excess as customer credit pending explicit disposition when advance allocation is disabled.",
+    "Acceptance check": "A payment of 120 against one payable 106 creates credit 14.",
+    "_heading": "7.9 Payment allocation and adjustments"
+   },
+   {
+    "ID": "FR-069",
+    "Function": "Advance payment",
+    "Required behavior": "The system shall distinguish payment toward future dues from a request to reduce principal early.",
+    "Acceptance check": "Allocating 106 to next month does not silently recalculate the agreement.",
+    "_heading": "7.9 Payment allocation and adjustments"
+   },
+   {
+    "ID": "FR-070",
+    "Function": "Payment correction",
+    "Required behavior": "The system shall reverse linked allocations in one controlled transaction with reason and independent authorization.",
+    "Acceptance check": "Reversing a posted 60 restores the original 106 due once.",
+    "_heading": "7.9 Payment allocation and adjustments"
+   },
+   {
+    "ID": "FR-071",
+    "Function": "Credit refund",
+    "Required behavior": "The system shall limit an approved repayment of unapplied funds to the remaining unreserved credit.",
+    "Acceptance check": "Two concurrent refunds against credit 14 cannot total more than 14.",
+    "_heading": "7.9 Payment allocation and adjustments"
+   },
+   {
+    "ID": "FR-072",
+    "Function": "Control totals",
+    "Required behavior": "The system shall reconcile confirmed funds to allocations, unused credit and returned amounts by currency.",
+    "Acceptance check": "120 received equals 106 applied plus 14 unapplied.",
+    "_heading": "7.9 Payment allocation and adjustments"
+   },
+   {
+    "ID": "FR-073",
+    "Function": "Overdue detection",
+    "Required behavior": "The system shall mark a positive outstanding due overdue at local midnight following its effective due date.",
+    "Acceptance check": "An unpaid 10 January due is one day past due on 11 January.",
+    "_heading": "7.10 Overdue monitoring and charges"
+   },
+   {
+    "ID": "FR-074",
+    "Function": "Aging",
+    "Required behavior": "The system shall assign a contract to one bucket using its oldest unpaid effective due.",
+    "Acceptance check": "At 31 days it moves from 1–30 to 31–60 without counting the contract twice.",
+    "_heading": "7.10 Overdue monitoring and charges"
+   },
+   {
+    "ID": "FR-075",
+    "Function": "Grace interval",
+    "Required behavior": "The system shall keep overdue aging distinct from the permitted fee start date.",
+    "Acceptance check": "A three-day grace covers days one to three without a fee.",
+    "_heading": "7.10 Overdue monitoring and charges"
+   },
+   {
+    "ID": "FR-076",
+    "Function": "Fee controls",
+    "Required behavior": "The system shall disable late charges unless an authorized reviewed contract rule is enabled.",
+    "Acceptance check": "An unconfigured branch generates zero penalty entries.",
+    "_heading": "7.10 Overdue monitoring and charges"
+   },
+   {
+    "ID": "FR-077",
+    "Function": "Assessment",
+    "Required behavior": "The system shall apply an authorized noncompounding assessment once per due and eligible period subject to caps.",
+    "Acceptance check": "Running the same job twice produces one assessment and no fee on fee.",
+    "_heading": "7.10 Overdue monitoring and charges"
+   },
+   {
+    "ID": "FR-078",
+    "Function": "Waiver",
+    "Required behavior": "The system shall require a reason and different approver for a fee waiver.",
+    "Acceptance check": "Waiving a charge does not alter principal or historical due dates.",
+    "_heading": "7.10 Overdue monitoring and charges"
+   },
+   {
+    "ID": "FR-079",
+    "Function": "Recalculation",
+    "Required behavior": "The system shall recompute delinquency on confirmed payments, corrections and schedule changes.",
+    "Acceptance check": "Settling the oldest row moves aging to the next unpaid row.",
+    "_heading": "7.10 Overdue monitoring and charges"
+   },
+   {
+    "ID": "FR-080",
+    "Function": "Pause",
+    "Required behavior": "The system shall suspend automated charge processing on disputed amounts pending case review.",
+    "Acceptance check": "A frozen component accrues no automatic charge during pause.",
+    "_heading": "7.10 Overdue monitoring and charges"
+   },
+   {
+    "ID": "FR-081",
+    "Function": "Work queue",
+    "Required behavior": "The system shall assign cases to authorized collectors by branch, payable status and next action.",
+    "Acceptance check": "A collector cannot open another branch’s restricted cases.",
+    "_heading": "7.11 Collections and respectful communication"
+   },
+   {
+    "ID": "FR-082",
+    "Function": "Reminder cadence",
+    "Required behavior": "The system shall schedule configurable notices three days before due, on due date and after missed payment.",
+    "Acceptance check": "A newly activated agreement skips already elapsed reminders.",
+    "_heading": "7.11 Collections and respectful communication"
+   },
+   {
+    "ID": "FR-083",
+    "Function": "Contact boundaries",
+    "Required behavior": "The system shall send through verified, permitted channels within approved local hours and daily frequency limits.",
+    "Acceptance check": "Two scheduled jobs for one recipient respect the one-per-day pilot rule.",
+    "_heading": "7.11 Collections and respectful communication"
+   },
+   {
+    "ID": "FR-084",
+    "Function": "Privacy",
+    "Required behavior": "The system shall exclude debt details and guarantor information from device notifications and group messages.",
+    "Acceptance check": "A Telegram lock screen shows a generic private account notice.",
+    "_heading": "7.11 Collections and respectful communication"
+   },
+   {
+    "ID": "FR-085",
+    "Function": "Promises",
+    "Required behavior": "The system shall record amount, expected date, supporting note and outcome without changing the contract schedule.",
+    "Acceptance check": "An unfulfilled promise creates review work without moving the original due date.",
+    "_heading": "7.11 Collections and respectful communication"
+   },
+   {
+    "ID": "FR-086",
+    "Function": "Disputes",
+    "Required behavior": "The system shall route contested amounts to an independent reviewer and suppress related automated outreach.",
+    "Acceptance check": "A queued message is cancelled before sending when a dispute opens.",
+    "_heading": "7.11 Collections and respectful communication"
+   },
+   {
+    "ID": "FR-087",
+    "Function": "Hardship requests",
+    "Required behavior": "The system shall record a voluntary assistance request and assign review without automatic adverse action.",
+    "Acceptance check": "A proposed accommodation does not edit existing dues until approved.",
+    "_heading": "7.11 Collections and respectful communication"
+   },
+   {
+    "ID": "FR-088",
+    "Function": "Closure",
+    "Required behavior": "The system shall stop outstanding collection tasks after verified resolution and preserve contact history.",
+    "Acceptance check": "A settled account receives no next-day overdue reminder.",
+    "_heading": "7.11 Collections and respectful communication"
+   },
+   {
+    "ID": "FR-089",
+    "Function": "Payoff preview",
+    "Required behavior": "The system shall show outstanding principal, earned unpaid charges, approved adjustments and available credits separately.",
+    "Acceptance check": "A quote displays every component contributing to its total.",
+    "_heading": "7.12 Early payoff and closure"
+   },
+   {
+    "ID": "FR-090",
+    "Function": "Unearned charges",
+    "Required behavior": "The system shall apply the approved early-settlement treatment without double subtraction.",
+    "Acceptance check": "An 848 future obligation with 48 fully rebated leaves 800 before other adjustments.",
+    "_heading": "7.12 Early payoff and closure"
+   },
+   {
+    "ID": "FR-091",
+    "Function": "Quote expiry",
+    "Required behavior": "The system shall bind the quote to an as-of date, contract revision and ledger watermark.",
+    "Acceptance check": "An intervening payment invalidates the old quote.",
+    "_heading": "7.12 Early payoff and closure"
+   },
+   {
+    "ID": "FR-092",
+    "Function": "Payoff settlement",
+    "Required behavior": "The system shall require verified funds and zero unexplained residual before closing all remaining dues.",
+    "Acceptance check": "A short payment of one cent leaves the agreement open.",
+    "_heading": "7.12 Early payoff and closure"
+   },
+   {
+    "ID": "FR-093",
+    "Function": "Pending review",
+    "Required behavior": "The system shall prevent closure while a financial dispute, unconfirmed transfer or unresolved credit remains.",
+    "Acceptance check": "An unused 14 credit requires disposition before clearance.",
+    "_heading": "7.12 Early payoff and closure"
+   },
+   {
+    "ID": "FR-094",
+    "Function": "Clearance letter",
+    "Required behavior": "The system shall issue an immutable certificate with paid date, agreement number and verified balance.",
+    "Acceptance check": "A reprint retains its original issue reference.",
+    "_heading": "7.12 Early payoff and closure"
+   },
+   {
+    "ID": "FR-095",
+    "Function": "Release tracking",
+    "Required behavior": "The system shall record any required document release and recipient acknowledgment as a separate controlled action.",
+    "Acceptance check": "Financial closure does not fabricate a transfer of ownership.",
+    "_heading": "7.12 Early payoff and closure"
+   },
+   {
+    "ID": "FR-096",
+    "Function": "Reopening",
+    "Required behavior": "The system shall route a later confirmed reversal against a closed agreement to reviewed correction.",
+    "Acceptance check": "An unauthorized user cannot reopen a paid contract.",
+    "_heading": "7.12 Early payoff and closure"
+   },
+   {
+    "ID": "FR-097",
+    "Function": "Reschedule request",
+    "Required behavior": "The system shall capture the requested change, effective date, reasons and supporting documents.",
+    "Acceptance check": "A request alone changes no posted obligation.",
+    "_heading": "7.13 Rescheduling, returns and loss review"
+   },
+   {
+    "ID": "FR-098",
+    "Function": "Balance snapshot",
+    "Required behavior": "The system shall exclude previously settled principal from the proposed replacement schedule.",
+    "Acceptance check": "Principal 800 after 300 principal paid leaves 500 to reschedule.",
+    "_heading": "7.13 Rescheduling, returns and loss review"
+   },
+   {
+    "ID": "FR-099",
+    "Function": "Comparison",
+    "Required behavior": "The system shall display old and new dates, remaining totals, fees and customer impact before approval.",
+    "Acceptance check": "Any added charge appears separately and cannot be silently capitalized.",
+    "_heading": "7.13 Rescheduling, returns and loss review"
+   },
+   {
+    "ID": "FR-100",
+    "Function": "Consent",
+    "Required behavior": "The system shall require independent authorization and a recorded acceptance of the exact revised document.",
+    "Acceptance check": "Changing a due date after signing invalidates approval.",
+    "_heading": "7.13 Rescheduling, returns and loss review"
+   },
+   {
+    "ID": "FR-101",
+    "Function": "Atomic replacement",
+    "Required behavior": "The system shall supersede open future rows and activate replacements in the same transaction.",
+    "Acceptance check": "A simulated failure leaves the original schedule intact.",
+    "_heading": "7.13 Rescheduling, returns and loss review"
+   },
+   {
+    "ID": "FR-102",
+    "Function": "Returned assets",
+    "Required behavior": "The system shall record voluntary return condition, custody and review without automatically clearing debt.",
+    "Acceptance check": "A returned device remains unavailable for resale until reviewed.",
+    "_heading": "7.13 Rescheduling, returns and loss review"
+   },
+   {
+    "ID": "FR-103",
+    "Function": "Settlement adjustment",
+    "Required behavior": "The system shall apply approved return value through a linked adjustment with customer-visible calculation.",
+    "Acceptance check": "A 200 approved credit against 500 eligible principal leaves 300.",
+    "_heading": "7.13 Rescheduling, returns and loss review"
+   },
+   {
+    "ID": "FR-104",
+    "Function": "Loss recognition",
+    "Required behavior": "The system shall separate an approved accounting write-off from contractual forgiveness and prohibit automatic enforcement.",
+    "Acceptance check": "Writing off 300 for reporting never issues a paid certificate.",
+    "_heading": "7.13 Rescheduling, returns and loss review"
+   },
+   {
+    "ID": "FR-105",
+    "Function": "Opening drawer",
+    "Required behavior": "The system shall assign one active cashier and counted float per drawer and currency.",
+    "Acceptance check": "Another user cannot open an already assigned cash drawer.",
+    "_heading": "7.14 Cash control and settlement"
+   },
+   {
+    "ID": "FR-106",
+    "Function": "Cash custody",
+    "Required behavior": "The system shall record confirmed drops, paid-outs and transfers with independent evidence.",
+    "Acceptance check": "A safe transfer decreases drawer balance without affecting customer debt.",
+    "_heading": "7.14 Cash control and settlement"
+   },
+   {
+    "ID": "FR-107",
+    "Function": "Blind close",
+    "Required behavior": "The system shall hide expected cash until denomination counts are submitted.",
+    "Acceptance check": "Opening 50 plus net receipts 106 less a drop of 40 yields 116 expected.",
+    "_heading": "7.14 Cash control and settlement"
+   },
+   {
+    "ID": "FR-108",
+    "Function": "Discrepancy",
+    "Required behavior": "The system shall require an explanation and approval for every nonzero drawer variance.",
+    "Acceptance check": "A count of 115 against 116 produces minus 1.",
+    "_heading": "7.14 Cash control and settlement"
+   },
+   {
+    "ID": "FR-109",
+    "Function": "Bank match",
+    "Required behavior": "The system shall compare gross confirmed payments less provider fees and refunds to deposits by currency.",
+    "Acceptance check": "Gross 106 less 1 fee expects 105 and a 104 deposit flags a shortage of 1.",
+    "_heading": "7.14 Cash control and settlement"
+   },
+   {
+    "ID": "FR-110",
+    "Function": "Posting integrity",
+    "Required behavior": "The system shall require balanced debit and credit amounts for exported journals and unique source references.",
+    "Acceptance check": "A journal out of balance by 0.01 cannot post.",
+    "_heading": "7.14 Cash control and settlement"
+   },
+   {
+    "ID": "FR-111",
+    "Function": "Period close",
+    "Required behavior": "The system shall lock reconciled business dates and record subsequent corrections by linked entry.",
+    "Acceptance check": "Yesterday’s signed closing report remains reproducible.",
+    "_heading": "7.14 Cash control and settlement"
+   },
+   {
+    "ID": "FR-112",
+    "Function": "Portfolio tie-out",
+    "Required behavior": "The system shall compare opening principal plus originations minus principal reductions to closing principal.",
+    "Acceptance check": "Opening 1000 plus 800 new less 300 principal collected leaves 1500.",
+    "_heading": "7.14 Cash control and settlement"
+   },
+   {
+    "ID": "FR-113",
+    "Function": "Activation",
+    "Required behavior": "The system shall link a verified adult to a customer record through a single-use enrollment challenge.",
+    "Acceptance check": "A contract number alone cannot activate an account.",
+    "_heading": "7.15 Customer portal and Telegram"
+   },
+   {
+    "ID": "FR-114",
+    "Function": "Dashboard",
+    "Required behavior": "The system shall display next payment, outstanding principal, contractual balance and unapplied credit separately.",
+    "Acceptance check": "An amount due today cannot be mistaken for a full settlement quote.",
+    "_heading": "7.15 Customer portal and Telegram"
+   },
+   {
+    "ID": "FR-115",
+    "Function": "Schedule view",
+    "Required behavior": "The system shall show original due, effective date, paid amount, status and remaining amount for each installment.",
+    "Acceptance check": "A partially paid row displays both amount received and remaining.",
+    "_heading": "7.15 Customer portal and Telegram"
+   },
+   {
+    "ID": "FR-116",
+    "Function": "Self-service payment",
+    "Required behavior": "The system shall open a server-calculated KHQR intent for a selected authorized amount.",
+    "Acceptance check": "Changing the client-side contract ID cannot open another customer’s intent.",
+    "_heading": "7.15 Customer portal and Telegram"
+   },
+   {
+    "ID": "FR-117",
+    "Function": "Statements",
+    "Required behavior": "The system shall download signed contract copies and receipts through short-lived authorized links.",
+    "Acceptance check": "A copied link fails in a different household’s session.",
+    "_heading": "7.15 Customer portal and Telegram"
+   },
+   {
+    "ID": "FR-118",
+    "Function": "Telegram binding",
+    "Required behavior": "The system shall validate Mini App launch data server-side and require prior verified identity linkage.",
+    "Acceptance check": "Modified launch parameters cannot create a portal session.",
+    "_heading": "7.15 Customer portal and Telegram"
+   },
+   {
+    "ID": "FR-119",
+    "Function": "Preferences",
+    "Required behavior": "The system shall maintain English or Khmer preferences, optional message choices and unlink controls.",
+    "Acceptance check": "Unlinking before job execution prevents Telegram delivery.",
+    "_heading": "7.15 Customer portal and Telegram"
+   },
+   {
+    "ID": "FR-120",
+    "Function": "Support",
+    "Required behavior": "The system shall submit a payment inquiry, correction or payoff request with a trackable case ID.",
+    "Acceptance check": "A customer cannot directly edit the posted ledger.",
+    "_heading": "7.15 Customer portal and Telegram"
+   },
+   {
+    "ID": "FR-121",
+    "Function": "Portfolio reporting",
+    "Required behavior": "The system shall filter signed, delivered, overdue and settled contracts by branch, period and currency.",
+    "Acceptance check": "Draft applications contribute zero outstanding principal.",
+    "_heading": "7.16 Reporting, audit and resilience"
+   },
+   {
+    "ID": "FR-122",
+    "Function": "Collector results",
+    "Required behavior": "The system shall separate promised amounts, actual collections, reversals and disputed balances.",
+    "Acceptance check": "A promise without verified payment contributes zero collected cash.",
+    "_heading": "7.16 Reporting, audit and resilience"
+   },
+   {
+    "ID": "FR-123",
+    "Function": "Export controls",
+    "Required behavior": "The system shall generate scoped CSV and XLSX with reporting cutoff and literal text protection.",
+    "Acceptance check": "A revoked requester cannot fetch an earlier export.",
+    "_heading": "7.16 Reporting, audit and resilience"
+   },
+   {
+    "ID": "FR-124",
+    "Function": "Audit trail",
+    "Required behavior": "The system shall append protected access, financial events, authorization changes and denied attempts to immutable history.",
+    "Acceptance check": "Direct editing of a recorded approval is denied.",
+    "_heading": "7.16 Reporting, audit and resilience"
+   },
+   {
+    "ID": "FR-125",
+    "Function": "Outage behavior",
+    "Required behavior": "The system shall block digital acceptance, settlement and delivery while authoritative state is unavailable.",
+    "Acceptance check": "An offline draft cannot produce a receipt or activate an agreement.",
+    "_heading": "7.16 Reporting, audit and resilience"
+   },
+   {
+    "ID": "FR-126",
+    "Function": "Continuity reconciliation",
+    "Required behavior": "The system shall record approved manual receipts with separate event and posting times and duplicate checks.",
+    "Acceptance check": "A repeated branch and paper number cannot credit an account twice.",
+    "_heading": "7.16 Reporting, audit and resilience"
+   },
+   {
+    "ID": "FR-127",
+    "Function": "Recovery",
+    "Required behavior": "The system shall reconcile provider activity and ledger movements after restoration before enabling affected writes.",
+    "Acceptance check": "A missing bank payment remains flagged until investigated.",
+    "_heading": "7.16 Reporting, audit and resilience"
+   },
+   {
+    "ID": "FR-128",
+    "Function": "Retention and exit",
+    "Required behavior": "The system shall apply approved retention by record class and honor preservation holds before tenant archival.",
+    "Acceptance check": "An unresolved customer credit prevents final closure.",
+    "_heading": "7.16 Reporting, audit and resilience"
+   },
+   {
+    "Rule": "BR-ORG-01",
+    "Control": "Version the approved beneficiary per branch and currency with separate approval",
+    "Verification": "Changing the beneficiary disables new intents until reviewed",
+    "_heading": "8. Business and calculation rules"
+   },
+   {
+    "Rule": "BR-ORG-02",
+    "Control": "Stop new sales while allowing authorized repayment, statements and dispute handling",
+    "Verification": "A suspended selling branch cannot open a new application",
+    "_heading": "8. Business and calculation rules"
+   },
+   {
+    "Rule": "BR-CUS-01",
+    "Control": "Flag exact protected identifier matches for review without automatically merging profiles",
+    "Verification": "A shared family phone cannot merge two customers",
+    "_heading": "8. Business and calculation rules"
+   },
+   {
+    "Rule": "BR-CUS-02",
+    "Control": "Preserve previous reviewed details and require renewed verification after sensitive edits",
+    "Verification": "A corrected identifier invalidates pending approval but preserves signed documents",
+    "_heading": "8. Business and calculation rules"
+   },
+   {
+    "Rule": "BR-SKU-01",
+    "Control": "Retain the effective cash selling price and approved discount separately",
+    "Verification": "USD 1050 less 50 yields a cash basis of 1000",
+    "_heading": "8. Business and calculation rules"
+   },
+   {
+    "Rule": "BR-SKU-02",
+    "Control": "Require a new customer-confirmed quote after a model or price change",
+    "Verification": "Replacing the device invalidates the prior approval digest",
+    "_heading": "8. Business and calculation rules"
+   },
+   {
+    "Rule": "BR-PLN-01",
+    "Control": "Validate configured minimum deposit against net cash price and display the shortfall",
+    "Verification": "At a 20 percent minimum on 1000 a deposit of 150 is short by 50",
+    "_heading": "8. Business and calculation rules"
+   },
+   {
+    "Rule": "BR-PLN-02",
+    "Control": "Expire an unsigned price quote after the configured deadline and require a refreshed comparison",
+    "Verification": "An expired quote cannot become a signed contract",
+    "_heading": "8. Business and calculation rules"
+   },
+   {
+    "Rule": "BR-APP-01",
+    "Control": "Aggregate open principal and pending approved commitments within the authorized tenant scope",
+    "Verification": "Existing 300 plus proposed 800 shows 1100 in one currency",
+    "_heading": "8. Business and calculation rules"
+   },
+   {
+    "Rule": "BR-APP-02",
+    "Control": "Invalidate authorization if principal, rate, tenor, deposit, asset or signatory changes",
+    "Verification": "Changing six periods to twelve requires renewed approval",
+    "_heading": "8. Business and calculation rules"
+   },
+   {
+    "Rule": "BR-CTR-01",
+    "Control": "Bind the reviewed document digest and signatory evidence to the approved version",
+    "Verification": "Changing the rendered amount invalidates acceptance",
+    "_heading": "8. Business and calculation rules"
+   },
+   {
+    "Rule": "BR-CTR-02",
+    "Control": "Release the asset and open a deposit resolution case under the accepted terms",
+    "Verification": "A cancelled agreement with paid deposit cannot close without documented disposition",
+    "_heading": "8. Business and calculation rules"
+   },
+   {
+    "Rule": "BR-SCH-01",
+    "Control": "Compute the approved one-time term charge on original principal and allocate it over the term",
+    "Verification": "800 at an illustrative total-term 6 percent yields 48 and eight dues of 106",
+    "_heading": "8. Business and calculation rules"
+   },
+   {
+    "Rule": "BR-SCH-02",
+    "Control": "Reject a schedule unless opening principal equals summed principal components and closing principal is zero",
+    "Verification": "A one-cent unexplained difference prevents activation",
+    "_heading": "8. Business and calculation rules"
+   },
+   {
+    "Rule": "BR-PAY-01",
+    "Control": "Validate contracted gateway authentication before treating an event as trusted",
+    "Verification": "An altered signed amount produces no allocation",
+    "_heading": "8. Business and calculation rules"
+   },
+   {
+    "Rule": "BR-PAY-02",
+    "Control": "Generate a unique bilingual receipt only after posting confirmed funds",
+    "Verification": "A printer retry produces a COPY with the same number",
+    "_heading": "8. Business and calculation rules"
+   },
+   {
+    "Rule": "BR-ALC-01",
+    "Control": "Continue across payable rows in effective-date order without duplicate allocation",
+    "Verification": "A payment of 150 against two due rows of 106 leaves 62 on the second",
+    "_heading": "8. Business and calculation rules"
+   },
+   {
+    "Rule": "BR-ALC-02",
+    "Control": "Limit an approved repayment of unapplied funds to the remaining unreserved credit",
+    "Verification": "Two concurrent refunds against credit 14 cannot total more than 14",
+    "_heading": "8. Business and calculation rules"
+   },
+   {
+    "Rule": "BR-ARR-01",
+    "Control": "Keep overdue aging distinct from the permitted fee start date",
+    "Verification": "A three-day grace covers days one to three without a fee",
+    "_heading": "8. Business and calculation rules"
+   },
+   {
+    "Rule": "BR-ARR-02",
+    "Control": "Recompute delinquency on confirmed payments, corrections and schedule changes",
+    "Verification": "Settling the oldest row moves aging to the next unpaid row",
+    "_heading": "8. Business and calculation rules"
+   },
+   {
+    "Rule": "BR-COL-01",
+    "Control": "Send through verified, permitted channels within approved local hours and daily frequency limits",
+    "Verification": "Two scheduled jobs for one recipient respect the one-per-day pilot rule",
+    "_heading": "8. Business and calculation rules"
+   },
+   {
+    "Rule": "BR-COL-02",
+    "Control": "Record a voluntary assistance request and assign review without automatic adverse action",
+    "Verification": "A proposed accommodation does not edit existing dues until approved",
+    "_heading": "8. Business and calculation rules"
+   },
+   {
+    "Rule": "BR-SET-01",
+    "Control": "Bind the quote to an as-of date, contract revision and ledger watermark",
+    "Verification": "An intervening payment invalidates the old quote",
+    "_heading": "8. Business and calculation rules"
+   },
+   {
+    "Rule": "BR-SET-02",
+    "Control": "Record any required document release and recipient acknowledgment as a separate controlled action",
+    "Verification": "Financial closure does not fabricate a transfer of ownership",
+    "_heading": "8. Business and calculation rules"
+   },
+   {
+    "Rule": "BR-AMD-01",
+    "Control": "Display old and new dates, remaining totals, fees and customer impact before approval",
+    "Verification": "Any added charge appears separately and cannot be silently capitalized",
+    "_heading": "8. Business and calculation rules"
+   },
+   {
+    "Rule": "BR-AMD-02",
+    "Control": "Apply approved return value through a linked adjustment with customer-visible calculation",
+    "Verification": "A 200 approved credit against 500 eligible principal leaves 300",
+    "_heading": "8. Business and calculation rules"
+   },
+   {
+    "Rule": "BR-FIN-01",
+    "Control": "Hide expected cash until denomination counts are submitted",
+    "Verification": "Opening 50 plus net receipts 106 less a drop of 40 yields 116 expected",
+    "_heading": "8. Business and calculation rules"
+   },
+   {
+    "Rule": "BR-FIN-02",
+    "Control": "Lock reconciled business dates and record subsequent corrections by linked entry",
+    "Verification": "Yesterday’s signed closing report remains reproducible",
+    "_heading": "8. Business and calculation rules"
+   },
+   {
+    "Rule": "BR-WEB-01",
+    "Control": "Show original due, effective date, paid amount, status and remaining amount for each installment",
+    "Verification": "A partially paid row displays both amount received and remaining",
+    "_heading": "8. Business and calculation rules"
+   },
+   {
+    "Rule": "BR-WEB-02",
+    "Control": "Maintain english or khmer preferences, optional message choices and unlink controls",
+    "Verification": "Unlinking before job execution prevents Telegram delivery",
+    "_heading": "8. Business and calculation rules"
+   },
+   {
+    "Rule": "BR-OPS-01",
+    "Control": "Generate scoped csv and xlsx with reporting cutoff and literal text protection",
+    "Verification": "A revoked requester cannot fetch an earlier export",
+    "_heading": "8. Business and calculation rules"
+   },
+   {
+    "Rule": "BR-OPS-02",
+    "Control": "Reconcile provider activity and ledger movements after restoration before enabling affected writes",
+    "Verification": "A missing bank payment remains flagged until investigated",
+    "_heading": "8. Business and calculation rules"
+   },
+   {
+    "Due date": "2027-01-31",
+    "Opening": "800",
+    "Principal": "100",
+    "Charge": "6",
+    "Payment": "106",
+    "Closing": "700",
+    "_heading": "8.2 Worked flat-term schedule"
+   },
+   {
+    "Due date": "2027-02-28",
+    "Opening": "700",
+    "Principal": "100",
+    "Charge": "6",
+    "Payment": "106",
+    "Closing": "600",
+    "_heading": "8.2 Worked flat-term schedule"
+   },
+   {
+    "Due date": "2027-03-31",
+    "Opening": "600",
+    "Principal": "100",
+    "Charge": "6",
+    "Payment": "106",
+    "Closing": "500",
+    "_heading": "8.2 Worked flat-term schedule"
+   },
+   {
+    "Due date": "2027-04-30",
+    "Opening": "500",
+    "Principal": "100",
+    "Charge": "6",
+    "Payment": "106",
+    "Closing": "400",
+    "_heading": "8.2 Worked flat-term schedule"
+   },
+   {
+    "Due date": "2027-05-31",
+    "Opening": "400",
+    "Principal": "100",
+    "Charge": "6",
+    "Payment": "106",
+    "Closing": "300",
+    "_heading": "8.2 Worked flat-term schedule"
+   },
+   {
+    "Due date": "2027-06-30",
+    "Opening": "300",
+    "Principal": "100",
+    "Charge": "6",
+    "Payment": "106",
+    "Closing": "200",
+    "_heading": "8.2 Worked flat-term schedule"
+   },
+   {
+    "Due date": "2027-07-31",
+    "Opening": "200",
+    "Principal": "100",
+    "Charge": "6",
+    "Payment": "106",
+    "Closing": "100",
+    "_heading": "8.2 Worked flat-term schedule"
+   },
+   {
+    "Due date": "2027-08-31",
+    "Opening": "100",
+    "Principal": "100",
+    "Charge": "6",
+    "Payment": "106",
+    "Closing": "0",
+    "_heading": "8.2 Worked flat-term schedule"
+   },
+   {
+    "Period": "1",
+    "Opening": "800",
+    "Principal": "96.55",
+    "Charge": "8.00",
+    "Payment": "104.55",
+    "Closing": "703.45",
+    "_heading": "8.3 Reducing-balance verification"
+   },
+   {
+    "Period": "2",
+    "Opening": "703.45",
+    "Principal": "97.52",
+    "Charge": "7.03",
+    "Payment": "104.55",
+    "Closing": "605.93",
+    "_heading": "8.3 Reducing-balance verification"
+   },
+   {
+    "Period": "3",
+    "Opening": "605.93",
+    "Principal": "98.49",
+    "Charge": "6.06",
+    "Payment": "104.55",
+    "Closing": "507.44",
+    "_heading": "8.3 Reducing-balance verification"
+   },
+   {
+    "Period": "4",
+    "Opening": "507.44",
+    "Principal": "99.48",
+    "Charge": "5.07",
+    "Payment": "104.55",
+    "Closing": "407.96",
+    "_heading": "8.3 Reducing-balance verification"
+   },
+   {
+    "Period": "5",
+    "Opening": "407.96",
+    "Principal": "100.47",
+    "Charge": "4.08",
+    "Payment": "104.55",
+    "Closing": "307.49",
+    "_heading": "8.3 Reducing-balance verification"
+   },
+   {
+    "Period": "6",
+    "Opening": "307.49",
+    "Principal": "101.48",
+    "Charge": "3.07",
+    "Payment": "104.55",
+    "Closing": "206.01",
+    "_heading": "8.3 Reducing-balance verification"
+   },
+   {
+    "Period": "7",
+    "Opening": "206.01",
+    "Principal": "102.49",
+    "Charge": "2.06",
+    "Payment": "104.55",
+    "Closing": "103.52",
+    "_heading": "8.3 Reducing-balance verification"
+   },
+   {
+    "Period": "8",
+    "Opening": "103.52",
+    "Principal": "103.52",
+    "Charge": "1.04",
+    "Payment": "104.56",
+    "Closing": "0.00",
+    "_heading": "8.3 Reducing-balance verification"
+   },
+   {
+    "ID": "NFR-001",
+    "Release threshold": "Customer lookup p95 under 400 ms at 100 reads per second.",
+    "_heading": "9. Non-functional requirements"
+   },
+   {
+    "ID": "NFR-002",
+    "Release threshold": "Generate a 60-row quote in under 500 ms at p95.",
+    "_heading": "9. Non-functional requirements"
+   },
+   {
+    "ID": "NFR-003",
+    "Release threshold": "Post confirmed funds in under one second at p95 at 30 writes per second.",
+    "_heading": "9. Non-functional requirements"
+   },
+   {
+    "ID": "NFR-004",
+    "Release threshold": "Recompute 100000 contract aging records within 15 minutes.",
+    "_heading": "9. Non-functional requirements"
+   },
+   {
+    "ID": "NFR-005",
+    "Release threshold": "Export 50000 ledger lines asynchronously in under two minutes.",
+    "_heading": "9. Non-functional requirements"
+   },
+   {
+    "ID": "NFR-006",
+    "Release threshold": "Zero duplicate allocations across 100 simultaneous callback replays.",
+    "_heading": "9. Non-functional requirements"
+   },
+   {
+    "ID": "NFR-007",
+    "Release threshold": "One successful reservation per exclusive asset in a 100-client race.",
+    "_heading": "9. Non-functional requirements"
+   },
+   {
+    "ID": "NFR-008",
+    "Release threshold": "Monthly availability at least 99.9 percent including maintenance.",
+    "_heading": "9. Non-functional requirements"
+   },
+   {
+    "ID": "NFR-009",
+    "Release threshold": "Restore service within two hours during a quarterly recovery exercise.",
+    "_heading": "9. Non-functional requirements"
+   },
+   {
+    "ID": "NFR-010",
+    "Release threshold": "Limit database recovery point to five minutes and reconcile provider records before reopening.",
+    "_heading": "9. Non-functional requirements"
+   },
+   {
+    "ID": "NFR-011",
+    "Release threshold": "Encrypted daily backups retained for 35 days under the proposed schedule.",
+    "_heading": "9. Non-functional requirements"
+   },
+   {
+    "ID": "NFR-012",
+    "Release threshold": "No lost confirmed allocations after simulated Redis loss.",
+    "_heading": "9. Non-functional requirements"
+   },
+   {
+    "ID": "NFR-013",
+    "Release threshold": "Zero foreign tenant records in API, export, media and worker isolation tests.",
+    "_heading": "9. Non-functional requirements"
+   },
+   {
+    "ID": "NFR-014",
+    "Release threshold": "Staff MFA for approvals, beneficiary changes and refunds.",
+    "_heading": "9. Non-functional requirements"
+   },
+   {
+    "ID": "NFR-015",
+    "Release threshold": "JWT lifetime ten minutes with Secure HttpOnly SameSite=Lax rotating refresh cookies.",
+    "_heading": "9. Non-functional requirements"
+   },
+   {
+    "ID": "NFR-016",
+    "Release threshold": "Lock shared cashier terminals after two minutes of inactivity.",
+    "_heading": "9. Non-functional requirements"
+   },
+   {
+    "ID": "NFR-017",
+    "Release threshold": "Expire signed identity document links within 60 seconds and recheck user grants.",
+    "_heading": "9. Non-functional requirements"
+   },
+   {
+    "ID": "NFR-018",
+    "Release threshold": "Use TLS 1.2 or newer in production and encryption at rest.",
+    "_heading": "9. Non-functional requirements"
+   },
+   {
+    "ID": "NFR-019",
+    "Release threshold": "Throttle after five failed account sign-ins in 15 minutes.",
+    "_heading": "9. Non-functional requirements"
+   },
+   {
+    "ID": "NFR-020",
+    "Release threshold": "No raw personal identifiers or credentials in 200 sampled log events.",
+    "_heading": "9. Non-functional requirements"
+   },
+   {
+    "ID": "NFR-021",
+    "Release threshold": "Protected audit copies reach retention-locked storage within five minutes.",
+    "_heading": "9. Non-functional requirements"
+   },
+   {
+    "ID": "NFR-022",
+    "Release threshold": "No unresolved high or critical security finding at production launch.",
+    "_heading": "9. Non-functional requirements"
+   },
+   {
+    "ID": "NFR-023",
+    "Release threshold": "Exact decimal arithmetic across API, database and statement exports.",
+    "_heading": "9. Non-functional requirements"
+   },
+   {
+    "ID": "NFR-024",
+    "Release threshold": "No unexplained minor-unit difference between active dues and schedule totals.",
+    "_heading": "9. Non-functional requirements"
+   },
+   {
+    "ID": "NFR-025",
+    "Release threshold": "English and Khmer translation coverage for all interface keys.",
+    "_heading": "9. Non-functional requirements"
+   },
+   {
+    "ID": "NFR-026",
+    "Release threshold": "No clipped Khmer marks at 200 percent zoom or on the pilot receipt printer.",
+    "_heading": "9. Non-functional requirements"
+   },
+   {
+    "ID": "NFR-027",
+    "Release threshold": "Complete repayment using keyboard navigation and visible focus.",
+    "_heading": "9. Non-functional requirements"
+   },
+   {
+    "ID": "NFR-028",
+    "Release threshold": "Primary controls at least 44 by 44 CSS pixels on mobile.",
+    "_heading": "9. Non-functional requirements"
+   },
+   {
+    "ID": "NFR-029",
+    "Release threshold": "Support two latest stable versions of Chrome, Edge and Safari at release freeze.",
+    "_heading": "9. Non-functional requirements"
+   },
+   {
+    "ID": "NFR-030",
+    "Release threshold": "Trace identifier on every request and linked worker action.",
+    "_heading": "9. Non-functional requirements"
+   },
+   {
+    "ID": "NFR-031",
+    "Release threshold": "Alert operations on pending payment jobs older than two minutes.",
+    "_heading": "9. Non-functional requirements"
+   },
+   {
+    "ID": "NFR-032",
+    "Release threshold": "Readiness checks database, migration level, Redis and worker heartbeat.",
+    "_heading": "9. Non-functional requirements"
+   },
+   {
+    "ID": "NFR-033",
+    "Release threshold": "Expose liveness independently of gateway availability.",
+    "_heading": "9. Non-functional requirements"
+   },
+   {
+    "ID": "NFR-034",
+    "Release threshold": "Rehearse each schema migration and recovery path on synthetic tenant data.",
+    "_heading": "9. Non-functional requirements"
+   },
+   {
+    "ID": "NFR-035",
+    "Release threshold": "Disable electronic confirmation when authoritative database state is unavailable.",
+    "_heading": "9. Non-functional requirements"
+   },
+   {
+    "Core entity": "branches",
+    "Key attributes": "code, timezone",
+    "Domain": "Tenant, branch and staff administration",
+    "_heading": "10.1 ORG, CUS, SKU, PLN"
+   },
+   {
+    "Core entity": "members",
+    "Key attributes": "user_id, branch_id",
+    "Domain": "Tenant, branch and staff administration",
+    "_heading": "10.1 ORG, CUS, SKU, PLN"
+   },
+   {
+    "Core entity": "grants",
+    "Key attributes": "member_id, role",
+    "Domain": "Tenant, branch and staff administration",
+    "_heading": "10.1 ORG, CUS, SKU, PLN"
+   },
+   {
+    "Core entity": "terminals",
+    "Key attributes": "branch_id, device_ref",
+    "Domain": "Tenant, branch and staff administration",
+    "_heading": "10.1 ORG, CUS, SKU, PLN"
+   },
+   {
+    "Core entity": "customers",
+    "Key attributes": "customer_no, name_km",
+    "Domain": "Customer and guarantor records",
+    "_heading": "10.1 ORG, CUS, SKU, PLN"
+   },
+   {
+    "Core entity": "contacts",
+    "Key attributes": "customer_id, verified_at",
+    "Domain": "Customer and guarantor records",
+    "_heading": "10.1 ORG, CUS, SKU, PLN"
+   },
+   {
+    "Core entity": "documents",
+    "Key attributes": "customer_id, object_key",
+    "Domain": "Customer and guarantor records",
+    "_heading": "10.1 ORG, CUS, SKU, PLN"
+   },
+   {
+    "Core entity": "guarantors",
+    "Key attributes": "application_id, person_id",
+    "Domain": "Customer and guarantor records",
+    "_heading": "10.1 ORG, CUS, SKU, PLN"
+   },
+   {
+    "Core entity": "products",
+    "Key attributes": "sku, name",
+    "Domain": "Products, assets and reservations",
+    "_heading": "10.1 ORG, CUS, SKU, PLN"
+   },
+   {
+    "Core entity": "assets",
+    "Key attributes": "product_id, serial",
+    "Domain": "Products, assets and reservations",
+    "_heading": "10.1 ORG, CUS, SKU, PLN"
+   },
+   {
+    "Core entity": "price_versions",
+    "Key attributes": "product_id, amount",
+    "Domain": "Products, assets and reservations",
+    "_heading": "10.1 ORG, CUS, SKU, PLN"
+   },
+   {
+    "Core entity": "asset_holds",
+    "Key attributes": "asset_id, expires_at",
+    "Domain": "Products, assets and reservations",
+    "_heading": "10.1 ORG, CUS, SKU, PLN"
+   },
+   {
+    "Core entity": "plans",
+    "Key attributes": "code, currency",
+    "Domain": "Plan design and quotation",
+    "_heading": "10.1 ORG, CUS, SKU, PLN"
+   },
+   {
+    "Core entity": "plan_versions",
+    "Key attributes": "plan_id, effective_at",
+    "Domain": "Plan design and quotation",
+    "_heading": "10.1 ORG, CUS, SKU, PLN"
+   },
+   {
+    "Core entity": "quotes",
+    "Key attributes": "version_id, total",
+    "Domain": "Plan design and quotation",
+    "_heading": "10.1 ORG, CUS, SKU, PLN"
+   },
+   {
+    "Core entity": "quote_lines",
+    "Key attributes": "quote_id, qty",
+    "Domain": "Plan design and quotation",
+    "_heading": "10.1 ORG, CUS, SKU, PLN"
+   },
+   {
+    "Core entity": "applications",
+    "Key attributes": "quote_id, status",
+    "Domain": "Applications and decisions",
+    "_heading": "10.2 APP, CTR, SCH, PAY"
+   },
+   {
+    "Core entity": "evidence",
+    "Key attributes": "application_id, kind",
+    "Domain": "Applications and decisions",
+    "_heading": "10.2 APP, CTR, SCH, PAY"
+   },
+   {
+    "Core entity": "reviews",
+    "Key attributes": "application_id, reviewer_id",
+    "Domain": "Applications and decisions",
+    "_heading": "10.2 APP, CTR, SCH, PAY"
+   },
+   {
+    "Core entity": "decisions",
+    "Key attributes": "review_id, outcome",
+    "Domain": "Applications and decisions",
+    "_heading": "10.2 APP, CTR, SCH, PAY"
+   },
+   {
+    "Core entity": "contracts",
+    "Key attributes": "application_id, number",
+    "Domain": "Agreements, deposits and delivery",
+    "_heading": "10.2 APP, CTR, SCH, PAY"
+   },
+   {
+    "Core entity": "signatures",
+    "Key attributes": "contract_id, digest",
+    "Domain": "Agreements, deposits and delivery",
+    "_heading": "10.2 APP, CTR, SCH, PAY"
+   },
+   {
+    "Core entity": "deposits",
+    "Key attributes": "contract_id, payment_id",
+    "Domain": "Agreements, deposits and delivery",
+    "_heading": "10.2 APP, CTR, SCH, PAY"
+   },
+   {
+    "Core entity": "deliveries",
+    "Key attributes": "contract_id, asset_id",
+    "Domain": "Agreements, deposits and delivery",
+    "_heading": "10.2 APP, CTR, SCH, PAY"
+   },
+   {
+    "Core entity": "schedules",
+    "Key attributes": "contract_id, version",
+    "Domain": "Installment schedule engine",
+    "_heading": "10.2 APP, CTR, SCH, PAY"
+   },
+   {
+    "Core entity": "dues",
+    "Key attributes": "schedule_id, due_date",
+    "Domain": "Installment schedule engine",
+    "_heading": "10.2 APP, CTR, SCH, PAY"
+   },
+   {
+    "Core entity": "components",
+    "Key attributes": "due_id, kind",
+    "Domain": "Installment schedule engine",
+    "_heading": "10.2 APP, CTR, SCH, PAY"
+   },
+   {
+    "Core entity": "calendar_days",
+    "Key attributes": "local_date, policy",
+    "Domain": "Installment schedule engine",
+    "_heading": "10.2 APP, CTR, SCH, PAY"
+   },
+   {
+    "Core entity": "payments",
+    "Key attributes": "reference, amount",
+    "Domain": "Cash and Bakong KHQR collection",
+    "_heading": "10.2 APP, CTR, SCH, PAY"
+   },
+   {
+    "Core entity": "intents",
+    "Key attributes": "contract_id, expires_at",
+    "Domain": "Cash and Bakong KHQR collection",
+    "_heading": "10.2 APP, CTR, SCH, PAY"
+   },
+   {
+    "Core entity": "gateway_events",
+    "Key attributes": "provider, event_id",
+    "Domain": "Cash and Bakong KHQR collection",
+    "_heading": "10.2 APP, CTR, SCH, PAY"
+   },
+   {
+    "Core entity": "receipts",
+    "Key attributes": "payment_id, receipt_no",
+    "Domain": "Cash and Bakong KHQR collection",
+    "_heading": "10.2 APP, CTR, SCH, PAY"
+   },
+   {
+    "Core entity": "allocations",
+    "Key attributes": "payment_id, component_id",
+    "Domain": "Payment allocation and adjustments",
+    "_heading": "10.3 ALC, ARR, COL, SET"
+   },
+   {
+    "Core entity": "credits",
+    "Key attributes": "contract_id, remaining",
+    "Domain": "Payment allocation and adjustments",
+    "_heading": "10.3 ALC, ARR, COL, SET"
+   },
+   {
+    "Core entity": "reversals",
+    "Key attributes": "payment_id, reason",
+    "Domain": "Payment allocation and adjustments",
+    "_heading": "10.3 ALC, ARR, COL, SET"
+   },
+   {
+    "Core entity": "adjustments",
+    "Key attributes": "contract_id, approval_id",
+    "Domain": "Payment allocation and adjustments",
+    "_heading": "10.3 ALC, ARR, COL, SET"
+   },
+   {
+    "Core entity": "arrears",
+    "Key attributes": "contract_id, days_past_due",
+    "Domain": "Overdue monitoring and charges",
+    "_heading": "10.3 ALC, ARR, COL, SET"
+   },
+   {
+    "Core entity": "charge_rules",
+    "Key attributes": "plan_id, version",
+    "Domain": "Overdue monitoring and charges",
+    "_heading": "10.3 ALC, ARR, COL, SET"
+   },
+   {
+    "Core entity": "assessments",
+    "Key attributes": "due_id, amount",
+    "Domain": "Overdue monitoring and charges",
+    "_heading": "10.3 ALC, ARR, COL, SET"
+   },
+   {
+    "Core entity": "waivers",
+    "Key attributes": "assessment_id, reason",
+    "Domain": "Overdue monitoring and charges",
+    "_heading": "10.3 ALC, ARR, COL, SET"
+   },
+   {
+    "Core entity": "cases",
+    "Key attributes": "contract_id, assignee_id",
+    "Domain": "Collections and respectful communication",
+    "_heading": "10.3 ALC, ARR, COL, SET"
+   },
+   {
+    "Core entity": "contacts_log",
+    "Key attributes": "case_id, outcome",
+    "Domain": "Collections and respectful communication",
+    "_heading": "10.3 ALC, ARR, COL, SET"
+   },
+   {
+    "Core entity": "promises",
+    "Key attributes": "case_id, promised_on",
+    "Domain": "Collections and respectful communication",
+    "_heading": "10.3 ALC, ARR, COL, SET"
+   },
+   {
+    "Core entity": "messages",
+    "Key attributes": "recipient_id, due_at",
+    "Domain": "Collections and respectful communication",
+    "_heading": "10.3 ALC, ARR, COL, SET"
+   },
+   {
+    "Core entity": "payoff_quotes",
+    "Key attributes": "contract_id, as_of",
+    "Domain": "Early payoff and closure",
+    "_heading": "10.3 ALC, ARR, COL, SET"
+   },
+   {
+    "Core entity": "rebates",
+    "Key attributes": "quote_id, amount",
+    "Domain": "Early payoff and closure",
+    "_heading": "10.3 ALC, ARR, COL, SET"
+   },
+   {
+    "Core entity": "closures",
+    "Key attributes": "contract_id, status",
+    "Domain": "Early payoff and closure",
+    "_heading": "10.3 ALC, ARR, COL, SET"
+   },
+   {
+    "Core entity": "clearances",
+    "Key attributes": "closure_id, document_id",
+    "Domain": "Early payoff and closure",
+    "_heading": "10.3 ALC, ARR, COL, SET"
+   },
+   {
+    "Core entity": "amendments",
+    "Key attributes": "contract_id, reason",
+    "Domain": "Rescheduling, returns and loss review",
+    "_heading": "10.4 AMD, FIN, WEB, OPS"
+   },
+   {
+    "Core entity": "replacement_dues",
+    "Key attributes": "amendment_id, amount",
+    "Domain": "Rescheduling, returns and loss review",
+    "_heading": "10.4 AMD, FIN, WEB, OPS"
+   },
+   {
+    "Core entity": "returns",
+    "Key attributes": "asset_id, condition",
+    "Domain": "Rescheduling, returns and loss review",
+    "_heading": "10.4 AMD, FIN, WEB, OPS"
+   },
+   {
+    "Core entity": "loss_cases",
+    "Key attributes": "contract_id, decision",
+    "Domain": "Rescheduling, returns and loss review",
+    "_heading": "10.4 AMD, FIN, WEB, OPS"
+   },
+   {
+    "Core entity": "shifts",
+    "Key attributes": "cashier_id, terminal_id",
+    "Domain": "Cash control and settlement",
+    "_heading": "10.4 AMD, FIN, WEB, OPS"
+   },
+   {
+    "Core entity": "cash_moves",
+    "Key attributes": "shift_id, amount",
+    "Domain": "Cash control and settlement",
+    "_heading": "10.4 AMD, FIN, WEB, OPS"
+   },
+   {
+    "Core entity": "bank_batches",
+    "Key attributes": "account_id, batch_no",
+    "Domain": "Cash control and settlement",
+    "_heading": "10.4 AMD, FIN, WEB, OPS"
+   },
+   {
+    "Core entity": "ledger_entries",
+    "Key attributes": "journal_id, amount",
+    "Domain": "Cash control and settlement",
+    "_heading": "10.4 AMD, FIN, WEB, OPS"
+   },
+   {
+    "Core entity": "portal_links",
+    "Key attributes": "user_id, customer_id",
+    "Domain": "Customer portal and Telegram",
+    "_heading": "10.4 AMD, FIN, WEB, OPS"
+   },
+   {
+    "Core entity": "bot_links",
+    "Key attributes": "user_id, chat_ref",
+    "Domain": "Customer portal and Telegram",
+    "_heading": "10.4 AMD, FIN, WEB, OPS"
+   },
+   {
+    "Core entity": "downloads",
+    "Key attributes": "customer_id, expires_at",
+    "Domain": "Customer portal and Telegram",
+    "_heading": "10.4 AMD, FIN, WEB, OPS"
+   },
+   {
+    "Core entity": "requests",
+    "Key attributes": "customer_id, type",
+    "Domain": "Customer portal and Telegram",
+    "_heading": "10.4 AMD, FIN, WEB, OPS"
+   },
+   {
+    "Core entity": "report_jobs",
+    "Key attributes": "requester_id, scope",
+    "Domain": "Reporting, audit and resilience",
+    "_heading": "10.4 AMD, FIN, WEB, OPS"
+   },
+   {
+    "Core entity": "audit_events",
+    "Key attributes": "actor_id, action",
+    "Domain": "Reporting, audit and resilience",
+    "_heading": "10.4 AMD, FIN, WEB, OPS"
+   },
+   {
+    "Core entity": "outbox",
+    "Key attributes": "business_key, state",
+    "Domain": "Reporting, audit and resilience",
+    "_heading": "10.4 AMD, FIN, WEB, OPS"
+   },
+   {
+    "Core entity": "recovery_cases",
+    "Key attributes": "incident_id, owner_id",
+    "Domain": "Reporting, audit and resilience",
+    "_heading": "10.4 AMD, FIN, WEB, OPS"
+   },
+   {
+    "Path": "/docs",
+    "Responsibility": "SRS.md, policy decisions, Mermaid diagrams, OpenAPI snapshot and release evidence.",
+    "_heading": "12. Architecture"
+   },
+   {
+    "Path": "/backend",
+    "Responsibility": "Python, FastAPI, SQLAlchemy 2, Pydantic v2, Alembic migrations and ARQ workers.",
+    "_heading": "12. Architecture"
+   },
+   {
+    "Path": "/frontend-admin",
+    "Responsibility": "Next.js App Router, TypeScript, shadcn/ui and Tailwind CSS for owner, reviewer, sales, cashier, collector and finance screens.",
+    "_heading": "12. Architecture"
+   },
+   {
+    "Path": "/frontend-web",
+    "Responsibility": "Next.js mobile account portal, Telegram Mini App, private statements and KHQR checkout.",
+    "_heading": "12. Architecture"
+   },
+   {
+    "Flow": "WF-01",
+    "Expected sequence": "Verify customer → quote → application → independent review → sign → deposit → deliver → activate.",
+    "Recovery": "Stop on changed terms, disputed asset or unconfirmed funds.",
+    "_heading": "13. Operational workflows"
+   },
+   {
+    "Flow": "WF-02",
+    "Expected sequence": "Resolve plan → generate dates → validate totals → disclose → sign snapshot.",
+    "Recovery": "Regenerate and review expired quotes.",
+    "_heading": "13. Operational workflows"
+   },
+   {
+    "Flow": "WF-03",
+    "Expected sequence": "Open drawer → select due → verify tender → allocate → receipt.",
+    "Recovery": "Return change and exclude it from collected revenue.",
+    "_heading": "13. Operational workflows"
+   },
+   {
+    "Flow": "WF-04",
+    "Expected sequence": "Issue KHQR → confirm provider → post once → notify.",
+    "Recovery": "Reconcile ambiguous bank responses before another payment.",
+    "_heading": "13. Operational workflows"
+   },
+   {
+    "Flow": "WF-05",
+    "Expected sequence": "Post partial receipt → retain due residual → continue aging.",
+    "Recovery": "Do not restart aging after partial payment.",
+    "_heading": "13. Operational workflows"
+   },
+   {
+    "Flow": "WF-06",
+    "Expected sequence": "Age open balance → check consent → alert → record response.",
+    "Recovery": "Stop on dispute, payment or expired contact permission.",
+    "_heading": "13. Operational workflows"
+   },
+   {
+    "Flow": "WF-07",
+    "Expected sequence": "Receive hardship request → compare schedules → approve → accept → replace.",
+    "Recovery": "Keep old schedule active until replacement commits.",
+    "_heading": "13. Operational workflows"
+   },
+   {
+    "Flow": "WF-08",
+    "Expected sequence": "Quote payoff → verify snapshot → collect → reconcile → issue clearance.",
+    "Recovery": "Recalculate after intervening activity.",
+    "_heading": "13. Operational workflows"
+   },
+   {
+    "Flow": "WF-09",
+    "Expected sequence": "Identify error → request reversal → approve → compensate allocations → re-age.",
+    "Recovery": "Never delete the original receipt.",
+    "_heading": "13. Operational workflows"
+   },
+   {
+    "Flow": "WF-10",
+    "Expected sequence": "Inspect returned asset → approve valuation → adjust agreement → reconcile residual.",
+    "Recovery": "No automatic debt cancellation.",
+    "_heading": "13. Operational workflows"
+   },
+   {
+    "Flow": "WF-11",
+    "Expected sequence": "Close drawer → count → compare → review variance → sign period.",
+    "Recovery": "Document unresolved items before cutoff.",
+    "_heading": "13. Operational workflows"
+   },
+   {
+    "Flow": "WF-12",
+    "Expected sequence": "Restore data → reconcile provider → validate principal → enable writes.",
+    "Recovery": "Hold unresolved cases separately.",
+    "_heading": "13. Operational workflows"
+   },
+   {
+    "Screen": "UI-ORG-01",
+    "Route": "/org/list",
+    "Focus": "Tenant, branch and staff administration • Onboarding",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-ORG-02",
+    "Route": "/org/detail/{id}",
+    "Focus": "Tenant, branch and staff administration • Operator scope",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-ORG-03",
+    "Route": "/org/review",
+    "Focus": "Tenant, branch and staff administration • Branch suspension",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-CUS-01",
+    "Route": "/cus/list",
+    "Focus": "Customer and guarantor records • Registration",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-CUS-02",
+    "Route": "/cus/detail/{id}",
+    "Focus": "Customer and guarantor records • Identity evidence",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-CUS-03",
+    "Route": "/cus/review",
+    "Focus": "Customer and guarantor records • Profile changes",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-SKU-01",
+    "Route": "/sku/list",
+    "Focus": "Products, assets and reservations • Catalogue",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-SKU-02",
+    "Route": "/sku/detail/{id}",
+    "Focus": "Products, assets and reservations • Inventory check",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-SKU-03",
+    "Route": "/sku/review",
+    "Focus": "Products, assets and reservations • Substitution",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-PLN-01",
+    "Route": "/pln/list",
+    "Focus": "Plan design and quotation • Plan lifecycle",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-PLN-02",
+    "Route": "/pln/detail/{id}",
+    "Focus": "Plan design and quotation • Tenor",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-PLN-03",
+    "Route": "/pln/review",
+    "Focus": "Plan design and quotation • Quote lifetime",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-APP-01",
+    "Route": "/app/list",
+    "Focus": "Applications and decisions • Submission",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-APP-02",
+    "Route": "/app/detail/{id}",
+    "Focus": "Applications and decisions • Manual review",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-APP-03",
+    "Route": "/app/review",
+    "Focus": "Applications and decisions • Revision binding",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-CTR-01",
+    "Route": "/ctr/list",
+    "Focus": "Agreements, deposits and delivery • Contract issue",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-CTR-02",
+    "Route": "/ctr/detail/{id}",
+    "Focus": "Agreements, deposits and delivery • Deposit receipt",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-CTR-03",
+    "Route": "/ctr/review",
+    "Focus": "Agreements, deposits and delivery • Pre-delivery cancellation",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-SCH-01",
+    "Route": "/sch/list",
+    "Focus": "Installment schedule engine • Principal",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-SCH-02",
+    "Route": "/sch/detail/{id}",
+    "Focus": "Installment schedule engine • Reducing balance",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-SCH-03",
+    "Route": "/sch/review",
+    "Focus": "Installment schedule engine • Integrity",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-PAY-01",
+    "Route": "/pay/list",
+    "Focus": "Cash and Bakong KHQR collection • Cash posting",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-PAY-02",
+    "Route": "/pay/detail/{id}",
+    "Focus": "Cash and Bakong KHQR collection • Payment matching",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-PAY-03",
+    "Route": "/pay/review",
+    "Focus": "Cash and Bakong KHQR collection • Receipt issuance",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-ALC-01",
+    "Route": "/alc/list",
+    "Focus": "Payment allocation and adjustments • Waterfall",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-ALC-02",
+    "Route": "/alc/detail/{id}",
+    "Focus": "Payment allocation and adjustments • Unapplied funds",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-ALC-03",
+    "Route": "/alc/review",
+    "Focus": "Payment allocation and adjustments • Credit refund",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-ARR-01",
+    "Route": "/arr/list",
+    "Focus": "Overdue monitoring and charges • Overdue detection",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-ARR-02",
+    "Route": "/arr/detail/{id}",
+    "Focus": "Overdue monitoring and charges • Fee controls",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-ARR-03",
+    "Route": "/arr/review",
+    "Focus": "Overdue monitoring and charges • Recalculation",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-COL-01",
+    "Route": "/col/list",
+    "Focus": "Collections and respectful communication • Work queue",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-COL-02",
+    "Route": "/col/detail/{id}",
+    "Focus": "Collections and respectful communication • Privacy",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-COL-03",
+    "Route": "/col/review",
+    "Focus": "Collections and respectful communication • Hardship requests",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-SET-01",
+    "Route": "/set/list",
+    "Focus": "Early payoff and closure • Payoff preview",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-SET-02",
+    "Route": "/set/detail/{id}",
+    "Focus": "Early payoff and closure • Payoff settlement",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-SET-03",
+    "Route": "/set/review",
+    "Focus": "Early payoff and closure • Release tracking",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-AMD-01",
+    "Route": "/amd/list",
+    "Focus": "Rescheduling, returns and loss review • Reschedule request",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-AMD-02",
+    "Route": "/amd/detail/{id}",
+    "Focus": "Rescheduling, returns and loss review • Consent",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-AMD-03",
+    "Route": "/amd/review",
+    "Focus": "Rescheduling, returns and loss review • Settlement adjustment",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-FIN-01",
+    "Route": "/fin/list",
+    "Focus": "Cash control and settlement • Opening drawer",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-FIN-02",
+    "Route": "/fin/detail/{id}",
+    "Focus": "Cash control and settlement • Discrepancy",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-FIN-03",
+    "Route": "/fin/review",
+    "Focus": "Cash control and settlement • Period close",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-WEB-01",
+    "Route": "/web/list",
+    "Focus": "Customer portal and Telegram • Activation",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-WEB-02",
+    "Route": "/web/detail/{id}",
+    "Focus": "Customer portal and Telegram • Self-service payment",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-WEB-03",
+    "Route": "/web/review",
+    "Focus": "Customer portal and Telegram • Preferences",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-OPS-01",
+    "Route": "/ops/list",
+    "Focus": "Reporting, audit and resilience • Portfolio reporting",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-OPS-02",
+    "Route": "/ops/detail/{id}",
+    "Focus": "Reporting, audit and resilience • Audit trail",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Screen": "UI-OPS-03",
+    "Route": "/ops/review",
+    "Focus": "Reporting, audit and resilience • Recovery",
+    "_heading": "14. Screen inventory"
+   },
+   {
+    "Panel": "Header",
+    "Example content": "PP01 • Contract IMS-2027-00001 • USD",
+    "Allowed action": "Verify the customer and reference.",
+    "_heading": "14.1 Cashier example"
+   },
+   {
+    "Panel": "Due row",
+    "Example content": "106.00 due, 60.00 paid and 46.00 remaining",
+    "Allowed action": "Accept at most the intended amount.",
+    "_heading": "14.1 Cashier example"
+   },
+   {
+    "Panel": "Allocation preview",
+    "Example content": "40.00 principal and 6.00 term charge for this row",
+    "Allowed action": "Inspect breakdown before posting.",
+    "_heading": "14.1 Cashier example"
+   },
+   {
+    "Panel": "Result",
+    "Example content": "This row settled, seven later rows remain",
+    "Allowed action": "Print receipt and view next due date.",
+    "_heading": "14.1 Cashier example"
+   },
+   {
+    "Key": "API-ORG-01",
+    "Collection": "/branches",
+    "Action": "activate",
+    "Context": "code, timezone",
+    "_heading": "15.1 Resource commands"
+   },
+   {
+    "Key": "API-ORG-02",
+    "Collection": "/members",
+    "Action": "assign",
+    "Context": "user_id, branch_id",
+    "_heading": "15.1 Resource commands"
+   },
+   {
+    "Key": "API-ORG-03",
+    "Collection": "/grants",
+    "Action": "revoke",
+    "Context": "member_id, role",
+    "_heading": "15.1 Resource commands"
+   },
+   {
+    "Key": "API-ORG-04",
+    "Collection": "/terminals",
+    "Action": "pair",
+    "Context": "branch_id, device_ref",
+    "_heading": "15.1 Resource commands"
+   },
+   {
+    "Key": "API-CUS-01",
+    "Collection": "/customers",
+    "Action": "verify",
+    "Context": "customer_no, name_km",
+    "_heading": "15.1 Resource commands"
+   },
+   {
+    "Key": "API-CUS-02",
+    "Collection": "/contacts",
+    "Action": "confirm",
+    "Context": "customer_id, verified_at",
+    "_heading": "15.1 Resource commands"
+   },
+   {
+    "Key": "API-CUS-03",
+    "Collection": "/documents",
+    "Action": "review",
+    "Context": "customer_id, object_key",
+    "_heading": "15.1 Resource commands"
+   },
+   {
+    "Key": "API-CUS-04",
+    "Collection": "/guarantors",
+    "Action": "link",
+    "Context": "application_id, person_id",
+    "_heading": "15.1 Resource commands"
+   },
+   {
+    "Key": "API-SKU-01",
+    "Collection": "/products",
+    "Action": "publish",
+    "Context": "sku, name",
+    "_heading": "15.1 Resource commands"
+   },
+   {
+    "Key": "API-SKU-02",
+    "Collection": "/assets",
+    "Action": "reserve",
+    "Context": "product_id, serial",
+    "_heading": "15.1 Resource commands"
+   },
+   {
+    "Key": "API-SKU-03",
+    "Collection": "/price-versions",
+    "Action": "approve",
+    "Context": "product_id, amount",
+    "_heading": "15.1 Resource commands"
+   },
+   {
+    "Key": "API-SKU-04",
+    "Collection": "/asset-holds",
+    "Action": "release",
+    "Context": "asset_id, expires_at",
+    "_heading": "15.1 Resource commands"
+   },
+   {
+    "Key": "API-PLN-01",
+    "Collection": "/plans",
+    "Action": "publish",
+    "Context": "code, currency",
+    "_heading": "15.1 Resource commands"
+   },
+   {
+    "Key": "API-PLN-02",
+    "Collection": "/plan-versions",
+    "Action": "approve",
+    "Context": "plan_id, effective_at",
+    "_heading": "15.1 Resource commands"
+   },
+   {
+    "Key": "API-PLN-03",
+    "Collection": "/quotes",
+    "Action": "price",
+    "Context": "version_id, total",
+    "_heading": "15.1 Resource commands"
+   },
+   {
+    "Key": "API-PLN-04",
+    "Collection": "/quote-lines",
+    "Action": "validate",
+    "Context": "quote_id, qty",
+    "_heading": "15.1 Resource commands"
+   },
+   {
+    "Key": "API-APP-01",
+    "Collection": "/applications",
+    "Action": "submit",
+    "Context": "quote_id, status",
+    "_heading": "15.2 Resource commands"
+   },
+   {
+    "Key": "API-APP-02",
+    "Collection": "/evidence",
+    "Action": "verify",
+    "Context": "application_id, kind",
+    "_heading": "15.2 Resource commands"
+   },
+   {
+    "Key": "API-APP-03",
+    "Collection": "/reviews",
+    "Action": "assign",
+    "Context": "application_id, reviewer_id",
+    "_heading": "15.2 Resource commands"
+   },
+   {
+    "Key": "API-APP-04",
+    "Collection": "/decisions",
+    "Action": "decide",
+    "Context": "review_id, outcome",
+    "_heading": "15.2 Resource commands"
+   },
+   {
+    "Key": "API-CTR-01",
+    "Collection": "/contracts",
+    "Action": "issue",
+    "Context": "application_id, number",
+    "_heading": "15.2 Resource commands"
+   },
+   {
+    "Key": "API-CTR-02",
+    "Collection": "/signatures",
+    "Action": "accept",
+    "Context": "contract_id, digest",
+    "_heading": "15.2 Resource commands"
+   },
+   {
+    "Key": "API-CTR-03",
+    "Collection": "/deposits",
+    "Action": "apply",
+    "Context": "contract_id, payment_id",
+    "_heading": "15.2 Resource commands"
+   },
+   {
+    "Key": "API-CTR-04",
+    "Collection": "/deliveries",
+    "Action": "confirm",
+    "Context": "contract_id, asset_id",
+    "_heading": "15.2 Resource commands"
+   },
+   {
+    "Key": "API-SCH-01",
+    "Collection": "/schedules",
+    "Action": "activate",
+    "Context": "contract_id, version",
+    "_heading": "15.2 Resource commands"
+   },
+   {
+    "Key": "API-SCH-02",
+    "Collection": "/dues",
+    "Action": "inspect",
+    "Context": "schedule_id, due_date",
+    "_heading": "15.2 Resource commands"
+   },
+   {
+    "Key": "API-SCH-03",
+    "Collection": "/components",
+    "Action": "allocate",
+    "Context": "due_id, kind",
+    "_heading": "15.2 Resource commands"
+   },
+   {
+    "Key": "API-SCH-04",
+    "Collection": "/calendar-days",
+    "Action": "publish",
+    "Context": "local_date, policy",
+    "_heading": "15.2 Resource commands"
+   },
+   {
+    "Key": "API-PAY-01",
+    "Collection": "/payments",
+    "Action": "post",
+    "Context": "reference, amount",
+    "_heading": "15.2 Resource commands"
+   },
+   {
+    "Key": "API-PAY-02",
+    "Collection": "/intents",
+    "Action": "refresh",
+    "Context": "contract_id, expires_at",
+    "_heading": "15.2 Resource commands"
+   },
+   {
+    "Key": "API-PAY-03",
+    "Collection": "/gateway-events",
+    "Action": "reconcile",
+    "Context": "provider, event_id",
+    "_heading": "15.2 Resource commands"
+   },
+   {
+    "Key": "API-PAY-04",
+    "Collection": "/receipts",
+    "Action": "reprint",
+    "Context": "payment_id, receipt_no",
+    "_heading": "15.2 Resource commands"
+   },
+   {
+    "Key": "API-ALC-01",
+    "Collection": "/allocations",
+    "Action": "reverse",
+    "Context": "payment_id, component_id",
+    "_heading": "15.3 Resource commands"
+   },
+   {
+    "Key": "API-ALC-02",
+    "Collection": "/credits",
+    "Action": "apply",
+    "Context": "contract_id, remaining",
+    "_heading": "15.3 Resource commands"
+   },
+   {
+    "Key": "API-ALC-03",
+    "Collection": "/reversals",
+    "Action": "approve",
+    "Context": "payment_id, reason",
+    "_heading": "15.3 Resource commands"
+   },
+   {
+    "Key": "API-ALC-04",
+    "Collection": "/adjustments",
+    "Action": "authorize",
+    "Context": "contract_id, approval_id",
+    "_heading": "15.3 Resource commands"
+   },
+   {
+    "Key": "API-ARR-01",
+    "Collection": "/arrears",
+    "Action": "recompute",
+    "Context": "contract_id, days_past_due",
+    "_heading": "15.3 Resource commands"
+   },
+   {
+    "Key": "API-ARR-02",
+    "Collection": "/charge-rules",
+    "Action": "publish",
+    "Context": "plan_id, version",
+    "_heading": "15.3 Resource commands"
+   },
+   {
+    "Key": "API-ARR-03",
+    "Collection": "/assessments",
+    "Action": "assess",
+    "Context": "due_id, amount",
+    "_heading": "15.3 Resource commands"
+   },
+   {
+    "Key": "API-ARR-04",
+    "Collection": "/waivers",
+    "Action": "approve",
+    "Context": "assessment_id, reason",
+    "_heading": "15.3 Resource commands"
+   },
+   {
+    "Key": "API-COL-01",
+    "Collection": "/cases",
+    "Action": "assign",
+    "Context": "contract_id, assignee_id",
+    "_heading": "15.3 Resource commands"
+   },
+   {
+    "Key": "API-COL-02",
+    "Collection": "/contacts-log",
+    "Action": "record",
+    "Context": "case_id, outcome",
+    "_heading": "15.3 Resource commands"
+   },
+   {
+    "Key": "API-COL-03",
+    "Collection": "/promises",
+    "Action": "complete",
+    "Context": "case_id, promised_on",
+    "_heading": "15.3 Resource commands"
+   },
+   {
+    "Key": "API-COL-04",
+    "Collection": "/messages",
+    "Action": "suppress",
+    "Context": "recipient_id, due_at",
+    "_heading": "15.3 Resource commands"
+   },
+   {
+    "Key": "API-SET-01",
+    "Collection": "/payoff-quotes",
+    "Action": "settle",
+    "Context": "contract_id, as_of",
+    "_heading": "15.3 Resource commands"
+   },
+   {
+    "Key": "API-SET-02",
+    "Collection": "/rebates",
+    "Action": "approve",
+    "Context": "quote_id, amount",
+    "_heading": "15.3 Resource commands"
+   },
+   {
+    "Key": "API-SET-03",
+    "Collection": "/closures",
+    "Action": "confirm",
+    "Context": "contract_id, status",
+    "_heading": "15.3 Resource commands"
+   },
+   {
+    "Key": "API-SET-04",
+    "Collection": "/clearances",
+    "Action": "issue",
+    "Context": "closure_id, document_id",
+    "_heading": "15.3 Resource commands"
+   },
+   {
+    "Key": "API-AMD-01",
+    "Collection": "/amendments",
+    "Action": "approve",
+    "Context": "contract_id, reason",
+    "_heading": "15.4 Resource commands"
+   },
+   {
+    "Key": "API-AMD-02",
+    "Collection": "/replacement-dues",
+    "Action": "activate",
+    "Context": "amendment_id, amount",
+    "_heading": "15.4 Resource commands"
+   },
+   {
+    "Key": "API-AMD-03",
+    "Collection": "/returns",
+    "Action": "value",
+    "Context": "asset_id, condition",
+    "_heading": "15.4 Resource commands"
+   },
+   {
+    "Key": "API-AMD-04",
+    "Collection": "/loss-cases",
+    "Action": "record",
+    "Context": "contract_id, decision",
+    "_heading": "15.4 Resource commands"
+   },
+   {
+    "Key": "API-FIN-01",
+    "Collection": "/shifts",
+    "Action": "close",
+    "Context": "cashier_id, terminal_id",
+    "_heading": "15.4 Resource commands"
+   },
+   {
+    "Key": "API-FIN-02",
+    "Collection": "/cash-moves",
+    "Action": "confirm",
+    "Context": "shift_id, amount",
+    "_heading": "15.4 Resource commands"
+   },
+   {
+    "Key": "API-FIN-03",
+    "Collection": "/bank-batches",
+    "Action": "reconcile",
+    "Context": "account_id, batch_no",
+    "_heading": "15.4 Resource commands"
+   },
+   {
+    "Key": "API-FIN-04",
+    "Collection": "/ledger-entries",
+    "Action": "post",
+    "Context": "journal_id, amount",
+    "_heading": "15.4 Resource commands"
+   },
+   {
+    "Key": "API-WEB-01",
+    "Collection": "/portal-links",
+    "Action": "verify",
+    "Context": "user_id, customer_id",
+    "_heading": "15.4 Resource commands"
+   },
+   {
+    "Key": "API-WEB-02",
+    "Collection": "/bot-links",
+    "Action": "unlink",
+    "Context": "user_id, chat_ref",
+    "_heading": "15.4 Resource commands"
+   },
+   {
+    "Key": "API-WEB-03",
+    "Collection": "/downloads",
+    "Action": "issue",
+    "Context": "customer_id, expires_at",
+    "_heading": "15.4 Resource commands"
+   },
+   {
+    "Key": "API-WEB-04",
+    "Collection": "/requests",
+    "Action": "resolve",
+    "Context": "customer_id, type",
+    "_heading": "15.4 Resource commands"
+   },
+   {
+    "Key": "API-OPS-01",
+    "Collection": "/report-jobs",
+    "Action": "generate",
+    "Context": "requester_id, scope",
+    "_heading": "15.4 Resource commands"
+   },
+   {
+    "Key": "API-OPS-02",
+    "Collection": "/audit-events",
+    "Action": "inspect",
+    "Context": "actor_id, action",
+    "_heading": "15.4 Resource commands"
+   },
+   {
+    "Key": "API-OPS-03",
+    "Collection": "/outbox",
+    "Action": "replay",
+    "Context": "business_key, state",
+    "_heading": "15.4 Resource commands"
+   },
+   {
+    "Key": "API-OPS-04",
+    "Collection": "/recovery-cases",
+    "Action": "assign",
+    "Context": "incident_id, owner_id",
+    "_heading": "15.4 Resource commands"
+   },
+   {
+    "Method": "POST",
+    "Path": "/sessions",
+    "Role": "Staff or customer",
+    "Result": "Authenticated session",
+    "_heading": "15.5 Business entry points"
+   },
+   {
+    "Method": "POST",
+    "Path": "/customers",
+    "Role": "Sales",
+    "Result": "Profile and duplicate indicators",
+    "_heading": "15.5 Business entry points"
+   },
+   {
+    "Method": "POST",
+    "Path": "/quotes",
+    "Role": "Sales",
+    "Result": "Server-calculated quote",
+    "_heading": "15.5 Business entry points"
+   },
+   {
+    "Method": "POST",
+    "Path": "/applications",
+    "Role": "Sales",
+    "Result": "Submitted request",
+    "_heading": "15.5 Business entry points"
+   },
+   {
+    "Method": "POST",
+    "Path": "/contracts",
+    "Role": "Manager",
+    "Result": "Draft agreement from approval",
+    "_heading": "15.5 Business entry points"
+   },
+   {
+    "Method": "POST",
+    "Path": "/contracts/{id}/cash",
+    "Role": "Cashier",
+    "Result": "Allocation and change",
+    "_heading": "15.5 Business entry points"
+   },
+   {
+    "Method": "POST",
+    "Path": "/contracts/{id}/khqr",
+    "Role": "Payer or cashier",
+    "Result": "Current dynamic reference",
+    "_heading": "15.5 Business entry points"
+   },
+   {
+    "Method": "POST",
+    "Path": "/callbacks/payments",
+    "Role": "Gateway",
+    "Result": "Durable confirmation",
+    "_heading": "15.5 Business entry points"
+   },
+   {
+    "Method": "POST",
+    "Path": "/contracts/{id}/payoff",
+    "Role": "Customer or finance",
+    "Result": "As-of projection",
+    "_heading": "15.5 Business entry points"
+   },
+   {
+    "Method": "POST",
+    "Path": "/contracts/{id}/amendments",
+    "Role": "Reviewer",
+    "Result": "Proposed terms",
+    "_heading": "15.5 Business entry points"
+   },
+   {
+    "Method": "POST",
+    "Path": "/callbacks/telegram",
+    "Role": "Bot",
+    "Result": "Authenticated update",
+    "_heading": "15.5 Business entry points"
+   },
+   {
+    "Method": "GET",
+    "Path": "/health/ready",
+    "Role": "Internal",
+    "Result": "Dependency checks",
+    "_heading": "15.5 Business entry points"
+   },
+   {
+    "Role": "Platform administrator",
+    "Grant": "Tenant lifecycle and technical recovery",
+    "Boundary": "No standing customer document access",
+    "_heading": "16. Access matrix"
+   },
+   {
+    "Role": "Owner",
+    "Grant": "Product settings and authorized reports",
+    "Boundary": "No self-approval",
+    "_heading": "16. Access matrix"
+   },
+   {
+    "Role": "Sales officer",
+    "Grant": "Customer and application drafts",
+    "Boundary": "No final credit decisions",
+    "_heading": "16. Access matrix"
+   },
+   {
+    "Role": "Inventory officer",
+    "Grant": "Reservation and handover evidence",
+    "Boundary": "No alteration of finance terms",
+    "_heading": "16. Access matrix"
+   },
+   {
+    "Role": "Credit reviewer",
+    "Grant": "Review and amendment proposals",
+    "Boundary": "Cannot approve own requests",
+    "_heading": "16. Access matrix"
+   },
+   {
+    "Role": "Branch manager",
+    "Grant": "Contract issue and delivery authorization",
+    "Boundary": "No unverified payment override",
+    "_heading": "16. Access matrix"
+   },
+   {
+    "Role": "Cashier",
+    "Grant": "Assigned drawer and receipts",
+    "Boundary": "No charge policy changes",
+    "_heading": "16. Access matrix"
+   },
+   {
+    "Role": "Collector",
+    "Grant": "Assigned contacts and promises",
+    "Boundary": "No payment reversal or debt rewrite",
+    "_heading": "16. Access matrix"
+   },
+   {
+    "Role": "Finance manager",
+    "Grant": "Plan review, approvals and payoff rules",
+    "Boundary": "No independent approval of own proposal",
+    "_heading": "16. Access matrix"
+   },
+   {
+    "Role": "Accountant",
+    "Grant": "Reconcile transfers, adjustments and statements",
+    "Boundary": "No source deletion",
+    "_heading": "16. Access matrix"
+   },
+   {
+    "Role": "Customer",
+    "Grant": "Own agreements, requests and receipts",
+    "Boundary": "No other customer records",
+    "_heading": "16. Access matrix"
+   },
+   {
+    "Report": "RPT-01 Application funnel",
+    "Measure": "Submitted, pending and decided applications",
+    "Grouping": "Branch and submission month",
+    "_heading": "20. Reports and management metrics"
+   },
+   {
+    "Report": "RPT-02 Originations",
+    "Measure": "Principal on delivered agreements",
+    "Grouping": "Plan and currency",
+    "_heading": "20. Reports and management metrics"
+   },
+   {
+    "Report": "RPT-03 Deposit journal",
+    "Measure": "Confirmed customer deposits and disposition",
+    "Grouping": "Contract and cashier",
+    "_heading": "20. Reports and management metrics"
+   },
+   {
+    "Report": "RPT-04 Due calendar",
+    "Measure": "Open components by effective date",
+    "Grouping": "Daily and weekly",
+    "_heading": "20. Reports and management metrics"
+   },
+   {
+    "Report": "RPT-05 Aging",
+    "Measure": "Overdue scheduled amount and oldest DPD",
+    "Grouping": "Bucket and branch",
+    "_heading": "20. Reports and management metrics"
+   },
+   {
+    "Report": "RPT-06 Portfolio at risk",
+    "Measure": "Whole outstanding principal on agreements over threshold divided by active outstanding principal",
+    "Grouping": "Currency and cutoff",
+    "_heading": "20. Reports and management metrics"
+   },
+   {
+    "Report": "RPT-07 Receipts",
+    "Measure": "Net posted cash and electronic collections",
+    "Grouping": "Method and desk",
+    "_heading": "20. Reports and management metrics"
+   },
+   {
+    "Report": "RPT-08 Allocation",
+    "Measure": "Principal, charges and remaining credit",
+    "Grouping": "Contract and payment",
+    "_heading": "20. Reports and management metrics"
+   },
+   {
+    "Report": "RPT-09 Commitments",
+    "Measure": "Promised amount versus actual settlement",
+    "Grouping": "Case owner and date",
+    "_heading": "20. Reports and management metrics"
+   },
+   {
+    "Report": "RPT-10 Exceptions",
+    "Measure": "Unmatched transfers and unknown outcomes",
+    "Grouping": "Provider and age",
+    "_heading": "20. Reports and management metrics"
+   },
+   {
+    "Report": "RPT-11 Adjustments",
+    "Measure": "Waived, reversed and credited amounts",
+    "Grouping": "Reason and approver",
+    "_heading": "20. Reports and management metrics"
+   },
+   {
+    "Report": "RPT-12 Payoffs",
+    "Measure": "Settlements and approved rebates",
+    "Grouping": "Plan and period",
+    "_heading": "20. Reports and management metrics"
+   },
+   {
+    "Report": "RPT-13 Amendments",
+    "Measure": "Prior and replacement principal totals",
+    "Grouping": "Version and branch",
+    "_heading": "20. Reports and management metrics"
+   },
+   {
+    "Report": "RPT-14 Bank deposits",
+    "Measure": "Expected versus actual and variance",
+    "Grouping": "Account and currency",
+    "_heading": "20. Reports and management metrics"
+   },
+   {
+    "Report": "RPT-15 Drawer",
+    "Measure": "Float, receipts, safe transfers and count",
+    "Grouping": "Shift and cashier",
+    "_heading": "20. Reports and management metrics"
+   },
+   {
+    "Report": "RPT-16 Audit",
+    "Measure": "Protected events by purpose and actor",
+    "Grouping": "Authorized scope only",
+    "_heading": "20. Reports and management metrics"
+   },
+   {
+    "Test": "TS-001",
+    "FR pair": "FR-001 and FR-002",
+    "Expected results": "Replaying the invitation creates one owner membership. PP01 cannot repeat within one tenant but may exist at another.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-002",
+    "FR pair": "FR-003 and FR-004",
+    "Expected results": "Changing the beneficiary disables new intents until reviewed. A PP01 cashier receives no SR01 portfolio data.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-003",
+    "FR pair": "FR-005 and FR-006",
+    "Expected results": "Matching employee identities block approval. A transfer to another desk revokes the previous pairing.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-004",
+    "FR pair": "FR-007 and FR-008",
+    "Expected results": "A suspended selling branch cannot open a new application. The next request after revocation is denied.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-005",
+    "FR pair": "FR-009 and FR-010",
+    "Expected results": "A search by either approved spelling returns one customer. An unverified replacement number cannot receive account links.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-006",
+    "FR pair": "FR-011 and FR-012",
+    "Expected results": "A shared family phone cannot merge two customers. An unreadable file prevents verified status.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-007",
+    "FR pair": "FR-013 and FR-014",
+    "Expected results": "The cashier view shows only the last four identifier characters. An emergency contact is never automatically designated a guarantor.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-008",
+    "FR pair": "FR-015 and FR-016",
+    "Expected results": "A corrected identifier invalidates pending approval but preserves signed documents. A closed contract remains readable without exposing another household.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-009",
+    "FR pair": "FR-017 and FR-018",
+    "Expected results": "An inactive model cannot enter a new quote. The same serial cannot back two active agreements.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-010",
+    "FR pair": "FR-019 and FR-020",
+    "Expected results": "USD 1050 less 50 yields a cash basis of 1000. Of five units with two held and one damaged only two remain available.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-011",
+    "FR pair": "FR-021 and FR-022",
+    "Expected results": "Two simultaneous requests for the last device yield one hold. A cleanup retry never releases a contracted unit.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-012",
+    "FR pair": "FR-023 and FR-024",
+    "Expected results": "Replacing the device invalidates the prior approval digest. The invoice and handover show the same device identifier.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-013",
+    "FR pair": "FR-025 and FR-026",
+    "Expected results": "A draft revision cannot replace an active approved version. KHR 1000.50 fails and USD 10.25 passes.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-014",
+    "FR pair": "FR-027 and FR-028",
+    "Expected results": "At a 20 percent minimum on 1000 a deposit of 150 is short by 50. A 13-month request against a 3, 6 or 12 month plan fails.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-015",
+    "FR pair": "FR-029 and FR-030",
+    "Expected results": "A total-term percentage cannot be interpreted as a monthly rate. The sum of all scheduled amounts plus deposit equals disclosed total.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-016",
+    "FR pair": "FR-031 and FR-032",
+    "Expected results": "An expired quote cannot become a signed contract. The lowest installment is not labeled cheapest unless its total also qualifies.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-017",
+    "FR pair": "FR-033 and FR-034",
+    "Expected results": "Missing evidence returns a precise task list without submission. Income 500 less commitments 150 and proposed 100 leaves 250 before other expenses.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-018",
+    "FR pair": "FR-035 and FR-036",
+    "Expected results": "Existing 300 plus proposed 800 shows 1100 in one currency. A missing field produces a review task rather than automatic rejection.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-019",
+    "FR pair": "FR-037 and FR-038",
+    "Expected results": "At a limit of 1000 a request for 1001 needs a higher authority. The portal never exposes internal case notes.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-020",
+    "FR pair": "FR-039 and FR-040",
+    "Expected results": "Changing six periods to twelve requires renewed approval. An appeal creates a linked decision without editing the original.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-021",
+    "FR pair": "FR-041 and FR-042",
+    "Expected results": "Two simultaneous issue attempts return one reference. A required blank field blocks signing.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-022",
+    "FR pair": "FR-043 and FR-044",
+    "Expected results": "Changing the rendered amount invalidates acceptance. A USD 200 deposit against 1000 leaves financed principal 800.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-023",
+    "FR pair": "FR-045 and FR-046",
+    "Expected results": "A pending KHQR never authorizes handover. Replaying delivery creates no second receivable or stock issue.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-024",
+    "FR pair": "FR-047 and FR-048",
+    "Expected results": "A cancelled agreement with paid deposit cannot close without documented disposition. A different customer cannot retrieve any of the files.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-025",
+    "FR pair": "FR-049 and FR-050",
+    "Expected results": "1000 less 200 yields 800 without adding the deposit to future dues. USD 100 across three dates gives 33.33, 33.33 and 33.34.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-026",
+    "FR pair": "FR-051 and FR-052",
+    "Expected results": "800 at an illustrative total-term 6 percent yields 48 and eight dues of 106. Opening 800 at a sample monthly 1 percent gives first charge 8.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-027",
+    "FR pair": "FR-053 and FR-054",
+    "Expected results": "31 January 2027 continues on 28 February then 31 March. A moved due date shows both dates and uses the effective date for arrears.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-028",
+    "FR pair": "FR-055 and FR-056",
+    "Expected results": "A one-cent unexplained difference prevents activation. A revised schedule preserves every prior payment and original due reference.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-029",
+    "FR pair": "FR-057 and FR-058",
+    "Expected results": "Tendering 110 against 106 produces change 4 and increases cash by 106. Two refreshes return one active reference.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-030",
+    "FR pair": "FR-059 and FR-060",
+    "Expected results": "An altered signed amount produces no allocation. A KHR confirmation cannot credit a USD intent.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-031",
+    "FR pair": "FR-061 and FR-062",
+    "Expected results": "One hundred callbacks and one status poll yield one posted transfer. A second real payment enters review instead of producing negative dues.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-032",
+    "FR pair": "FR-063 and FR-064",
+    "Expected results": "A printer retry produces a COPY with the same number. A screenshot never marks the contract paid.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-033",
+    "FR pair": "FR-065 and FR-066",
+    "Expected results": "Under principal-first pilot terms a 60 payment on 100 principal plus 6 charge leaves 46. Paying the remaining 46 closes the row exactly.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-034",
+    "FR pair": "FR-067 and FR-068",
+    "Expected results": "A payment of 150 against two due rows of 106 leaves 62 on the second. A payment of 120 against one payable 106 creates credit 14.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-035",
+    "FR pair": "FR-069 and FR-070",
+    "Expected results": "Allocating 106 to next month does not silently recalculate the agreement. Reversing a posted 60 restores the original 106 due once.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-036",
+    "FR pair": "FR-071 and FR-072",
+    "Expected results": "Two concurrent refunds against credit 14 cannot total more than 14. 120 received equals 106 applied plus 14 unapplied.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-037",
+    "FR pair": "FR-073 and FR-074",
+    "Expected results": "An unpaid 10 January due is one day past due on 11 January. At 31 days it moves from 1–30 to 31–60 without counting the contract twice.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-038",
+    "FR pair": "FR-075 and FR-076",
+    "Expected results": "A three-day grace covers days one to three without a fee. An unconfigured branch generates zero penalty entries.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-039",
+    "FR pair": "FR-077 and FR-078",
+    "Expected results": "Running the same job twice produces one assessment and no fee on fee. Waiving a charge does not alter principal or historical due dates.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-040",
+    "FR pair": "FR-079 and FR-080",
+    "Expected results": "Settling the oldest row moves aging to the next unpaid row. A frozen component accrues no automatic charge during pause.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-041",
+    "FR pair": "FR-081 and FR-082",
+    "Expected results": "A collector cannot open another branch’s restricted cases. A newly activated agreement skips already elapsed reminders.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-042",
+    "FR pair": "FR-083 and FR-084",
+    "Expected results": "Two scheduled jobs for one recipient respect the one-per-day pilot rule. A Telegram lock screen shows a generic private account notice.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-043",
+    "FR pair": "FR-085 and FR-086",
+    "Expected results": "An unfulfilled promise creates review work without moving the original due date. A queued message is cancelled before sending when a dispute opens.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-044",
+    "FR pair": "FR-087 and FR-088",
+    "Expected results": "A proposed accommodation does not edit existing dues until approved. A settled account receives no next-day overdue reminder.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-045",
+    "FR pair": "FR-089 and FR-090",
+    "Expected results": "A quote displays every component contributing to its total. An 848 future obligation with 48 fully rebated leaves 800 before other adjustments.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-046",
+    "FR pair": "FR-091 and FR-092",
+    "Expected results": "An intervening payment invalidates the old quote. A short payment of one cent leaves the agreement open.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-047",
+    "FR pair": "FR-093 and FR-094",
+    "Expected results": "An unused 14 credit requires disposition before clearance. A reprint retains its original issue reference.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-048",
+    "FR pair": "FR-095 and FR-096",
+    "Expected results": "Financial closure does not fabricate a transfer of ownership. An unauthorized user cannot reopen a paid contract.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-049",
+    "FR pair": "FR-097 and FR-098",
+    "Expected results": "A request alone changes no posted obligation. Principal 800 after 300 principal paid leaves 500 to reschedule.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-050",
+    "FR pair": "FR-099 and FR-100",
+    "Expected results": "Any added charge appears separately and cannot be silently capitalized. Changing a due date after signing invalidates approval.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-051",
+    "FR pair": "FR-101 and FR-102",
+    "Expected results": "A simulated failure leaves the original schedule intact. A returned device remains unavailable for resale until reviewed.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-052",
+    "FR pair": "FR-103 and FR-104",
+    "Expected results": "A 200 approved credit against 500 eligible principal leaves 300. Writing off 300 for reporting never issues a paid certificate.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-053",
+    "FR pair": "FR-105 and FR-106",
+    "Expected results": "Another user cannot open an already assigned cash drawer. A safe transfer decreases drawer balance without affecting customer debt.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-054",
+    "FR pair": "FR-107 and FR-108",
+    "Expected results": "Opening 50 plus net receipts 106 less a drop of 40 yields 116 expected. A count of 115 against 116 produces minus 1.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-055",
+    "FR pair": "FR-109 and FR-110",
+    "Expected results": "Gross 106 less 1 fee expects 105 and a 104 deposit flags a shortage of 1. A journal out of balance by 0.01 cannot post.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-056",
+    "FR pair": "FR-111 and FR-112",
+    "Expected results": "Yesterday’s signed closing report remains reproducible. Opening 1000 plus 800 new less 300 principal collected leaves 1500.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-057",
+    "FR pair": "FR-113 and FR-114",
+    "Expected results": "A contract number alone cannot activate an account. An amount due today cannot be mistaken for a full settlement quote.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-058",
+    "FR pair": "FR-115 and FR-116",
+    "Expected results": "A partially paid row displays both amount received and remaining. Changing the client-side contract ID cannot open another customer’s intent.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-059",
+    "FR pair": "FR-117 and FR-118",
+    "Expected results": "A copied link fails in a different household’s session. Modified launch parameters cannot create a portal session.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-060",
+    "FR pair": "FR-119 and FR-120",
+    "Expected results": "Unlinking before job execution prevents Telegram delivery. A customer cannot directly edit the posted ledger.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-061",
+    "FR pair": "FR-121 and FR-122",
+    "Expected results": "Draft applications contribute zero outstanding principal. A promise without verified payment contributes zero collected cash.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-062",
+    "FR pair": "FR-123 and FR-124",
+    "Expected results": "A revoked requester cannot fetch an earlier export. Direct editing of a recorded approval is denied.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-063",
+    "FR pair": "FR-125 and FR-126",
+    "Expected results": "An offline draft cannot produce a receipt or activate an agreement. A repeated branch and paper number cannot credit an account twice.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "Test": "TS-064",
+    "FR pair": "FR-127 and FR-128",
+    "Expected results": "A missing bank payment remains flagged until investigated. An unresolved customer credit prevents final closure.",
+    "_heading": "23. Test specification"
+   },
+   {
+    "ID": "AT-01",
+    "Given and when": "Use the USD 1000 fixture and run both example schedules.",
+    "Then": "Each sums to exactly 800 principal and zero remaining principal.",
+    "_heading": "23.1 Integrated acceptance gates"
+   },
+   {
+    "ID": "AT-02",
+    "Given and when": "Apply payments of 60 and 46 to the first 106 obligation.",
+    "Then": "First row closes, principal falls to 700 and seven rows remain.",
+    "_heading": "23.1 Integrated acceptance gates"
+   },
+   {
+    "ID": "AT-03",
+    "Given and when": "Deliver the same payment by signed callback and simultaneous status polling.",
+    "Then": "One allocation, one receipt and one journal source.",
+    "_heading": "23.1 Integrated acceptance gates"
+   },
+   {
+    "ID": "AT-04",
+    "Given and when": "Pay after the proposed amendment was calculated but before it is signed.",
+    "Then": "Regenerate the proposal and obtain new acceptance.",
+    "_heading": "23.1 Integrated acceptance gates"
+   },
+   {
+    "ID": "AT-05",
+    "Given and when": "Submit a valid agreement ID from tenant B while logged into A.",
+    "Then": "No record, attachment, export or balance is exposed.",
+    "_heading": "23.1 Integrated acceptance gates"
+   },
+   {
+    "ID": "AT-06",
+    "Given and when": "Pay before a queued reminder dispatches.",
+    "Then": "The worker rechecks the balance and suppresses the stale notice.",
+    "_heading": "23.1 Integrated acceptance gates"
+   },
+   {
+    "ID": "AT-07",
+    "Given and when": "Replay a refund approval after an ambiguous provider timeout.",
+    "Then": "No second refund until the original outcome is verified.",
+    "_heading": "23.1 Integrated acceptance gates"
+   },
+   {
+    "ID": "AT-08",
+    "Given and when": "Restore the database after a provider transfer was confirmed externally.",
+    "Then": "Find and reconcile the transfer before allowing a second collection.",
+    "_heading": "23.1 Integrated acceptance gates"
+   },
+   {
+    "Risk": "Unsupported financing arrangement",
+    "Owner": "Owner",
+    "Response": "Disable the plan until reviewed against the actual merchant arrangement.",
+    "_heading": "25. Risk management"
+   },
+   {
+    "Risk": "Schedule error",
+    "Owner": "Finance lead",
+    "Response": "Freeze affected issuance and independently regenerate test totals.",
+    "_heading": "25. Risk management"
+   },
+   {
+    "Risk": "Duplicate transfer",
+    "Owner": "Accountant",
+    "Response": "Keep unmatched money separate and reconcile external references.",
+    "_heading": "25. Risk management"
+   },
+   {
+    "Risk": "Customer disclosure",
+    "Owner": "Security lead",
+    "Response": "Withdraw access and preserve audit evidence.",
+    "_heading": "25. Risk management"
+   },
+   {
+    "Risk": "Excessive contact",
+    "Owner": "Collections lead",
+    "Response": "Suspend messages and investigate the delivery history.",
+    "_heading": "25. Risk management"
+   },
+   {
+    "Risk": "Unauthorized amendment",
+    "Owner": "Reviewer",
+    "Response": "Preserve the signed version and require independent acceptance.",
+    "_heading": "25. Risk management"
+   },
+   {
+    "Risk": "Recovery gap",
+    "Owner": "Operations",
+    "Response": "Disable affected writes until bank and ledger totals agree.",
+    "_heading": "25. Risk management"
+   },
+   {
+    "Code": "ORG",
+    "Requirements": "FR-001 to FR-008",
+    "Scenarios": "TS-001 to TS-004",
+    "_heading": "N. Traceability"
+   },
+   {
+    "Code": "CUS",
+    "Requirements": "FR-009 to FR-016",
+    "Scenarios": "TS-005 to TS-008",
+    "_heading": "N. Traceability"
+   },
+   {
+    "Code": "SKU",
+    "Requirements": "FR-017 to FR-024",
+    "Scenarios": "TS-009 to TS-012",
+    "_heading": "N. Traceability"
+   },
+   {
+    "Code": "PLN",
+    "Requirements": "FR-025 to FR-032",
+    "Scenarios": "TS-013 to TS-016",
+    "_heading": "N. Traceability"
+   },
+   {
+    "Code": "APP",
+    "Requirements": "FR-033 to FR-040",
+    "Scenarios": "TS-017 to TS-020",
+    "_heading": "N. Traceability"
+   },
+   {
+    "Code": "CTR",
+    "Requirements": "FR-041 to FR-048",
+    "Scenarios": "TS-021 to TS-024",
+    "_heading": "N. Traceability"
+   },
+   {
+    "Code": "SCH",
+    "Requirements": "FR-049 to FR-056",
+    "Scenarios": "TS-025 to TS-028",
+    "_heading": "N. Traceability"
+   },
+   {
+    "Code": "PAY",
+    "Requirements": "FR-057 to FR-064",
+    "Scenarios": "TS-029 to TS-032",
+    "_heading": "N. Traceability"
+   },
+   {
+    "Code": "ALC",
+    "Requirements": "FR-065 to FR-072",
+    "Scenarios": "TS-033 to TS-036",
+    "_heading": "N. Traceability"
+   },
+   {
+    "Code": "ARR",
+    "Requirements": "FR-073 to FR-080",
+    "Scenarios": "TS-037 to TS-040",
+    "_heading": "N. Traceability"
+   },
+   {
+    "Code": "COL",
+    "Requirements": "FR-081 to FR-088",
+    "Scenarios": "TS-041 to TS-044",
+    "_heading": "N. Traceability"
+   },
+   {
+    "Code": "SET",
+    "Requirements": "FR-089 to FR-096",
+    "Scenarios": "TS-045 to TS-048",
+    "_heading": "N. Traceability"
+   },
+   {
+    "Code": "AMD",
+    "Requirements": "FR-097 to FR-104",
+    "Scenarios": "TS-049 to TS-052",
+    "_heading": "N. Traceability"
+   },
+   {
+    "Code": "FIN",
+    "Requirements": "FR-105 to FR-112",
+    "Scenarios": "TS-053 to TS-056",
+    "_heading": "N. Traceability"
+   },
+   {
+    "Code": "WEB",
+    "Requirements": "FR-113 to FR-120",
+    "Scenarios": "TS-057 to TS-060",
+    "_heading": "N. Traceability"
+   },
+   {
+    "Code": "OPS",
+    "Requirements": "FR-121 to FR-128",
+    "Scenarios": "TS-061 to TS-064",
+    "_heading": "N. Traceability"
+   }
+  ],
+  "glossary": [
+   {
+    "Term": "Tenant",
+    "Meaning": "A retail organization with its own customers, branches, configuration and accounting scope.",
+    "_heading": "5. Introduction and scope"
+   },
+   {
+    "Term": "Principal",
+    "Meaning": "Net cash selling price less deposit in the pilot model.",
+    "_heading": "5. Introduction and scope"
+   },
+   {
+    "Term": "Term charge",
+    "Meaning": "A separately disclosed amount for the agreed period. A total-term rate is distinct from a periodic rate.",
+    "_heading": "5. Introduction and scope"
+   },
+   {
+    "Term": "Due",
+    "Meaning": "One scheduled row with an effective date and components.",
+    "_heading": "5. Introduction and scope"
+   },
+   {
+    "Term": "Allocation",
+    "Meaning": "An immutable application of verified funds or credit to an obligation.",
+    "_heading": "5. Introduction and scope"
+   },
+   {
+    "Term": "DPD",
+    "Meaning": "Calendar days past the oldest unpaid effective due date, floored at zero.",
+    "_heading": "5. Introduction and scope"
+   },
+   {
+    "Term": "Payoff",
+    "Meaning": "A time-limited calculation for settling all remaining obligations.",
+    "_heading": "5. Introduction and scope"
+   },
+   {
+    "Term": "KHQR",
+    "Meaning": "Cambodian QR payment format used through an approved receiving bank or gateway.",
+    "_heading": "5. Introduction and scope"
+   }
+  ],
+  "role": [
+   {
+    "Code": "ORG",
+    "Module": "Tenant, branch and staff administration",
+    "Lead role": "Owner",
+    "_heading": "6. Operating model"
+   },
+   {
+    "Code": "CUS",
+    "Module": "Customer and guarantor records",
+    "Lead role": "Sales officer",
+    "_heading": "6. Operating model"
+   },
+   {
+    "Code": "SKU",
+    "Module": "Products, assets and reservations",
+    "Lead role": "Inventory officer",
+    "_heading": "6. Operating model"
+   },
+   {
+    "Code": "PLN",
+    "Module": "Plan design and quotation",
+    "Lead role": "Finance manager",
+    "_heading": "6. Operating model"
+   },
+   {
+    "Code": "APP",
+    "Module": "Applications and decisions",
+    "Lead role": "Credit reviewer",
+    "_heading": "6. Operating model"
+   },
+   {
+    "Code": "CTR",
+    "Module": "Agreements, deposits and delivery",
+    "Lead role": "Branch manager",
+    "_heading": "6. Operating model"
+   },
+   {
+    "Code": "SCH",
+    "Module": "Installment schedule engine",
+    "Lead role": "Finance manager",
+    "_heading": "6. Operating model"
+   },
+   {
+    "Code": "PAY",
+    "Module": "Cash and Bakong KHQR collection",
+    "Lead role": "Cashier",
+    "_heading": "6. Operating model"
+   },
+   {
+    "Code": "ALC",
+    "Module": "Payment allocation and adjustments",
+    "Lead role": "Accountant",
+    "_heading": "6. Operating model"
+   },
+   {
+    "Code": "ARR",
+    "Module": "Overdue monitoring and charges",
+    "Lead role": "Collections lead",
+    "_heading": "6. Operating model"
+   },
+   {
+    "Code": "COL",
+    "Module": "Collections and respectful communication",
+    "Lead role": "Collector",
+    "_heading": "6. Operating model"
+   },
+   {
+    "Code": "SET",
+    "Module": "Early payoff and closure",
+    "Lead role": "Finance manager",
+    "_heading": "6. Operating model"
+   },
+   {
+    "Code": "AMD",
+    "Module": "Rescheduling, returns and loss review",
+    "Lead role": "Credit reviewer",
+    "_heading": "6. Operating model"
+   },
+   {
+    "Code": "FIN",
+    "Module": "Cash control and settlement",
+    "Lead role": "Accountant",
+    "_heading": "6. Operating model"
+   },
+   {
+    "Code": "WEB",
+    "Module": "Customer portal and Telegram",
+    "Lead role": "Customer",
+    "_heading": "6. Operating model"
+   },
+   {
+    "Code": "OPS",
+    "Module": "Reporting, audit and resilience",
+    "Lead role": "Administrator",
+    "_heading": "6. Operating model"
+   }
+  ],
+  "error_code": [
+   {
+    "HTTP": "401",
+    "Condition": "Expired session",
+    "Expected response": "Authenticate and recover the original reference.",
+    "_heading": "18. Error and recovery contracts"
+   },
+   {
+    "HTTP": "403",
+    "Condition": "Role denied",
+    "Expected response": "Suppress controlled action and record the denial.",
+    "_heading": "18. Error and recovery contracts"
+   },
+   {
+    "HTTP": "404",
+    "Condition": "Foreign or absent resource",
+    "Expected response": "Return the same generic response.",
+    "_heading": "18. Error and recovery contracts"
+   },
+   {
+    "HTTP": "409",
+    "Condition": "Payment pending or duplicate asset",
+    "Expected response": "Reload the authoritative state.",
+    "_heading": "18. Error and recovery contracts"
+   },
+   {
+    "HTTP": "412",
+    "Condition": "Version mismatch",
+    "Expected response": "Compare revisions before repeating acceptance.",
+    "_heading": "18. Error and recovery contracts"
+   },
+   {
+    "HTTP": "422",
+    "Condition": "Invalid amount or schedule",
+    "Expected response": "Show the exact field and correction.",
+    "_heading": "18. Error and recovery contracts"
+   },
+   {
+    "HTTP": "429",
+    "Condition": "Excessive requests",
+    "Expected response": "Honor Retry-After and preserve the original key.",
+    "_heading": "18. Error and recovery contracts"
+   },
+   {
+    "HTTP": "503",
+    "Condition": "Unavailable provider or ledger",
+    "Expected response": "Show unknown status and reconcile before retry.",
+    "_heading": "18. Error and recovery contracts"
+   }
+  ],
+  "functional_requirement": [
+   {
+    "Req ID": "FR-001",
+    "Requirement Title": "Onboarding",
+    "Prio": "P2",
+    "_module": "ORG"
+   },
+   {
+    "Req ID": "FR-002",
+    "Requirement Title": "Branch register",
+    "Prio": "P1",
+    "_module": "ORG"
+   },
+   {
+    "Req ID": "FR-003",
+    "Requirement Title": "Merchant accounts",
+    "Prio": "P1",
+    "_module": "ORG"
+   },
+   {
+    "Req ID": "FR-004",
+    "Requirement Title": "Operator scope",
+    "Prio": "P1",
+    "_module": "ORG"
+   },
+   {
+    "Req ID": "FR-005",
+    "Requirement Title": "Duty separation",
+    "Prio": "P1",
+    "_module": "ORG"
+   },
+   {
+    "Req ID": "FR-006",
+    "Requirement Title": "Terminal access",
+    "Prio": "P1",
+    "_module": "ORG"
+   },
+   {
+    "Req ID": "FR-007",
+    "Requirement Title": "Branch suspension",
+    "Prio": "P1",
+    "_module": "ORG"
+   },
+   {
+    "Req ID": "FR-008",
+    "Requirement Title": "Offboarding",
+    "Prio": "P1",
+    "_module": "ORG"
+   },
+   {
+    "Req ID": "FR-009",
+    "Requirement Title": "Registration",
+    "Prio": "P1",
+    "_module": "CUS"
+   },
+   {
+    "Req ID": "FR-010",
+    "Requirement Title": "Contact verification",
+    "Prio": "P1",
+    "_module": "CUS"
+   },
+   {
+    "Req ID": "FR-011",
+    "Requirement Title": "Duplicate check",
+    "Prio": "P1",
+    "_module": "CUS"
+   },
+   {
+    "Req ID": "FR-012",
+    "Requirement Title": "Identity evidence",
+    "Prio": "P1",
+    "_module": "CUS"
+   },
+   {
+    "Req ID": "FR-013",
+    "Requirement Title": "Privacy controls",
+    "Prio": "P1",
+    "_module": "CUS"
+   },
+   {
+    "Req ID": "FR-014",
+    "Requirement Title": "Guarantor linkage",
+    "Prio": "P1",
+    "_module": "CUS"
+   },
+   {
+    "Req ID": "FR-015",
+    "Requirement Title": "Profile changes",
+    "Prio": "P1",
+    "_module": "CUS"
+   },
+   {
+    "Req ID": "FR-016",
+    "Requirement Title": "Customer history",
+    "Prio": "P1",
+    "_module": "CUS"
+   },
+   {
+    "Req ID": "FR-017",
+    "Requirement Title": "Catalogue",
+    "Prio": "P1",
+    "_module": "SKU"
+   },
+   {
+    "Req ID": "FR-018",
+    "Requirement Title": "Serial tracking",
+    "Prio": "P1",
+    "_module": "SKU"
+   },
+   {
+    "Req ID": "FR-019",
+    "Requirement Title": "Cash price",
+    "Prio": "P1",
+    "_module": "SKU"
+   },
+   {
+    "Req ID": "FR-020",
+    "Requirement Title": "Inventory check",
+    "Prio": "P1",
+    "_module": "SKU"
+   },
+   {
+    "Req ID": "FR-021",
+    "Requirement Title": "Exclusive hold",
+    "Prio": "P1",
+    "_module": "SKU"
+   },
+   {
+    "Req ID": "FR-022",
+    "Requirement Title": "Hold expiry",
+    "Prio": "P1",
+    "_module": "SKU"
+   },
+   {
+    "Req ID": "FR-023",
+    "Requirement Title": "Substitution",
+    "Prio": "P1",
+    "_module": "SKU"
+   },
+   {
+    "Req ID": "FR-024",
+    "Requirement Title": "Handover evidence",
+    "Prio": "P1",
+    "_module": "SKU"
+   },
+   {
+    "Req ID": "FR-025",
+    "Requirement Title": "Plan lifecycle",
+    "Prio": "P1",
+    "_module": "PLN"
+   },
+   {
+    "Req ID": "FR-026",
+    "Requirement Title": "Currency",
+    "Prio": "P1",
+    "_module": "PLN"
+   },
+   {
+    "Req ID": "FR-027",
+    "Requirement Title": "Down payment",
+    "Prio": "P1",
+    "_module": "PLN"
+   },
+   {
+    "Req ID": "FR-028",
+    "Requirement Title": "Tenor",
+    "Prio": "P1",
+    "_module": "PLN"
+   },
+   {
+    "Req ID": "FR-029",
+    "Requirement Title": "Calculation method",
+    "Prio": "P1",
+    "_module": "PLN"
+   },
+   {
+    "Req ID": "FR-030",
+    "Requirement Title": "Disclosure",
+    "Prio": "P1",
+    "_module": "PLN"
+   },
+   {
+    "Req ID": "FR-031",
+    "Requirement Title": "Quote lifetime",
+    "Prio": "P1",
+    "_module": "PLN"
+   },
+   {
+    "Req ID": "FR-032",
+    "Requirement Title": "Comparison",
+    "Prio": "P1",
+    "_module": "PLN"
+   },
+   {
+    "Req ID": "FR-033",
+    "Requirement Title": "Submission",
+    "Prio": "P1",
+    "_module": "APP"
+   },
+   {
+    "Req ID": "FR-034",
+    "Requirement Title": "Affordability worksheet",
+    "Prio": "P1",
+    "_module": "APP"
+   },
+   {
+    "Req ID": "FR-035",
+    "Requirement Title": "Exposure",
+    "Prio": "P1",
+    "_module": "APP"
+   },
+   {
+    "Req ID": "FR-036",
+    "Requirement Title": "Manual review",
+    "Prio": "P1",
+    "_module": "APP"
+   },
+   {
+    "Req ID": "FR-037",
+    "Requirement Title": "Approval authority",
+    "Prio": "P1",
+    "_module": "APP"
+   },
+   {
+    "Req ID": "FR-038",
+    "Requirement Title": "Request changes",
+    "Prio": "P1",
+    "_module": "APP"
+   },
+   {
+    "Req ID": "FR-039",
+    "Requirement Title": "Revision binding",
+    "Prio": "P1",
+    "_module": "APP"
+   },
+   {
+    "Req ID": "FR-040",
+    "Requirement Title": "Decision history",
+    "Prio": "P1",
+    "_module": "APP"
+   },
+   {
+    "Req ID": "FR-041",
+    "Requirement Title": "Contract issue",
+    "Prio": "P1",
+    "_module": "CTR"
+   },
+   {
+    "Req ID": "FR-042",
+    "Requirement Title": "Document preview",
+    "Prio": "P1",
+    "_module": "CTR"
+   },
+   {
+    "Req ID": "FR-043",
+    "Requirement Title": "Acceptance",
+    "Prio": "P1",
+    "_module": "CTR"
+   },
+   {
+    "Req ID": "FR-044",
+    "Requirement Title": "Deposit receipt",
+    "Prio": "P1",
+    "_module": "CTR"
+   },
+   {
+    "Req ID": "FR-045",
+    "Requirement Title": "Activation gate",
+    "Prio": "P1",
+    "_module": "CTR"
+   },
+   {
+    "Req ID": "FR-046",
+    "Requirement Title": "Delivery",
+    "Prio": "P1",
+    "_module": "CTR"
+   },
+   {
+    "Req ID": "FR-047",
+    "Requirement Title": "Pre-delivery cancellation",
+    "Prio": "P1",
+    "_module": "CTR"
+   },
+   {
+    "Req ID": "FR-048",
+    "Requirement Title": "Customer copy",
+    "Prio": "P1",
+    "_module": "CTR"
+   },
+   {
+    "Req ID": "FR-049",
+    "Requirement Title": "Principal",
+    "Prio": "P1",
+    "_module": "SCH"
+   },
+   {
+    "Req ID": "FR-050",
+    "Requirement Title": "Zero-charge split",
+    "Prio": "P1",
+    "_module": "SCH"
+   },
+   {
+    "Req ID": "FR-051",
+    "Requirement Title": "Flat term",
+    "Prio": "P1",
+    "_module": "SCH"
+   },
+   {
+    "Req ID": "FR-052",
+    "Requirement Title": "Reducing balance",
+    "Prio": "P1",
+    "_module": "SCH"
+   },
+   {
+    "Req ID": "FR-053",
+    "Requirement Title": "Date anchoring",
+    "Prio": "P1",
+    "_module": "SCH"
+   },
+   {
+    "Req ID": "FR-054",
+    "Requirement Title": "Holiday rules",
+    "Prio": "P1",
+    "_module": "SCH"
+   },
+   {
+    "Req ID": "FR-055",
+    "Requirement Title": "Integrity",
+    "Prio": "P1",
+    "_module": "SCH"
+   },
+   {
+    "Req ID": "FR-056",
+    "Requirement Title": "Version history",
+    "Prio": "P1",
+    "_module": "SCH"
+   },
+   {
+    "Req ID": "FR-057",
+    "Requirement Title": "Cash posting",
+    "Prio": "P1",
+    "_module": "PAY"
+   },
+   {
+    "Req ID": "FR-058",
+    "Requirement Title": "Dynamic KHQR",
+    "Prio": "P1",
+    "_module": "PAY"
+   },
+   {
+    "Req ID": "FR-059",
+    "Requirement Title": "Authentication",
+    "Prio": "P1",
+    "_module": "PAY"
+   },
+   {
+    "Req ID": "FR-060",
+    "Requirement Title": "Payment matching",
+    "Prio": "P1",
+    "_module": "PAY"
+   },
+   {
+    "Req ID": "FR-061",
+    "Requirement Title": "Replay control",
+    "Prio": "P1",
+    "_module": "PAY"
+   },
+   {
+    "Req ID": "FR-062",
+    "Requirement Title": "Late settlement",
+    "Prio": "P1",
+    "_module": "PAY"
+   },
+   {
+    "Req ID": "FR-063",
+    "Requirement Title": "Receipt issuance",
+    "Prio": "P1",
+    "_module": "PAY"
+   },
+   {
+    "Req ID": "FR-064",
+    "Requirement Title": "Recovery",
+    "Prio": "P1",
+    "_module": "PAY"
+   },
+   {
+    "Req ID": "FR-065",
+    "Requirement Title": "Waterfall",
+    "Prio": "P1",
+    "_module": "ALC"
+   },
+   {
+    "Req ID": "FR-066",
+    "Requirement Title": "Partial payments",
+    "Prio": "P1",
+    "_module": "ALC"
+   },
+   {
+    "Req ID": "FR-067",
+    "Requirement Title": "Multiple dues",
+    "Prio": "P1",
+    "_module": "ALC"
+   },
+   {
+    "Req ID": "FR-068",
+    "Requirement Title": "Unapplied funds",
+    "Prio": "P1",
+    "_module": "ALC"
+   },
+   {
+    "Req ID": "FR-069",
+    "Requirement Title": "Advance payment",
+    "Prio": "P1",
+    "_module": "ALC"
+   },
+   {
+    "Req ID": "FR-070",
+    "Requirement Title": "Payment correction",
+    "Prio": "P1",
+    "_module": "ALC"
+   },
+   {
+    "Req ID": "FR-071",
+    "Requirement Title": "Credit refund",
+    "Prio": "P1",
+    "_module": "ALC"
+   },
+   {
+    "Req ID": "FR-072",
+    "Requirement Title": "Control totals",
+    "Prio": "P1",
+    "_module": "ALC"
+   },
+   {
+    "Req ID": "FR-073",
+    "Requirement Title": "Overdue detection",
+    "Prio": "P1",
+    "_module": "ARR"
+   },
+   {
+    "Req ID": "FR-074",
+    "Requirement Title": "Aging",
+    "Prio": "P1",
+    "_module": "ARR"
+   },
+   {
+    "Req ID": "FR-075",
+    "Requirement Title": "Grace interval",
+    "Prio": "P1",
+    "_module": "ARR"
+   },
+   {
+    "Req ID": "FR-076",
+    "Requirement Title": "Fee controls",
+    "Prio": "P1",
+    "_module": "ARR"
+   },
+   {
+    "Req ID": "FR-077",
+    "Requirement Title": "Assessment",
+    "Prio": "P2",
+    "_module": "ARR"
+   },
+   {
+    "Req ID": "FR-078",
+    "Requirement Title": "Waiver",
+    "Prio": "P2",
+    "_module": "ARR"
+   },
+   {
+    "Req ID": "FR-079",
+    "Requirement Title": "Recalculation",
+    "Prio": "P1",
+    "_module": "ARR"
+   },
+   {
+    "Req ID": "FR-080",
+    "Requirement Title": "Pause",
+    "Prio": "P2",
+    "_module": "ARR"
+   },
+   {
+    "Req ID": "FR-081",
+    "Requirement Title": "Work queue",
+    "Prio": "P2",
+    "_module": "COL"
+   },
+   {
+    "Req ID": "FR-082",
+    "Requirement Title": "Reminder cadence",
+    "Prio": "P2",
+    "_module": "COL"
+   },
+   {
+    "Req ID": "FR-083",
+    "Requirement Title": "Contact boundaries",
+    "Prio": "P2",
+    "_module": "COL"
+   },
+   {
+    "Req ID": "FR-084",
+    "Requirement Title": "Privacy",
+    "Prio": "P2",
+    "_module": "COL"
+   },
+   {
+    "Req ID": "FR-085",
+    "Requirement Title": "Promises",
+    "Prio": "P2",
+    "_module": "COL"
+   },
+   {
+    "Req ID": "FR-086",
+    "Requirement Title": "Disputes",
+    "Prio": "P2",
+    "_module": "COL"
+   },
+   {
+    "Req ID": "FR-087",
+    "Requirement Title": "Hardship requests",
+    "Prio": "P2",
+    "_module": "COL"
+   },
+   {
+    "Req ID": "FR-088",
+    "Requirement Title": "Closure",
+    "Prio": "P2",
+    "_module": "COL"
+   },
+   {
+    "Req ID": "FR-089",
+    "Requirement Title": "Payoff preview",
+    "Prio": "P2",
+    "_module": "SET"
+   },
+   {
+    "Req ID": "FR-090",
+    "Requirement Title": "Unearned charges",
+    "Prio": "P2",
+    "_module": "SET"
+   },
+   {
+    "Req ID": "FR-091",
+    "Requirement Title": "Quote expiry",
+    "Prio": "P2",
+    "_module": "SET"
+   },
+   {
+    "Req ID": "FR-092",
+    "Requirement Title": "Payoff settlement",
+    "Prio": "P2",
+    "_module": "SET"
+   },
+   {
+    "Req ID": "FR-093",
+    "Requirement Title": "Pending review",
+    "Prio": "P2",
+    "_module": "SET"
+   },
+   {
+    "Req ID": "FR-094",
+    "Requirement Title": "Clearance letter",
+    "Prio": "P2",
+    "_module": "SET"
+   },
+   {
+    "Req ID": "FR-095",
+    "Requirement Title": "Release tracking",
+    "Prio": "P2",
+    "_module": "SET"
+   },
+   {
+    "Req ID": "FR-096",
+    "Requirement Title": "Reopening",
+    "Prio": "P2",
+    "_module": "SET"
+   },
+   {
+    "Req ID": "FR-097",
+    "Requirement Title": "Reschedule request",
+    "Prio": "P2",
+    "_module": "AMD"
+   },
+   {
+    "Req ID": "FR-098",
+    "Requirement Title": "Balance snapshot",
+    "Prio": "P2",
+    "_module": "AMD"
+   },
+   {
+    "Req ID": "FR-099",
+    "Requirement Title": "Comparison",
+    "Prio": "P2",
+    "_module": "AMD"
+   },
+   {
+    "Req ID": "FR-100",
+    "Requirement Title": "Consent",
+    "Prio": "P2",
+    "_module": "AMD"
+   },
+   {
+    "Req ID": "FR-101",
+    "Requirement Title": "Atomic replacement",
+    "Prio": "P2",
+    "_module": "AMD"
+   },
+   {
+    "Req ID": "FR-102",
+    "Requirement Title": "Returned assets",
+    "Prio": "P2",
+    "_module": "AMD"
+   },
+   {
+    "Req ID": "FR-103",
+    "Requirement Title": "Settlement adjustment",
+    "Prio": "P2",
+    "_module": "AMD"
+   },
+   {
+    "Req ID": "FR-104",
+    "Requirement Title": "Loss recognition",
+    "Prio": "P2",
+    "_module": "AMD"
+   },
+   {
+    "Req ID": "FR-105",
+    "Requirement Title": "Opening drawer",
+    "Prio": "P1",
+    "_module": "FIN"
+   },
+   {
+    "Req ID": "FR-106",
+    "Requirement Title": "Cash custody",
+    "Prio": "P1",
+    "_module": "FIN"
+   },
+   {
+    "Req ID": "FR-107",
+    "Requirement Title": "Blind close",
+    "Prio": "P1",
+    "_module": "FIN"
+   },
+   {
+    "Req ID": "FR-108",
+    "Requirement Title": "Discrepancy",
+    "Prio": "P1",
+    "_module": "FIN"
+   },
+   {
+    "Req ID": "FR-109",
+    "Requirement Title": "Bank match",
+    "Prio": "P1",
+    "_module": "FIN"
+   },
+   {
+    "Req ID": "FR-110",
+    "Requirement Title": "Posting integrity",
+    "Prio": "P1",
+    "_module": "FIN"
+   },
+   {
+    "Req ID": "FR-111",
+    "Requirement Title": "Period close",
+    "Prio": "P1",
+    "_module": "FIN"
+   },
+   {
+    "Req ID": "FR-112",
+    "Requirement Title": "Portfolio tie-out",
+    "Prio": "P1",
+    "_module": "FIN"
+   },
+   {
+    "Req ID": "FR-113",
+    "Requirement Title": "Activation",
+    "Prio": "P2",
+    "_module": "WEB"
+   },
+   {
+    "Req ID": "FR-114",
+    "Requirement Title": "Dashboard",
+    "Prio": "P2",
+    "_module": "WEB"
+   },
+   {
+    "Req ID": "FR-115",
+    "Requirement Title": "Schedule view",
+    "Prio": "P2",
+    "_module": "WEB"
+   },
+   {
+    "Req ID": "FR-116",
+    "Requirement Title": "Self-service payment",
+    "Prio": "P2",
+    "_module": "WEB"
+   },
+   {
+    "Req ID": "FR-117",
+    "Requirement Title": "Statements",
+    "Prio": "P2",
+    "_module": "WEB"
+   },
+   {
+    "Req ID": "FR-118",
+    "Requirement Title": "Telegram binding",
+    "Prio": "P2",
+    "_module": "WEB"
+   },
+   {
+    "Req ID": "FR-119",
+    "Requirement Title": "Preferences",
+    "Prio": "P2",
+    "_module": "WEB"
+   },
+   {
+    "Req ID": "FR-120",
+    "Requirement Title": "Support",
+    "Prio": "P2",
+    "_module": "WEB"
+   },
+   {
+    "Req ID": "FR-121",
+    "Requirement Title": "Portfolio reporting",
+    "Prio": "P1",
+    "_module": "OPS"
+   },
+   {
+    "Req ID": "FR-122",
+    "Requirement Title": "Collector results",
+    "Prio": "P2",
+    "_module": "OPS"
+   },
+   {
+    "Req ID": "FR-123",
+    "Requirement Title": "Export controls",
+    "Prio": "P1",
+    "_module": "OPS"
+   },
+   {
+    "Req ID": "FR-124",
+    "Requirement Title": "Audit trail",
+    "Prio": "P1",
+    "_module": "OPS"
+   },
+   {
+    "Req ID": "FR-125",
+    "Requirement Title": "Outage behavior",
+    "Prio": "P1",
+    "_module": "OPS"
+   },
+   {
+    "Req ID": "FR-126",
+    "Requirement Title": "Continuity reconciliation",
+    "Prio": "P1",
+    "_module": "OPS"
+   },
+   {
+    "Req ID": "FR-127",
+    "Requirement Title": "Recovery",
+    "Prio": "P2",
+    "_module": "OPS"
+   },
+   {
+    "Req ID": "FR-128",
+    "Requirement Title": "Retention and exit",
+    "Prio": "P2",
+    "_module": "OPS"
+   }
+  ],
+  "traceability": [
+   {
+    "Req ID": "FR-001",
+    "Tests": "TS-001",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-002",
+    "Tests": "TS-001",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-003",
+    "Tests": "TS-002",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-004",
+    "Tests": "TS-002",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-005",
+    "Tests": "TS-003",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-006",
+    "Tests": "TS-003",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-007",
+    "Tests": "TS-004",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-008",
+    "Tests": "TS-004",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-009",
+    "Tests": "TS-005",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-010",
+    "Tests": "TS-005",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-011",
+    "Tests": "TS-006",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-012",
+    "Tests": "TS-006",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-013",
+    "Tests": "TS-007",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-014",
+    "Tests": "TS-007",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-015",
+    "Tests": "TS-008",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-016",
+    "Tests": "TS-008",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-017",
+    "Tests": "TS-009",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-018",
+    "Tests": "TS-009",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-019",
+    "Tests": "TS-010",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-020",
+    "Tests": "TS-010",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-021",
+    "Tests": "TS-011",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-022",
+    "Tests": "TS-011",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-023",
+    "Tests": "TS-012",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-024",
+    "Tests": "TS-012",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-025",
+    "Tests": "TS-013",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-026",
+    "Tests": "TS-013",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-027",
+    "Tests": "TS-014",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-028",
+    "Tests": "TS-014",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-029",
+    "Tests": "TS-015",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-030",
+    "Tests": "TS-015",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-031",
+    "Tests": "TS-016",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-032",
+    "Tests": "TS-016",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-033",
+    "Tests": "TS-017",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-034",
+    "Tests": "TS-017",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-035",
+    "Tests": "TS-018",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-036",
+    "Tests": "TS-018",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-037",
+    "Tests": "TS-019",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-038",
+    "Tests": "TS-019",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-039",
+    "Tests": "TS-020",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-040",
+    "Tests": "TS-020",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-041",
+    "Tests": "TS-021",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-042",
+    "Tests": "TS-021",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-043",
+    "Tests": "TS-022",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-044",
+    "Tests": "TS-022",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-045",
+    "Tests": "TS-023",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-046",
+    "Tests": "TS-023",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-047",
+    "Tests": "TS-024",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-048",
+    "Tests": "TS-024",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-049",
+    "Tests": "TS-025",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-050",
+    "Tests": "TS-025",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-051",
+    "Tests": "TS-026",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-052",
+    "Tests": "TS-026",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-053",
+    "Tests": "TS-027",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-054",
+    "Tests": "TS-027",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-055",
+    "Tests": "TS-028",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-056",
+    "Tests": "TS-028",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-057",
+    "Tests": "TS-029",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-058",
+    "Tests": "TS-029",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-059",
+    "Tests": "TS-030",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-060",
+    "Tests": "TS-030",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-061",
+    "Tests": "TS-031",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-062",
+    "Tests": "TS-031",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-063",
+    "Tests": "TS-032",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-064",
+    "Tests": "TS-032",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-065",
+    "Tests": "TS-033",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-066",
+    "Tests": "TS-033",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-067",
+    "Tests": "TS-034",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-068",
+    "Tests": "TS-034",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-069",
+    "Tests": "TS-035",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-070",
+    "Tests": "TS-035",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-071",
+    "Tests": "TS-036",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-072",
+    "Tests": "TS-036",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-073",
+    "Tests": "TS-037",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-074",
+    "Tests": "TS-037",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-075",
+    "Tests": "TS-038",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-076",
+    "Tests": "TS-038",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-077",
+    "Tests": "TS-039",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-078",
+    "Tests": "TS-039",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-079",
+    "Tests": "TS-040",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-080",
+    "Tests": "TS-040",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-081",
+    "Tests": "TS-041",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-082",
+    "Tests": "TS-041",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-083",
+    "Tests": "TS-042",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-084",
+    "Tests": "TS-042",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-085",
+    "Tests": "TS-043",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-086",
+    "Tests": "TS-043",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-087",
+    "Tests": "TS-044",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-088",
+    "Tests": "TS-044",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-089",
+    "Tests": "TS-045",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-090",
+    "Tests": "TS-045",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-091",
+    "Tests": "TS-046",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-092",
+    "Tests": "TS-046",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-093",
+    "Tests": "TS-047",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-094",
+    "Tests": "TS-047",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-095",
+    "Tests": "TS-048",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-096",
+    "Tests": "TS-048",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-097",
+    "Tests": "TS-049",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-098",
+    "Tests": "TS-049",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-099",
+    "Tests": "TS-050",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-100",
+    "Tests": "TS-050",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-101",
+    "Tests": "TS-051",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-102",
+    "Tests": "TS-051",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-103",
+    "Tests": "TS-052",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-104",
+    "Tests": "TS-052",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-105",
+    "Tests": "TS-053",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-106",
+    "Tests": "TS-053",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-107",
+    "Tests": "TS-054",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-108",
+    "Tests": "TS-054",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-109",
+    "Tests": "TS-055",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-110",
+    "Tests": "TS-055",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-111",
+    "Tests": "TS-056",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-112",
+    "Tests": "TS-056",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-113",
+    "Tests": "TS-057",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-114",
+    "Tests": "TS-057",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-115",
+    "Tests": "TS-058",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-116",
+    "Tests": "TS-058",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-117",
+    "Tests": "TS-059",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-118",
+    "Tests": "TS-059",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-119",
+    "Tests": "TS-060",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-120",
+    "Tests": "TS-060",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-121",
+    "Tests": "TS-061",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-122",
+    "Tests": "TS-061",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-123",
+    "Tests": "TS-062",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-124",
+    "Tests": "TS-062",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-125",
+    "Tests": "TS-063",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-126",
+    "Tests": "TS-063",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-127",
+    "Tests": "TS-064",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   },
+   {
+    "Req ID": "FR-128",
+    "Tests": "TS-064",
+    "AC": "",
+    "API endpoints": "",
+    "UI screens": ""
+   }
+  ]
+ }
+}
