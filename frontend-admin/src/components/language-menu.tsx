@@ -16,6 +16,18 @@ function Flag({ code }: { code: string }) {
       </svg>
     );
   }
+  if (code === "zh") {
+    return (
+      <svg viewBox="0 0 24 16" className="h-3.5 w-5 shrink-0 rounded-[2px] border border-border/40" aria-hidden="true">
+        <rect width="24" height="16" fill="#DE2910" />
+        <polygon points="5,2.2 5.7,4.3 7.9,4.3 6.1,5.6 6.8,7.7 5,6.4 3.2,7.7 3.9,5.6 2.1,4.3 4.3,4.3" fill="#FFDE00" />
+        <circle cx="9.6" cy="2.6" r="0.7" fill="#FFDE00" />
+        <circle cx="11" cy="4.2" r="0.7" fill="#FFDE00" />
+        <circle cx="11" cy="6.4" r="0.7" fill="#FFDE00" />
+        <circle cx="9.6" cy="8" r="0.7" fill="#FFDE00" />
+      </svg>
+    );
+  }
   return (
     <svg viewBox="0 0 24 16" className="h-3.5 w-5 shrink-0 rounded-[2px] border border-border/40" aria-hidden="true">
       <rect width="24" height="16" fill="#012169" />

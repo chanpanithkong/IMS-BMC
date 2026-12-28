@@ -1,10 +1,13 @@
 import km from "./locales/km.json";
+import zh from "./locales/zh.json";
 
-export type Lang = "en" | "km";
-const dict: Record<string, string> = km as Record<string, string>;
+export type Lang = "en" | "km" | "zh";
+const kmDict: Record<string, string> = km as Record<string, string>;
+const zhDict: Record<string, string> = zh as Record<string, string>;
 
 export function tr(key: string, lang: Lang = "en"): string {
-  if (lang === "km") return dict[key] ?? key;
+  if (lang === "km") return kmDict[key] ?? key;
+  if (lang === "zh") return zhDict[key] ?? key;
   return key;
 }
 

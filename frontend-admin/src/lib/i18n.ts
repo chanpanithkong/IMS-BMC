@@ -1,14 +1,17 @@
 import km from "@/lib/locales/km.json";
+import zh from "@/lib/locales/zh.json";
 
 /** The languages a person can choose. Another one also needs its word list in lib/locales and an entry in DICTIONARY. */
 export const LANGUAGES = [
   { code: "en", name: "English" },
   { code: "km", name: "ខ្មែរ" },
+  { code: "zh", name: "中文" },
 ] as const;
 
 export type Lang = (typeof LANGUAGES)[number]["code"];
 
 const KM = km as Record<string, string>;
+const ZH = zh as Record<string, string>;
 let current: Lang = "km";
 
 const KM_MONTHS = ["មករា", "កុម្ភៈ", "មីនា", "មេសា", "ឧសភា", "មិថុនា", "កក្កដា", "សីហា", "កញ្ញា", "តុលា", "វិច្ឆិកា", "ធ្នូ"];
@@ -64,6 +67,9 @@ export function translate(
   if (lang === "km") {
     const normalized = text.trim().toUpperCase().replace(/\s+/g, "_");
     out = KM[text] ?? KM[text.trim()] ?? KM[normalized] ?? text;
+  } else if (lang === "zh") {
+    const normalized = text.trim().toUpperCase().replace(/\s+/g, "_");
+    out = ZH[text] ?? ZH[text.trim()] ?? ZH[normalized] ?? text;
   }
   if (vars) {
     out = out.replace(/\{(\w+)\}/g, (m, k) => (vars[k] ?? m) + "");
@@ -77,6 +83,9 @@ export function tStatus(status: string, lang: Lang = current): string {
   const key = status.toUpperCase();
   if (lang === "km" && KM[key]) {
     return KM[key];
+  }
+  if (lang === "zh" && ZH[key]) {
+    return ZH[key];
   }
   if (AS_IS[key]) return AS_IS[key];
   const text = status.replaceAll("_", " ").toLowerCase();
@@ -126,6 +135,28 @@ export const DICTIONARY = {
       exportExcel: "ទាញយក Excel (.xlsx)",
       totalUsd: "សរុប (ដុល្លារ)",
       totalKhr: "សរុប (រៀល)",
+    },
+  },
+  zh: {
+    appTitle: "IMS",
+    appSubtitle: "分期付款管理系统",
+    searchPlaceholder: "搜索或跳转页面 (Ctrl+K)...",
+    quickCreate: "快速新建",
+    logout: "退出登录",
+    nav: { dashboard: "仪表盘" },
+    common: {
+      add: "新增",
+      save: "保存",
+      cancel: "取消",
+      search: "搜索...",
+      loading: "加载中...",
+      empty: "暂无记录",
+      actions: "操作",
+      status: "状态",
+      exportPdf: "导出 PDF",
+      exportExcel: "导出 Excel (.xlsx)",
+      totalUsd: "合计 (美元)",
+      totalKhr: "合计 (瑞尔)",
     },
   },
 } as const;

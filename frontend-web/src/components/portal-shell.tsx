@@ -31,8 +31,9 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
   const [storefront, setStorefront] = useState<StorefrontData | null>(null);
 
   useEffect(() => {
-    const saved = localStorage.getItem(WEB_LANG_KEY);
-    if (saved === "km" || saved === "en") setLangState(saved);
+    const cookieMatch = document.cookie.match(/(?:^|;\s*)ims_web_locale=(en|km|zh)/);
+    const saved = cookieMatch?.[1] || localStorage.getItem(WEB_LANG_KEY);
+    if (saved === "km" || saved === "en" || saved === "zh") setLangState(saved);
     setSignedIn(Boolean(getWebToken()));
     setDark(document.documentElement.classList.contains("dark"));
     webFetch<StorefrontData>("/public/storefront").then(setStorefront).catch(() => {});

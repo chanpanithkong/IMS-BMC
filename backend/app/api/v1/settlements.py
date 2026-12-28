@@ -613,13 +613,13 @@ async def issue_clearance(body: Body, request: Request, closure_id: uuid.UUID, u
 
 
 @router.get("/clearances/{clearance_id}/pdf")
-async def download_clearance_pdf(clearance_id: uuid.UUID, _: CurrentUser = Depends(require_permission(MS, "export")), scope: Scope = Depends(get_scope), db: AsyncSession = Depends(get_db)):
+async def download_clearance_pdf(clearance_id: uuid.UUID, locale: str = "en", _: CurrentUser = Depends(require_permission(MS, "export")), scope: Scope = Depends(get_scope), db: AsyncSession = Depends(get_db)):
     cert = await db.get(ClearanceCertificate, clearance_id)
     if not cert:
         raise not_found("Clearance certificate")
     scope.check(cert.branch_id, "Clearance certificate")
     settings = await get_system_settings(db)
-    pdf_bytes = clearance_pdf(settings, cert.certificate_no, cert.snapshot)
+    pdf_bytes = clearance_pdf(settings, cert.certificate_no, cert.snapshot, locale=locale if locale in ("en", "km", "zh") else "en")
     return Response(content=pdf_bytes, media_type="application/pdf", headers={"Content-Disposition": f'inline; filename="{cert.certificate_no}.pdf"'})
 
 

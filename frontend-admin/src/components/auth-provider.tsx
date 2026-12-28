@@ -50,7 +50,7 @@ interface AuthContextValue {
   branches: BranchOption[];
   activeBranchId: string;
   setActiveBranchId: (id: string) => void;
-  t: (typeof DICTIONARY)["en"] | (typeof DICTIONARY)["km"];
+  t: (typeof DICTIONARY)[Lang];
   tr: (text: string, vars?: Record<string, string | number | null | undefined>) => string;
   ts: (status: string) => string;
   can: (module: string, action?: string) => boolean;

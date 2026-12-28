@@ -218,12 +218,17 @@ def qr_svg(payload: str) -> str:
     return out.getvalue().decode()
 
 
-def clearance_pdf(org: Any, certificate_no: str, snap: dict[str, Any]) -> bytes:
-    """FR-094: Immutable bilingual paid clearance certificate retaining its original reference."""
+def clearance_pdf(org: Any, certificate_no: str, snap: dict[str, Any], locale: str = "en") -> bytes:
+    """FR-094: Immutable localized paid clearance certificate (?locale=en|km|zh) retaining its original reference."""
     pdf = Paper("A4", 10)
     pdf.note = f"Clearance Certificate {certificate_no}"
     pdf.add_page()
-    _head(pdf, org, snap.get("branch"), "CLEARANCE CERTIFICATE / វិញ្ញាបនបត្របង់ផ្តាច់", certificate_no)
+    titles = {
+        "en": "CLEARANCE CERTIFICATE",
+        "km": "វិញ្ញាបនបត្របង់ផ្តាច់ / CLEARANCE CERTIFICATE",
+        "zh": "CLEARANCE CERTIFICATE (ZH)",
+    }
+    _head(pdf, org, snap.get("branch"), titles.get(locale, "CLEARANCE CERTIFICATE / វិញ្ញាបនបត្របង់ផ្តាច់"), certificate_no)
     cust = snap.get("customer") or {}
     goods = snap.get("goods") or {}
     c = snap.get("currency", "USD")
@@ -240,8 +245,9 @@ def clearance_pdf(org: Any, certificate_no: str, snap: dict[str, Any]) -> bytes:
         "Any separate title or ownership document release is recorded under its own controlled release receipt.",
         9, gap=2,
     )
-    pdf.line_text(
-        "វិញ្ញាបនបត្រនេះបញ្ជាក់ថាកាតព្វកិច្ចបង់រំលស់ក្រោមកិច្ចសន្យាខាងលើត្រូវបានបង់ផ្តាច់ពេញលេញ និងផ្ទៀងផ្ទាត់សមតុល្យសូន្យ។",
-        9, gap=6,
-    )
+    if locale in ("km", "en"):
+        pdf.line_text(
+            "វិញ្ញាបនបត្រនេះបញ្ជាក់ថាកាតព្វកិច្ចបង់រំលស់ក្រោមកិច្ចសន្យាខាងលើត្រូវបានបង់ផ្តាច់ពេញលេញ និងផ្ទៀងផ្ទាត់សមតុល្យសូន្យ។",
+            9, gap=6,
+        )
     return pdf.done()

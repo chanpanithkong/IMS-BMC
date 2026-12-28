@@ -346,7 +346,7 @@ async def issue_portal_download(body: DownloadIn, user: CurrentUser = Depends(ge
 
 
 @router.get("/portal/downloads/{token}")
-async def fetch_portal_download(token: str, user: CurrentUser = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+async def fetch_portal_download(token: str, locale: str = "en", user: CurrentUser = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
     """FR-117: Download fails in any different household's session or after expiry."""
     link = await _require_portal_link(db, user)
     tok = (await db.execute(select(PortalDownloadToken).where(PortalDownloadToken.token_hash == _sha256(token)))).scalar_one_or_none()
@@ -368,7 +368,7 @@ async def fetch_portal_download(token: str, user: CurrentUser = Depends(get_curr
         filename = f"{r.receipt_no}.pdf"
     else:
         cert = await db.get(ClearanceCertificate, tok.doc_id)
-        pdf = clearance_pdf(settings, cert.certificate_no, cert.snapshot)
+        pdf = clearance_pdf(settings, cert.certificate_no, cert.snapshot, locale=locale if locale in ("en", "km", "zh") else "en")
         filename = f"{cert.certificate_no}.pdf"
     await db.commit()
     return Response(content=pdf, media_type="application/pdf", headers={"Content-Disposition": f'inline; filename="{filename}"'})
