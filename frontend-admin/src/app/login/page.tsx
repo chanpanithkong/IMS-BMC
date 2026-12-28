@@ -36,10 +36,29 @@ export default function LoginPage() {
   const [demo, setDemo] = useState<DemoAccount[]>([]);
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [quickUser, setQuickUser] = useState("");
 
   useEffect(() => {
     apiFetch<DemoAccount[]>("/auth/demo-accounts").then(setDemo).catch(() => {});
   }, []);
+
+  const handleQuickLogin = async (acc: DemoAccount) => {
+    setError("");
+    setUsername(acc.username);
+    setPassword(acc.password);
+    setQuickUser(acc.username);
+    setSubmitting(true);
+    try {
+      const next = await login(acc.username, acc.password);
+      if (next.need === "code") setMfaRequired(true);
+      if (next.need === "password") setChangeToken(next.changeToken);
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Sign in failed");
+    } finally {
+      setSubmitting(false);
+      setQuickUser("");
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -189,26 +208,30 @@ export default function LoginPage() {
 
           {demo.length > 0 && !changeToken && (
             <div className="mt-6 border-t border-border pt-4">
-              <p className="mb-2.5 text-xs font-semibold text-muted-foreground khmer-safe">{tr("Test system: choose a demo account")}</p>
+              <p className="mb-2.5 text-xs font-semibold text-muted-foreground khmer-safe">{tr("Quick login (1-click demo accounts)")}</p>
               <div className="grid grid-cols-2 gap-1.5">
-                {demo.map((acc) => (
-                  <button
-                    key={acc.username}
-                    type="button"
-                    onClick={() => {
-                      setUsername(acc.username);
-                      setPassword(acc.password);
-                    }}
-                    className={`cursor-pointer rounded-lg border px-2.5 py-1.5 text-left transition-colors ${
-                      username === acc.username
-                        ? "border-primary/40 bg-accent text-accent-foreground"
-                        : "border-border bg-card text-foreground hover:bg-muted/50"
-                    }`}
-                  >
-                    <div className="text-xs font-medium khmer-safe">{(lang === "km" && acc.name_km) || acc.name_en}</div>
-                    <div className="text-[10.5px] text-muted-foreground">{acc.username}</div>
-                  </button>
-                ))}
+                {demo.map((acc) => {
+                  const busy = quickUser === acc.username;
+                  return (
+                    <button
+                      key={acc.username}
+                      type="button"
+                      disabled={submitting}
+                      onClick={() => handleQuickLogin(acc)}
+                      className={`flex cursor-pointer items-center justify-between rounded-lg border px-2.5 py-1.5 text-left transition-colors disabled:opacity-60 ${
+                        username === acc.username
+                          ? "border-primary/40 bg-accent text-accent-foreground"
+                          : "border-border bg-card text-foreground hover:border-primary/40 hover:bg-muted/50"
+                      }`}
+                    >
+                      <div className="min-w-0">
+                        <div className="truncate text-xs font-medium khmer-safe">{(lang === "km" && acc.name_km) || acc.name_en}</div>
+                        <div className="text-[10.5px] text-muted-foreground">{acc.username}</div>
+                      </div>
+                      {busy && <Loader2 className="ml-1.5 size-3.5 shrink-0 animate-spin text-primary" />}
+                    </button>
+                  );
+                })}
               </div>
             </div>
           )}

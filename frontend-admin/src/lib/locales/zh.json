@@ -1329,5 +1329,6 @@
   "Propose data-sharing approval": "Propose data-sharing approval",
   "New accounting connector": "New accounting connector",
   "Sync GL journals": "Sync GL journals",
-  "Register payment provider": "Register payment provider"
+  "Register payment provider": "Register payment provider",
+  "Quick login (1-click demo accounts)": "快速登录（一键演示账号）"
 }
