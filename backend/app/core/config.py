@@ -55,6 +55,20 @@ class Settings(BaseSettings):
     MESSAGING_SECRET_KEY: str = ""
     MESSAGING_INTERVAL_SECONDS: int = 15
 
+    # Encrypts customer identifiers and keys their matching index. Empty = JWT_SECRET_KEY is used.
+    # Changing it makes the saved identifiers unreadable.
+    IDENTITY_SECRET_KEY: str = ""
+
+    # KHQR provider: "sandbox" simulates a bank inside this system, "disabled" switches electronic collection off.
+    # A real bank needs its own adapter in services/khqr.py and institution-specific testing (SRS 21).
+    KHQR_PROVIDER: str = "disabled"
+    KHQR_CALLBACK_SECRET: str = ""
+    KHQR_INTENT_MINUTES: int = 5
+
+    # NFR-014: approvals, beneficiary changes and refunds need an account with two-step sign-in.
+    # Switched off only together with the demo accounts of a test system.
+    REQUIRE_APPROVAL_MFA: bool = True
+
 
 @lru_cache
 def get_settings() -> Settings:

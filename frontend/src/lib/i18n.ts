@@ -9,22 +9,24 @@ export const LANGUAGES = [
 export type Lang = (typeof LANGUAGES)[number]["code"];
 
 const KM = km as Record<string, string>;
-let current: Lang = "en";
+let current: Lang = "km";
 
 const KM_MONTHS = ["មករា", "កុម្ភៈ", "មីនា", "មេសា", "ឧសភា", "មិថុនា", "កក្កដា", "សីហា", "កញ្ញា", "តុលា", "វិច្ឆិកា", "ធ្នូ"];
 const KM_DAYS = ["អាទិត្យ", "ចន្ទ", "អង្គារ", "ពុធ", "ព្រហស្បតិ៍", "សុក្រ", "សៅរ៍"];
 
 /** A calendar day or month in words. Khmer names are kept here because many browsers do not have them. */
-export function formatDay(day: string | Date, lang: Lang = current, style: "short" | "full" | "month" | "month-year" = "short"): string {
+export function formatDay(day: string | Date, lang: Lang = current, style: "short" | "date" | "full" | "month" | "month-year" = "short"): string {
   const d = typeof day === "string" ? new Date(`${day.slice(0, 10)}T00:00:00`) : day;
   if (lang === "km") {
     const month = KM_MONTHS[d.getMonth()];
     if (style === "month") return month;
     if (style === "month-year") return `${month} ${d.getFullYear()}`;
     if (style === "short") return `${d.getDate()} ${month}`;
+    if (style === "date") return `${d.getDate()} ${month} ${d.getFullYear()}`;
     return `${KM_DAYS[d.getDay()]} ${d.getDate()} ${month} ${d.getFullYear()}`;
   }
-  const options: Record<typeof style, Intl.DateTimeFormatOptions> = {
+  if (style === "date") return `${d.getDate()} ${d.toLocaleDateString("en-US", { month: "short" })} ${d.getFullYear()}`;
+  const options: Record<Exclude<typeof style, "date">, Intl.DateTimeFormatOptions> = {
     month: { month: "short" },
     "month-year": { month: "long", year: "numeric" },
     short: { month: "short", day: "numeric" },
@@ -69,12 +71,16 @@ export function translate(
   return out;
 }
 
+const AS_IS: Record<string, string> = { KHQR: "KHQR", REQUEST_KHQR: "Request KHQR", NATIONAL_ID: "National ID card", WET_INK: "Signed on paper", RETURNED: "Returned by the bank", CODE: "Code sent to the phone", DROP: "To the safe", PAID_OUT: "Paid out", FLOAT_IN: "Float added", ZERO: "Zero charge", FLAT: "Flat charge", REDUCING: "Reducing balance", NONE: "Stays on that day", MANUAL: "Paper receipt" };
+
 export function tStatus(status: string, lang: Lang = current): string {
   const key = status.toUpperCase();
   if (lang === "km" && KM[key]) {
     return KM[key];
   }
-  return status.replaceAll("_", " ");
+  if (AS_IS[key]) return AS_IS[key];
+  const text = status.replaceAll("_", " ").toLowerCase();
+  return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
 export const DICTIONARY = {

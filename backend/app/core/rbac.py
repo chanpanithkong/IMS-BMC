@@ -1,21 +1,32 @@
-"""Role & permission catalogue.
+"""Role & permission catalogue, from SRS section 16 (access matrix).
 
-Regenerate from the SRS "Role and Permission Matrix" (Section 16) with:
-    python <skill>/scripts/gen_rbac.py srs/srs.json backend/app/core/rbac.py
-then review by hand. Module keys are snake_case and must match:
-  - require_permission("<module>", "<action>") in app/api/v1/*.py
-  - `module` in frontend/src/lib/nav.ts
-Flags: V=view C=create U=update D=delete A=approve J=reject P=process(post/issue/start/deliver)
-       R=reverse X=cancel/void E=export/print M=manage(activate/import/configure)
+Flags: V=view C=create U=update D=delete A=approve J=reject P=process(post/issue/reveal/deliver)
+       R=reverse X=cancel/void E=export/print M=manage(implies every action on the module)
+
+SRS 16: the platform administrator runs the service but has no standing access to customer records and no finance
+approval authority. SUPER_ADMIN therefore passes every check on CORE_MODULES only; for the business modules it needs
+a flag like everybody else (core/deps.py, components/auth-provider.tsx).
 """
 import re
 from typing import Dict, List, Tuple
 
-# Platform modules that every app has (do not remove).
 CORE_MODULES: List[str] = ["dashboard", "users", "roles", "settings", "notifications", "reports"]
 
-# Business modules from the SRS (one per SRS module M01..Mnn that needs its own permission).
 BUSINESS_MODULES: List[str] = [
+    "org",           # ORG branches, merchant accounts, cash desks, grants, approval limits
+    "customers",     # CUS (process = reveal identifiers and open identity documents)
+    "products",      # SKU
+    "plans",         # PLN plan versions
+    "quotes",        # PLN quotations
+    "applications",  # APP
+    "contracts",     # CTR
+    "deliveries",    # CTR handover and delivery
+    "schedules",     # SCH and the holiday calendar
+    "payments",      # PAY (process = reconcile provider events, manual receipts)
+    "adjustments",   # ALC credits, refunds and reversals
+    "arrears",       # ARR
+    "drawers",       # FIN shifts and cash movements
+    "finance",       # FIN bank match, period close, journal
     # __BUSINESS_MODULES__
 ]
 
@@ -23,24 +34,59 @@ MODULES: List[str] = CORE_MODULES + [m for m in BUSINESS_MODULES if m not in COR
 
 # Role code -> (Name EN, Name KM, Description)
 ROLE_DEFINITIONS: Dict[str, Tuple[str, str, str]] = {
-    "SUPER_ADMIN": ("Super Administrator", "អ្នកគ្រប់គ្រងប្រព័ន្ធជាន់ខ្ពស់", "Full unrestricted system access & configuration"),
-    "ADMIN": ("Administrator", "អ្នកគ្រប់គ្រង", "Organisation administration, users and settings"),
-    "STAFF": ("Staff", "បុគ្គលិក", "Day-to-day operational user"),
+    "SUPER_ADMIN": ("Platform Administrator", "អ្នកគ្រប់គ្រងប្រព័ន្ធ", "Runs the service. No customer documents, no finance approval"),
+    "OWNER": ("Owner", "ម្ចាស់អាជីវកម្ម", "Product settings and authorised reports. No self-approval"),
+    "SALES": ("Sales Officer", "មន្ត្រីលក់", "Customer, quote and application drafts"),
+    "INVENTORY": ("Inventory Officer", "មន្ត្រីស្តុក", "Units, reservations and handover evidence"),
+    "CREDIT_REVIEWER": ("Credit Reviewer", "អ្នកពិនិត្យឥណទាន", "Reviews customers and applications"),
+    "BRANCH_MANAGER": ("Branch Manager", "ប្រធានសាខា", "Issues contracts and authorises delivery"),
+    "CASHIER": ("Cashier", "បេឡាករ", "Assigned drawer and receipts"),
+    "COLLECTOR": ("Collector", "អ្នកតាមដានបំណុល", "Overdue agreements of the assigned branch, read only"),
+    "FINANCE_MANAGER": ("Finance Manager", "ប្រធានហិរញ្ញវត្ថុ", "Plans, approvals and period close"),
+    "ACCOUNTANT": ("Accountant", "គណនេយ្យករ", "Reconciles transfers, adjustments and bank deposits"),
 }
 
 DEFAULT_RBAC_MATRIX: Dict[str, Dict[str, str]] = {
-    "SUPER_ADMIN": {m: "V,C,U,D,A,J,P,R,X,E,M" for m in MODULES},
-    "ADMIN": {
-        "dashboard": "V,E",
-        "users": "V,C,U,M",
-        "roles": "V,U,M",
-        "settings": "V,U",
-        "notifications": "V,C,U",
-        "reports": "V,E",
+    "SUPER_ADMIN": {**{m: "V,C,U,D,A,J,P,R,X,E,M" for m in CORE_MODULES}, "org": "V,C,U,P"},
+    "OWNER": {
+        "dashboard": "V,E", "users": "V,C,U", "roles": "V", "settings": "V,U", "notifications": "V,U", "reports": "V,E",
+        "org": "V,C,U,A,J,P", "customers": "V", "products": "V,C,U,A,J,P", "plans": "V,A,J", "quotes": "V",
+        "applications": "V,A,J", "contracts": "V,E", "deliveries": "V", "schedules": "V,E", "payments": "V,E",
+        "adjustments": "V,A,J", "arrears": "V,E", "drawers": "V,A", "finance": "V,A,E",
     },
-    "STAFF": {
-        "dashboard": "V",
-        "notifications": "V,U",
+    "SALES": {
+        "dashboard": "V", "notifications": "V,U", "customers": "V,C,U,P", "products": "V,P", "plans": "V",
+        "quotes": "V,C,U,E", "applications": "V,C,U,X", "contracts": "V", "schedules": "V",
+    },
+    "INVENTORY": {
+        "dashboard": "V", "notifications": "V,U", "products": "V,C,U,P", "contracts": "V", "deliveries": "V,C",
+    },
+    "CREDIT_REVIEWER": {
+        "dashboard": "V", "notifications": "V,U", "customers": "V,A,J,P", "products": "V", "plans": "V", "quotes": "V",
+        "applications": "V,A,J", "contracts": "V", "schedules": "V", "arrears": "V",
+    },
+    "BRANCH_MANAGER": {
+        "dashboard": "V", "notifications": "V,U", "reports": "V,E", "org": "V", "customers": "V,C,U,A,J,P",
+        "products": "V,P", "plans": "V", "quotes": "V,C,U,E", "applications": "V", "contracts": "V,C,P,X,E",
+        "deliveries": "V,C,P", "schedules": "V,E", "payments": "V,E", "adjustments": "V,C", "arrears": "V,E", "drawers": "V,A",
+    },
+    "CASHIER": {
+        "dashboard": "V", "notifications": "V,U", "customers": "V", "contracts": "V", "schedules": "V",
+        "payments": "V,C,E", "adjustments": "V,C", "drawers": "V,C,P",
+    },
+    "COLLECTOR": {
+        "dashboard": "V", "notifications": "V,U", "customers": "V", "contracts": "V", "schedules": "V", "payments": "V", "arrears": "V",
+    },
+    "FINANCE_MANAGER": {
+        "dashboard": "V,E", "notifications": "V,U", "reports": "V,E", "org": "V,A,J", "customers": "V",
+        "products": "V,C,U,A,J", "plans": "V,C,U,A,J", "quotes": "V", "applications": "V,A,J", "contracts": "V,E",
+        "schedules": "V,C,U,A,E", "payments": "V,E", "adjustments": "V,C,A,J", "arrears": "V,E,P", "drawers": "V,A",
+        "finance": "V,C,A,P,E",
+    },
+    "ACCOUNTANT": {
+        "dashboard": "V", "notifications": "V,U", "reports": "V,E", "org": "V,C", "customers": "V", "contracts": "V,E",
+        "schedules": "V,E", "payments": "V,P,E", "adjustments": "V,C,P", "arrears": "V,E,P", "drawers": "V,A",
+        "finance": "V,C,P,E",
     },
 }
 

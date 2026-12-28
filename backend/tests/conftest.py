@@ -8,7 +8,12 @@ from httpx import ASGITransport, AsyncClient
 _tmp_db = tempfile.NamedTemporaryFile(suffix=".db", delete=False)
 _tmp_db.close()
 os.environ["ALLOW_DEMO_LOGINS"] = "true"
-os.environ["DATABASE_URL"] = f"sqlite+aiosqlite:///{_tmp_db.name}"
+# TEST_DATABASE_URL=postgresql+asyncpg://... runs the same tests, and the races, on PostgreSQL. Everything in that database is deleted.
+POSTGRES = os.environ.get("TEST_DATABASE_URL", "")
+os.environ["DATABASE_URL"] = POSTGRES or f"sqlite+aiosqlite:///{_tmp_db.name}"
+os.environ["KHQR_PROVIDER"] = "sandbox"
+os.environ["UPLOAD_DIR"] = tempfile.mkdtemp()
+os.environ["ENVIRONMENT"] = "test"
 
 from app.api.v1.auth import _login_attempts  # noqa: E402
 from app.core.database import AsyncSessionLocal, Base, engine  # noqa: E402
@@ -50,3 +55,12 @@ async def login_as(client: AsyncClient, username: str, password: str) -> str:
     resp = await client.post("/api/v1/auth/login", json={"username": username, "password": password})
     assert resp.status_code == 200, resp.text
     return resp.json()["data"]["access_token"]
+
+
+@pytest_asyncio.fixture
+async def shop(client):
+    from app.services import clock
+    from tests.flow import Shop
+
+    yield Shop(client)
+    clock.travel()

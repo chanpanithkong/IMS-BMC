@@ -8,6 +8,7 @@ from sqlalchemy.orm import selectinload
 
 from app.core.database import get_db
 from app.core.exceptions import forbidden, unauthorized
+from app.core.rbac import CORE_MODULES
 from app.core.security import decode_token
 from app.models.auth import RefreshToken, Role, User
 
@@ -25,7 +26,7 @@ class CurrentUser:
         self.permissions = permissions
 
     def has_permission(self, module: str, action: str) -> bool:
-        if self.role_code == "SUPER_ADMIN":
+        if self.role_code == "SUPER_ADMIN" and module in CORE_MODULES:
             return True
         mod_perms = self.permissions.get(module, {})
         if mod_perms.get("can_manage"):
@@ -102,9 +103,21 @@ async def get_current_user(
     return CurrentUser(user=user, role_code=user.role.code, permissions=perms, session_id=session_id)
 
 
+async def record_denial(request: Request, user: CurrentUser, reason: str) -> None:
+    """FR-124: denied attempts are part of the audit trail. Own transaction, because the request itself is refused."""
+    from app.core.database import AsyncSessionLocal
+    from app.services.common import record_audit_log
+
+    async with AsyncSessionLocal() as own:
+        await record_audit_log(own, user_id=user.id, role_code=user.role_code, client_ip=get_client_ip(request),
+                               endpoint=str(request.url.path)[:200], action="DENIED", entity_type="Access", entity_id=None, reason=reason)
+        await own.commit()
+
+
 def require_permission(module: str, action: str) -> Callable[..., CurrentUser]:
-    async def _checker(current_user: CurrentUser = Depends(get_current_user)) -> CurrentUser:
+    async def _checker(request: Request, current_user: CurrentUser = Depends(get_current_user)) -> CurrentUser:
         if not current_user.has_permission(module, action):
+            await record_denial(request, current_user, f"{module}.{action}")
             raise forbidden(f"Missing permission '{module}.{action}' for role {current_user.role_code}")
         return current_user
 

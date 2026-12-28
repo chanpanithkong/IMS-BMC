@@ -19,6 +19,7 @@ interface UserRow {
   role_name_en: string;
   is_active: boolean;
   last_login_at?: string | null;
+  branch_id?: string | null;
 }
 
 interface Perm {
@@ -58,10 +59,14 @@ const FLAGS: { key: keyof Perm; label: string }[] = [
   { key: "can_manage", label: "M" },
 ];
 
-const EMPTY = { username: "", email: "", password: "", full_name_en: "", full_name_km: "", phone: "", role_id: "" };
+const MODULES: Record<string, string> = {
+  dashboard: "Dashboard", users: "Users & Roles", roles: "Roles & Permissions", settings: "Settings", notifications: "Notifications", reports: "Reports", org: "Organisation", customers: "Customers", products: "Products & units", plans: "Installment plans",
+  quotes: "Quotes", applications: "Applications", contracts: "Agreements", deliveries: "Delivery", schedules: "Due calendar", payments: "Payments & receipts", adjustments: "Credits & refunds", arrears: "Overdue agreements", drawers: "Cash drawers", finance: "Finance control",
+};
+const EMPTY = { username: "", email: "", password: "", full_name_en: "", full_name_km: "", phone: "", role_id: "", national_id: "", branch_id: "" };
 
 function UsersPageInner() {
-  const { tr, can } = useAuth();
+  const { tr, can, branches, lang } = useAuth();
   const params = useSearchParams();
   const [tab, setTab] = useState<"users" | "roles">("users");
   const [rows, setRows] = useState<UserRow[]>([]);
@@ -94,12 +99,13 @@ function UsersPageInner() {
     try {
       if (editing) {
         const { full_name_en, full_name_km, phone, role_id } = form;
+        const more = { ...(form.national_id ? { national_id: form.national_id } : {}), ...(form.branch_id ? { branch_id: form.branch_id } : {}) };
         await apiFetch(`/users/${editing.id}`, {
           method: "PATCH",
-          body: JSON.stringify({ full_name_en, full_name_km, phone, role_id, ...(form.password ? { reset_password: form.password } : {}) }),
+          body: JSON.stringify({ full_name_en, full_name_km, phone, role_id, ...more, ...(form.password ? { reset_password: form.password } : {}) }),
         });
       } else {
-        await apiFetch("/users", { method: "POST", body: JSON.stringify(form) });
+        await apiFetch("/users", { method: "POST", body: JSON.stringify({ ...form, national_id: form.national_id || null, branch_id: form.branch_id || null }) });
       }
       setOpen(false);
       setEditing(null);
@@ -167,7 +173,7 @@ function UsersPageInner() {
                       <div className="font-medium">{u.full_name_en}</div>
                       {u.full_name_km && <div className="text-xs text-muted-foreground khmer-safe">{u.full_name_km}</div>}
                     </td>
-                    <td className="px-2 py-3"><Badge tone="indigo">{u.role_name_en}</Badge></td>
+                    <td className="px-2 py-3"><Badge tone="indigo">{tr(u.role_name_en)}</Badge></td>
                     <td className="px-2 py-3 text-xs">{u.email}</td>
                     <td className="px-2 py-3"><Badge tone={u.is_active ? "emerald" : "rose"} dot>{u.is_active ? "ACTIVE" : "INACTIVE"}</Badge></td>
                     <td className="space-x-1 px-2 py-3 text-right">
@@ -175,7 +181,7 @@ function UsersPageInner() {
                         <>
                           <Button size="sm" variant="outline" tooltip={tr("Edit")} onClick={() => {
                             setEditing(u);
-                            setForm({ ...EMPTY, username: u.username, email: u.email, full_name_en: u.full_name_en, full_name_km: u.full_name_km || "", phone: u.phone, role_id: u.role_id });
+                            setForm({ ...EMPTY, username: u.username, email: u.email, full_name_en: u.full_name_en, full_name_km: u.full_name_km || "", phone: u.phone, role_id: u.role_id, branch_id: u.branch_id || "" });
                             setOpen(true);
                           }}>
                             <Pencil className="h-3.5 w-3.5" />
@@ -209,7 +215,7 @@ function UsersPageInner() {
               <div className="flex flex-wrap gap-1">
                 {r.permissions.filter((p) => p.can_view || p.can_manage).map((p) => (
                   <Badge key={p.module} tone="slate">
-                    {p.module}: {FLAGS.filter((f) => p[f.key]).map((f) => f.label).join("")}
+                    {tr(MODULES[p.module] ?? p.module)}: {FLAGS.filter((f) => p[f.key]).map((f) => f.label).join("")}
                   </Badge>
                 ))}
               </div>
@@ -238,8 +244,19 @@ function UsersPageInner() {
             </label>
             <label className="text-xs font-medium text-muted-foreground">{tr("Role")}*
               <Select value={form.role_id} onChange={(e) => setForm({ ...form, role_id: e.target.value })} required>
-                {roles.map((r) => <option key={r.id} value={r.id}>{r.name_en}</option>)}
+                {roles.map((r) => <option key={r.id} value={r.id}>{tr(r.name_en)}</option>)}
               </Select>
+            </label>
+            <label className="text-xs font-medium text-muted-foreground khmer-safe">{tr("Home branch")}
+              <Select value={form.branch_id} onChange={(e) => setForm({ ...form, branch_id: e.target.value })}>
+                <option value="">-</option>
+                {branches.map((b) => <option key={b.id} value={b.id}>{`${b.code}  ${(lang === "km" && b.name_km) || b.name_en}`}</option>)}
+              </Select>
+              <span className="mt-1 block font-normal khmer-safe">{tr("Gives access to this branch. More branches are added under Organisation.")}</span>
+            </label>
+            <label className="text-xs font-medium text-muted-foreground khmer-safe">{tr("National ID of the employee")}
+              <Input value={form.national_id} autoComplete="off" onChange={(e) => setForm({ ...form, national_id: e.target.value })} />
+              <span className="mt-1 block font-normal khmer-safe">{tr("Two accounts of one person cannot approve each other. The number itself is not stored.")}</span>
             </label>
             <label className="text-xs font-medium text-muted-foreground sm:col-span-2">{editing ? tr("New temporary password (optional)") : tr("Temporary password") + "*"}
               <Input type="password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} required={!editing} autoComplete="new-password" />
@@ -268,7 +285,7 @@ function UsersPageInner() {
                 <tbody className="divide-y divide-border">
                   {roleEdit.permissions.map((p, i) => (
                     <tr key={p.module}>
-                      <td className="px-2 py-1.5 font-mono text-xs">{p.module}</td>
+                      <td className="px-2 py-1.5 khmer-safe">{tr(MODULES[p.module] ?? p.module)}</td>
                       {FLAGS.map((f) => (
                         <td key={f.key} className="px-1 py-1.5 text-center">
                           <input
@@ -287,7 +304,7 @@ function UsersPageInner() {
                 </tbody>
               </table>
             </div>
-            <p className="text-xs text-muted-foreground">V view · C create · U update · D delete · A approve · J reject · P process · R reverse · X cancel · E export · M manage</p>
+            <p className="text-xs text-muted-foreground khmer-safe">{tr("V view · C create · U update · D delete · A approve · J reject · P process · R reverse · X cancel · E export · M manage")}</p>
             <div className="flex justify-end gap-2">
               <Button variant="outline" onClick={() => setRoleEdit(null)}>{tr("Cancel")}</Button>
               <Button variant="secondary" onClick={saveRole}>{tr("Save")}</Button>

@@ -144,7 +144,7 @@ export function Section({
         </div>
         {actions}
       </div>
-      <div className={cn(flush ? "border-t border-border" : "px-5 pb-5")}>{children}</div>
+      <div className={cn(flush ? "border-t border-border [&_td:first-child]:pl-5 [&_td:last-child]:pr-5 [&_th:first-child]:pl-5 [&_th:last-child]:pr-5" : "px-5 pb-5")}>{children}</div>
     </Card>
   );
 }
@@ -563,6 +563,10 @@ export function Badge({
 
 export function statusTone(status: string): "slate" | "blue" | "emerald" | "amber" | "rose" | "indigo" {
   const s = status.toUpperCase();
+  if (["ACTIVE", "VERIFIED", "ACCEPTED", "AVAILABLE", "CLOSED", "SETTLED", "MATCHED", "RECONCILED", "PUBLISHED", "CONFIRMED", "REFUNDED", "RESOLVED", "APPLIED"].includes(s)) return "emerald";
+  if (["SUBMITTED", "SIGNED", "HELD", "CONTRACTED", "ISSUED", "OPEN", "USED", "PLANNED", "PREPARED"].includes(s)) return "blue";
+  if (["PENDING", "UNVERIFIED", "QUARANTINED", "CHANGES_REQUESTED", "REVIEW", "REQUESTED", "VARIANCE", "EXPLAINED", "RESOLUTION", "PROPOSED", "REFUND_APPROVED", "UNKNOWN", "SUSPENDED", "BLOCKED"].includes(s)) return "amber";
+  if (["DAMAGED", "DUPLICATE", "REVERSED", "EXPIRED", "REVOKED", "WITHDRAWN"].includes(s)) return "rose";
   if (["PAID", "DELIVERED", "APPROVED", "COMPLETED", "RECEIVED", "READY_FOR_PICKUP", "PASS", "POSTED"].includes(s)) return "emerald";
   if (["IN_PROGRESS", "CONFIRMED", "CHECKED_IN", "SENT", "CONVERTED"].includes(s)) return "blue";
   if (["WAITING_FOR_PARTS", "PENDING_APPROVAL", "PARTIAL", "PARTIAL_RECEIVED", "ON_HOLD", "QUALITY_INSPECTION", "ATTENTION", "PENDING_SUPERVISOR_APPROVAL"].includes(s)) return "amber";

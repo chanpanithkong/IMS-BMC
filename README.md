@@ -34,13 +34,6 @@ powershell -ExecutionPolicy Bypass -File ops\restore.ps1          # choose a bac
 powershell -ExecutionPolicy Bypass -File ops\restore.ps1 -Undo    # go back to the data from before the restore
 ```
 
-### One year of sample records
-```bash
-docker compose exec backend python -m app.services.demo_year          # shows the period, changes nothing
-docker compose exec backend python -m app.services.demo_year --load   # one transaction, once per database
-```
-Make a backup first. On a restored or test copy set `MESSAGING_ENABLED=false`, so that it sends nothing to real people.
-
 ## Local development
 ### Backend
 ```bash
@@ -61,6 +54,45 @@ pnpm dev          # http://localhost:3000 (proxies /api/v1 to the backend on :80
 ```
 
 ## Demo accounts
-Published passwords: they work only with `ALLOW_DEMO_LOGINS=true`, for testing. The sign-in page lists them then.
-- Super Admin: `admin` / `Admin@2026!`
-<!-- __SEED_ACCOUNTS__ -->
+Published passwords: they work only with `ALLOW_DEMO_LOGINS=true`, for testing. The sign-in page lists them then, and the demo
+branches, products, plans and bank accounts are made at the first start.
+
+| User | Password | Role |
+|---|---|---|
+| admin | Admin@2026! | Platform administrator: service and staff accounts, no customers and no money |
+| owner | Owner@2026! | Owner |
+| sales | Sales@2026! | Sales officer |
+| inventory | Stock@2026! | Inventory officer |
+| reviewer | Review@2026! | Credit reviewer |
+| manager | Manager@2026! | Branch manager PP01 |
+| cashier / cashier.sr | Cash@2026! / CashSr@2026! | Cashier PP01 / SR01 |
+| collector | Collect@2026! | Collector (read only in phase 1) |
+| finance | Finance@2026! | Finance manager |
+| accountant | Account@2026! | Accountant |
+
+### One sale from start to end
+1. **admin**: Organisation > Cash desks > Pair this device, in the browser of the cashier.
+2. **sales**: new customer, check the phone number, add the identity document. **reviewer**: accept the document, confirm the identity.
+3. **sales**: new quote with customer and unit, "Customer confirms", start the application, submit.
+4. **reviewer**: approve (up to 1,000 USD; above that finance, then the owner).
+5. **manager**: issue the agreement, print, record the signatures.
+6. **cashier**: open the drawer, take the deposit at the cash desk. **inventory**: check the unit. **manager**: deliver.
+7. **cashier**: installments in cash or KHQR, count and close the drawer. **finance**: sign the day.
+
+## Before live use
+- **KHQR is not connected to a bank.** `KHQR_PROVIDER=sandbox` simulates one for testing; the default `disabled` switches it off. A real
+  bank needs an adapter in `backend/app/services/khqr.py`, tested with that bank (SRS 21).
+- **Plans with a charge and the agreement template are off** (Organisation > Policy) until the approval register of the SRS (section 4)
+  is signed. The PDF says "sample" until then. The clauses are a proposal, not legal advice.
+- **Two-step sign-in**: outside a test system every approver needs it (My Account), otherwise approvals are refused.
+- **Keep a copy of `.env`.** `IDENTITY_SECRET_KEY` encrypts the identity numbers; without it they cannot be read, not even from a backup.
+- **First set-up**: administrator password, owner account, branches, receiving accounts (proposed by the accountant, approved by finance),
+  cash desks, products with approved prices, plans.
+
+## Tests
+```powershell
+cd backend
+.venv\Scripts\python -m pytest -q
+$env:TEST_DATABASE_URL = "postgresql+asyncpg://user:password@127.0.0.1:5432/an_empty_test_database"   # also runs the races; empties that database
+.venv\Scripts\python -m pytest -q
+```

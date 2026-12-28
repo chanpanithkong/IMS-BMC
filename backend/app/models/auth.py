@@ -17,8 +17,14 @@ class Branch(Base, UUIDMixin, TimestampMixin):
     name_km: Mapped[Optional[str]] = mapped_column(String(120), nullable=True)
     address: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     phone: Mapped[Optional[str]] = mapped_column(String(30), nullable=True)
-    bay_count: Mapped[int] = mapped_column(Integer, default=8, nullable=False)
+    address_km: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    opening_hours: Mapped[Optional[str]] = mapped_column(String(120), nullable=True)
+    timezone: Mapped[str] = mapped_column(String(40), default="Asia/Phnom_Penh", nullable=False)
+    # FR-007: a suspended branch sells nothing new but still collects, prints statements and handles disputes
+    sales_suspended: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    suspension_reason: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    row_version: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
 
 
 class Role(Base, UUIDMixin, TimestampMixin):
@@ -66,7 +72,7 @@ class User(Base, UUIDMixin, TimestampMixin):
     phone: Mapped[str] = mapped_column(String(30), nullable=False)
     role_id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), ForeignKey("roles.id", ondelete="RESTRICT"), nullable=False)
     branch_id: Mapped[Optional[uuid.UUID]] = mapped_column(Uuid(as_uuid=True), ForeignKey("branches.id", ondelete="SET NULL"), nullable=True)
-    preferred_lang: Mapped[str] = mapped_column(String(5), default="en", nullable=False)
+    preferred_lang: Mapped[str] = mapped_column(String(5), default="km", nullable=False)
     avatar_url: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     # Set with every password that somebody else chose; the person replaces it at the next sign-in
@@ -78,6 +84,8 @@ class User(Base, UUIDMixin, TimestampMixin):
     # Employee / HR fields (Module 3.15)
     employee_code: Mapped[Optional[str]] = mapped_column(String(25), unique=True, nullable=True)
     national_id: Mapped[Optional[str]] = mapped_column(String(40), nullable=True)
+    # FR-005: keyed hash of the national ID; two accounts with the same one belong to one person
+    identity_hash: Mapped[Optional[str]] = mapped_column(String(64), nullable=True, index=True)
     hire_date: Mapped[Optional[date]] = mapped_column(Date, nullable=True)
     department: Mapped[Optional[str]] = mapped_column(String(60), nullable=True)
     job_title: Mapped[Optional[str]] = mapped_column(String(80), nullable=True)
@@ -139,7 +147,7 @@ class SystemSetting(Base, UUIDMixin, TimestampMixin):
     phone: Mapped[str] = mapped_column(String(50), default="+855 23 000 000", nullable=False)
     email: Mapped[str] = mapped_column(String(120), default="info@example.com", nullable=False)
     vat_tin: Mapped[Optional[str]] = mapped_column(String(40), nullable=True)
-    default_lang: Mapped[str] = mapped_column(String(5), default="en", nullable=False)
+    default_lang: Mapped[str] = mapped_column(String(5), default="km", nullable=False)
     timezone: Mapped[str] = mapped_column(String(40), default="Asia/Phnom_Penh", nullable=False)
     primary_currency: Mapped[str] = mapped_column(String(5), default="USD", nullable=False)
     secondary_currency: Mapped[str] = mapped_column(String(5), default="KHR", nullable=False)

@@ -48,7 +48,7 @@ async def test_period_report():
 
 @pytest.mark.asyncio
 async def test_dashboard_accepts_every_period(client):
-    h = {"Authorization": f"Bearer {await login_as(client, 'admin', 'Admin@2026!')}"}
+    h = {"Authorization": f"Bearer {await login_as(client, 'owner', 'Owner@2026!')}"}
     for period in ("today", "7d", "30d", "12m"):
         data = (await client.get(f"/api/v1/dashboard/summary?period={period}", headers=h)).json()["data"]
         assert data["performance"]["period"] == period and data["performance"]["series"]

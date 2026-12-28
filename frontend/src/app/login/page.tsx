@@ -17,12 +17,11 @@ interface DemoAccount {
   name_km?: string;
 }
 
-// Feature highlights on the login hero — rewrite from the SRS "Product Functions Summary" (Section 6.2).
 const FEATURES = [
-  { icon: ShieldCheck, title: "Role-based access control", text: "Every module and action is permission-checked on the server, with an immutable audit trail." },
-  { icon: Calculator, title: "Accurate money handling", text: "Decimal arithmetic for every amount, with optional USD / KHR dual currency." },
-  { icon: Boxes, title: "Bilingual English / Khmer", text: "Every screen, error message and document is available in both languages." },
-  { icon: ScrollText, title: "PDF & Excel exports", text: "Printable documents and spreadsheet exports for every list and report." },
+  { icon: Calculator, title: "Schedules to the last cent", text: "Every quote, signed document and receipt uses the same calculation." },
+  { icon: ShieldCheck, title: "Two people for every approval", text: "Nobody approves their own application, price, refund or correction." },
+  { icon: Boxes, title: "One serial number, one agreement", text: "A unit is reserved, signed and delivered under the same serial number." },
+  { icon: ScrollText, title: "Cash and KHQR in one ledger", text: "Each confirmed payment is posted once and gets a numbered receipt." },
 ];
 
 export default function LoginPage() {

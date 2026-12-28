@@ -1,3 +1,5 @@
+import { getCurrentLang } from "@/lib/i18n";
+
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "/api/v1";
 
 export function getApiBase(): string {
@@ -7,6 +9,13 @@ export function getApiBase(): string {
 export function getAccessToken(): string | null {
   if (typeof window === "undefined") return null;
   return localStorage.getItem("app_access_token");
+}
+
+/** The key of this browser when it is paired with a cash desk (SRS FR-006). It is only a proof of the device, not of the person. */
+export function deviceHeaders(): Record<string, string> {
+  if (typeof window === "undefined") return {};
+  const ref = localStorage.getItem("app.device");
+  return ref ? { "X-Device-Ref": ref } : {};
 }
 
 export function setTokens(access: string, refresh?: string) {
@@ -45,11 +54,20 @@ export function formatKHRDirect(amountKhr: number | string | null | undefined): 
 export class ApiError extends Error {
   status: number;
   code: string;
-  constructor(status: number, code: string, message: string) {
+  details: unknown;
+  constructor(status: number, code: string, message: string, details?: unknown) {
     super(message);
     this.status = status;
     this.code = code;
+    this.details = details;
   }
+}
+
+/** The server sends each message in both languages. */
+function errorOf(status: number, json: Record<string, unknown>): ApiError {
+  const e = (json?.error as Record<string, unknown>) || {};
+  const text = (getCurrentLang() === "km" && e.message_km) || e.message || `Request failed (${status})`;
+  return new ApiError(status, String(e.code || "ERR_API"), String(text), e.details);
 }
 
 async function tryRefresh(): Promise<string | null> {
@@ -93,6 +111,8 @@ export async function apiFetch<T = unknown>(
     headers.set("X-Branch-Id", branchId);
   }
 
+  for (const [name, value] of Object.entries(deviceHeaders())) headers.set(name, value);
+
   let res: Response;
   try {
     res = await fetch(`${API_BASE}${path}`, {
@@ -127,12 +147,7 @@ export async function apiFetch<T = unknown>(
   }
 
   if (!res.ok) {
-    const errObj = (json?.error as Record<string, string>) || {};
-    throw new ApiError(
-      res.status,
-      errObj.code || "ERR_API",
-      errObj.message || `Request failed (${res.status})`
-    );
+    throw errorOf(res.status, json);
   }
 
   return (json.data !== undefined ? json.data : json) as T;
@@ -159,6 +174,22 @@ export async function downloadFile(path: string, filename: string) {
   URL.revokeObjectURL(url);
 }
 
+/** Opens a PDF or picture of the API in a new tab. The tab is opened first, because browsers block it after waiting. */
+export async function openFile(path: string, method: "GET" | "POST" = "GET") {
+  const tab = window.open("", "_blank");
+  try {
+    const res = await fetch(`${API_BASE}${path}`, { method, headers: { Authorization: `Bearer ${getAccessToken()}`, ...deviceHeaders() } });
+    if (!res.ok) throw errorOf(res.status, await res.json().catch(() => ({})));
+    const url = URL.createObjectURL(await res.blob());
+    if (tab) tab.location.href = url;
+    else window.location.href = url;
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  } catch (e) {
+    tab?.close();
+    throw e;
+  }
+}
+
 export interface PageMeta {
   page: number;
   page_size: number;
@@ -179,7 +210,7 @@ export async function apiFetchPage<T = unknown>(path: string): Promise<{ data: T
   }
   const json = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw new ApiError(res.status, json?.error?.code || "ERR_API", json?.error?.message || `Request failed (${res.status})`);
+    throw errorOf(res.status, json);
   }
   return { data: (json.data ?? []) as T[], meta: (json.meta ?? { page: 1, page_size: 25, total: (json.data ?? []).length }) as PageMeta };
 }

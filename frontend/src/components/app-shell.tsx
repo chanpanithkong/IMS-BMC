@@ -18,7 +18,6 @@ import {
   Maximize2,
   Minimize2,
   ArrowRight,
-  Coins,
   UserCheck,
 } from "lucide-react";
 import { NAV_GROUPS, QUICK_ACTIONS, SEARCH_FALLBACK_ROUTE, SEARCH_PREFIX_ROUTES } from "@/lib/nav";
@@ -498,8 +497,26 @@ function BranchSwitcher({
   );
 }
 
+/** NFR-016: a cash desk that nobody touches for two minutes is signed out. */
+function useIdleSignOut(on: boolean, logout: () => Promise<void>) {
+  const leave = useRef(logout);
+  leave.current = logout;
+  useEffect(() => {
+    if (!on) return;
+    let last = Date.now();
+    const seen = () => { last = Date.now(); };
+    const events = ["pointerdown", "pointermove", "keydown", "scroll"] as const;
+    events.forEach((e) => window.addEventListener(e, seen, { passive: true }));
+    const timer = setInterval(() => { if (Date.now() - last > 120_000) leave.current(); }, 5_000);
+    return () => {
+      events.forEach((e) => window.removeEventListener(e, seen));
+      clearInterval(timer);
+    };
+  }, [on]);
+}
+
 export function AppShell({ children }: { children: React.ReactNode }) {
-  const { user, loading, lang, exchangeRate, branches, activeBranchId, setActiveBranchId, t, tr, can, logout } = useAuth();
+  const { user, loading, lang, branches, activeBranchId, setActiveBranchId, t, tr, can, logout } = useAuth();
   const pathname = usePathname();
   const router = useRouter();
   const [collapsed, setCollapsed] = useState(false);
@@ -541,6 +558,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("keydown", handler);
   }, []);
 
+  useIdleSignOut(user?.role_code === "CASHIER", logout);
+
   if (pathname === "/login" || pathname === "/reset-password" || pathname.startsWith("/p/")) {
     return <>{children}</>;
   }
@@ -572,14 +591,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const visibleGroups = navGroups
     .map((g) => ({
       ...g,
-      items: g.items.filter((it) => can(it.module, "view")),
+      items: g.items.filter((it) => can(it.module, "view") && can(it.module, it.action ?? "view")),
     }))
     .filter((g) => g.items.length > 0);
 
   const allAllowedItems = visibleGroups.flatMap((g) => g.items.map((it) => ({ ...it, section: g.label })));
   const current = [...allAllowedItems]
     .sort((a, b) => b.href.length - a.href.length)
-    .find((i) => (i.href === "/" ? pathname === "/" : pathname === i.href || pathname.startsWith(i.href + "/")));
+    .find((i) => (i.href === "/" ? pathname === "/" : pathname === i.href || pathname.startsWith(i.href + "/") || (pathname.includes("/detail/") && i.href === `/${pathname.split("/")[1]}/list`)));
   const filteredCmdItems = allAllowedItems.filter((i) => i.label.toLowerCase().includes(cmdQuery.toLowerCase()));
   const initials = user.full_name_en
     .split(/\s+/)
@@ -593,7 +612,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     const q = cmdQuery.trim();
     if (!q) return;
     setCmdOpen(false);
-    const pref = SEARCH_PREFIX_ROUTES.find((r) => q.toUpperCase().startsWith(r.prefix.toUpperCase()));
+    const pref = SEARCH_PREFIX_ROUTES.find((r) => q.toUpperCase().includes(r.prefix));
     if (pref) router.push(`${pref.href}?q=${encodeURIComponent(q)}`);
     else if (filteredCmdItems.length > 0 && !q.includes(" ")) router.push(filteredCmdItems[0].href);
     else router.push(`${SEARCH_FALLBACK_ROUTE}?q=${encodeURIComponent(q)}`);
@@ -753,6 +772,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
             <div className="flex shrink-0 items-center gap-2">
               {/* Quick Create Pill */}
+              {QUICK_ACTIONS.some((a) => can(a.module, "create")) && (
               <div className="relative" ref={quickRef}>
                 <Tooltip content={tr("Quick Create")} side="bottom">
                   <button
@@ -787,6 +807,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   </div>
                 )}
               </div>
+              )}
 
               {/* Branch Switcher Popover (FR-136) */}
               {branches.length > 0 && (
@@ -798,14 +819,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   tr={tr}
                 />
               )}
-
-              {/* Active FX Rate Pill */}
-              <Tooltip content={tr("Active USD to KHR Exchange Rate")} side="bottom">
-                <span className={cn(CONTROL, "hidden items-center gap-2 pr-3.5 pl-3 whitespace-nowrap 2xl:flex border-success/25 bg-success-soft text-success")}>
-                  <Coins className="size-3.5" />
-                  <span className="text-xs font-semibold tabular-nums">$1 = ៛{Math.round(exchangeRate).toLocaleString("en-US")}</span>
-                </span>
-              </Tooltip>
 
               <LanguageMenu className="hidden sm:block" />
 

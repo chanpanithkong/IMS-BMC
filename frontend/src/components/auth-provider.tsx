@@ -60,13 +60,15 @@ interface AuthContextValue {
   refreshProfile: () => Promise<void>;
 }
 
+const CORE_MODULES = ["dashboard", "users", "roles", "settings", "notifications", "reports"];
+
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
-  // Starts in English like the page from the server; reading the saved language here would make the two differ.
-  const [lang, setLangState] = useState<Lang>("en");
+  // Starts in Khmer (SRS appendix J) like the page from the server; reading the saved language here would make the two differ.
+  const [lang, setLangState] = useState<Lang>("km");
   const [exchangeRate, setExchangeRate] = useState<number>(4050);
   const [branches, setBranches] = useState<BranchOption[]>([]);
   const [activeBranchId, setActiveBranchIdState] = useState<string>(() => {
@@ -181,7 +183,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const can = useCallback(
     (module: string, action = "view"): boolean => {
       if (!user) return false;
-      if (user.role_code === "SUPER_ADMIN") return true;
+      // Like the server: the platform administrator needs a flag for the business modules
+      if (user.role_code === "SUPER_ADMIN" && CORE_MODULES.includes(module)) return true;
       const mod = user.permissions?.[module];
       if (!mod) return false;
       if (mod.can_manage) return true;

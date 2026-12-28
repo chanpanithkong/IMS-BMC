@@ -9,11 +9,16 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.api.v1 import auth, dashboard, messaging as messaging_router, notifications, settings as settings_router, users
+from app.api.v1 import adjustments, applications, contracts, customers, finance, org, payments, plans, products, reports
 # __MODULE_ROUTER_IMPORTS__  (add: from app.api.v1 import customers, invoices, ...)
 from app.core.config import get_settings
 from app.core.database import AsyncSessionLocal, Base, engine
 from app.core.exceptions import AppException
+from sqlalchemy import text
+from sqlalchemy.exc import DBAPIError, IntegrityError
+from app.services.arrears import refresh_if_new_day
 from app.services.backups import check_backups
+from app.services.holds import sweep_expired
 from app.services.messaging import run_messaging
 from app.services.seed import seed_initial_data
 from app.services.storage_service import visitor_address
@@ -36,6 +41,8 @@ async def _housekeeping_loop() -> None:
             try:
                 async with AsyncSessionLocal() as db:
                     await check_backups(db, datetime.now(timezone.utc))
+                    await sweep_expired(db)
+                    await refresh_if_new_day(db)
                     # __HOUSEKEEPING_JOBS__
             except Exception as exc:  # pragma: no cover
                 logger.warning("Background housekeeping iteration failed: %s", exc)
@@ -115,6 +122,22 @@ async def app_exception_handler(request: Request, exc: AppException):
     return JSONResponse(status_code=exc.status_code, content=exc.detail)
 
 
+@app.exception_handler(IntegrityError)
+async def integrity_exception_handler(request: Request, exc: IntegrityError):
+    """A unique index decided a race that two requests ran at the same moment. The loser changed nothing."""
+    logger.info("Integrity conflict on %s", request.url.path)
+    return JSONResponse(status_code=409, content={"success": False, "error": {"code": "CONFLICT", "message": "Somebody else was faster. Load the page again",
+                                                                              "message_km": "មានអ្នកផ្សេងធ្វើមុន។ សូមផ្ទុកទំព័រឡើងវិញ", "details": None}})
+
+
+@app.exception_handler(DBAPIError)
+async def database_exception_handler(request: Request, exc: DBAPIError):
+    """FR-125: no database, no confirmation. The amounts and names of the statement stay out of the log (NFR-020)."""
+    logger.error("Database error on %s: %s", request.url.path, type(exc.orig).__name__)
+    return JSONResponse(status_code=503, content={"success": False, "error": {"code": "LEDGER_UNAVAILABLE", "message": "The system cannot confirm this now. Check the record before you repeat it",
+                                                                              "message_km": "ប្រព័ន្ធមិនអាចបញ្ជាក់បានទេឥឡូវនេះ។ សូមពិនិត្យកំណត់ត្រាមុនធ្វើម្តងទៀត", "details": None}})
+
+
 @app.exception_handler(RequestValidationError)
 async def validation_exception_handler(request: Request, exc: RequestValidationError):
     errs = [
@@ -138,7 +161,13 @@ async def health_live():
 
 @app.get("/health/ready")
 async def health_ready():
-    return {"status": "ready", "version": settings.APP_VERSION}
+    """NFR-032: without the database nothing may be confirmed, so the service is not ready."""
+    try:
+        async with AsyncSessionLocal() as db:
+            await db.execute(text("SELECT 1"))
+    except Exception:
+        return JSONResponse(status_code=503, content={"status": "unavailable", "database": "down"})
+    return {"status": "ready", "version": settings.APP_VERSION, "database": "up"}
 
 
 api_routers = [
@@ -148,6 +177,16 @@ api_routers = [
     notifications.router,
     settings_router.router,
     messaging_router.router,
+    org.router,
+    customers.router,
+    products.router,
+    plans.router,
+    applications.router,
+    contracts.router,
+    payments.router,
+    adjustments.router,
+    finance.router,
+    reports.router,
     # __MODULE_ROUTERS__
 ]
 for r in api_routers:

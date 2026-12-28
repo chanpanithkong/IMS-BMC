@@ -7,6 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
 from app.core.deps import CurrentUser, get_client_ip, get_current_user, require_permission
+from app.core.scope import granted_branches
 from app.models.auth import Branch
 from app.schemas.common import ok
 from app.services.common import get_system_settings, record_audit_log
@@ -33,7 +34,6 @@ def _serialize(s) -> Dict[str, Any]:
         "khr_rounding_step": s.khr_rounding_step,
         "print_template_default": s.print_template_default,
         "number_prefixes": s.number_prefixes or {},
-        "extra": s.extra or {},
     }
 
 
@@ -51,7 +51,6 @@ class SettingsUpdate(BaseModel):
     khr_rounding_step: Optional[int] = Field(default=None, ge=1)
     print_template_default: Optional[str] = None
     number_prefixes: Optional[Dict[str, str]] = None
-    extra: Optional[Dict[str, Any]] = None
 
 
 @router.get("/public")
@@ -76,7 +75,7 @@ async def update_settings(
     db: AsyncSession = Depends(get_db),
 ):
     s = await get_system_settings(db)
-    old = _serialize(s)
+    old = {k: v for k, v in _serialize(s).items() if k != "extra"}
     for k, v in payload.model_dump(exclude_unset=True).items():
         setattr(s, k, v)
     await record_audit_log(
@@ -96,6 +95,8 @@ async def update_settings(
 
 
 @router.get("/branches")
-async def list_branches(db: AsyncSession = Depends(get_db), _: CurrentUser = Depends(get_current_user)):
-    rows = (await db.execute(select(Branch).where(Branch.is_active == True).order_by(Branch.code))).scalars().all()  # noqa: E712
+async def list_branches(db: AsyncSession = Depends(get_db), user: CurrentUser = Depends(get_current_user)):
+    rows = (await db.execute(select(Branch).where(Branch.is_active.is_(True)).order_by(Branch.code))).scalars().all()
+    allowed = await granted_branches(db, user.id, user.role_code)
+    rows = [b for b in rows if allowed is None or b.id in allowed]
     return ok([{"id": str(b.id), "code": b.code, "name_en": b.name_en, "name_km": b.name_km} for b in rows])

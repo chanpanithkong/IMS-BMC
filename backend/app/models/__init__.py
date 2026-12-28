@@ -17,6 +17,23 @@ from app.models.auth import (
 )
 from app.models.messaging import MessageChannel, MessageDelivery
 
+from app.models.org import ApprovalLimit, BranchGrant, ReceivingAccount, Terminal, TerminalPairing  # noqa: F401
+from app.models.customers import (  # noqa: F401
+    ConsentHistory, Customer, CustomerContact, CustomerDocument, CustomerRevision, DuplicateFlag,
+)
+from app.models.products import Asset, AssetHold, PriceVersion, Product  # noqa: F401
+from app.models.plans import Plan, PlanVersion, Quote  # noqa: F401
+from app.models.applications import Application, ApplicationDecision, Guarantor  # noqa: F401
+from app.models.contracts import (  # noqa: F401
+    Arrear, CalendarDay, Contract, Delivery, Deposit, Due, Schedule, Signature,
+)
+from app.models.payments import (  # noqa: F401
+    Allocation, Credit, GatewayEvent, Intent, Payment, Receipt, Refund, RequestKey, Reversal, SandboxTransfer,
+)
+from app.models.finance import (  # noqa: F401
+    BankBatch, CashMove, Journal, LedgerEntry, PeriodClose, ReportJob, Shift,
+)
+import app.models.immutable  # noqa: F401,E402
 # __MODULE_MODEL_IMPORTS__  (add: from app.models.<module> import ...)
 
 __all__ = [

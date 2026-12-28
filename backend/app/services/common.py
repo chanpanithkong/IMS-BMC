@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import date
 from decimal import Decimal
 from typing import Any, Dict, Iterable, Iterator, Optional
 import uuid
@@ -26,29 +26,23 @@ async def next_document_number(
     pad: int = 5,
 ) -> str:
     """Generate sequential, gapless business document numbers e.g. WO-2026-00001 or CUST-00001."""
-    year = datetime.now(timezone.utc).year
+    from app.services.clock import today
+    from app.services.store import insert_first
+
+    year = today().year  # the local calendar year, also in the first hours of 1 January
     seq_year = year if with_year else 0
 
-    stmt = select(DocumentSequence).where(
-        DocumentSequence.doc_type == doc_type,
-        DocumentSequence.year == seq_year,
-    )
-    try:
-        stmt_locked = stmt.with_for_update()
-        res = await db.execute(stmt_locked)
-    except Exception:
-        res = await db.execute(stmt)
-
-    seq = res.scalar_one_or_none()
-    if seq is None:
-        seq = DocumentSequence(doc_type=doc_type, year=seq_year, last_number=1)
-        db.add(seq)
-        await db.flush()
-        num = 1
-    else:
-        seq.last_number += 1
-        num = seq.last_number
-        await db.flush()
+    # Two people can need the first number of the year at the same moment
+    await insert_first(db, DocumentSequence, id=uuid.uuid4(), doc_type=doc_type, year=seq_year, last_number=0)
+    seq = (await db.execute(
+        select(DocumentSequence)
+        .where(DocumentSequence.doc_type == doc_type, DocumentSequence.year == seq_year)
+        .with_for_update()
+        .execution_options(populate_existing=True)
+    )).scalar_one()
+    seq.last_number += 1
+    num = seq.last_number
+    await db.flush()
 
     pfx = prefix or doc_type
     if with_year:
@@ -97,7 +91,7 @@ def _json_safe(val: Any) -> Any:
         return [_json_safe(v) for v in val]
     if isinstance(val, Decimal):
         return str(val)
-    if isinstance(val, (uuid.UUID, datetime)):
+    if isinstance(val, (uuid.UUID, date)):
         return str(val)
     return val
 

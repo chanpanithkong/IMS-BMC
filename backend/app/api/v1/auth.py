@@ -11,7 +11,7 @@ from sqlalchemy.orm import selectinload
 from app.core.config import get_settings
 from app.core.database import get_db
 from app.core.deps import CurrentUser, get_client_ip, get_current_user
-from app.core.exceptions import AppException, not_found, unauthorized
+from app.core.exceptions import AppException, conflict, not_found, unauthorized, unprocessable
 from app.core.security import (
     build_totp_uri,
     change_token_fits,
@@ -25,6 +25,7 @@ from app.core.security import (
 )
 from app.models.auth import LoginHistory, RefreshToken, Role, User
 from app.schemas.common import ok
+from app.services.documents import qr_svg
 from app.services.accounts import DEMO_PASSWORDS, end_sessions, set_password
 from app.services.common import record_audit_log
 from app.services.seed import SEED_USERS
@@ -364,6 +365,8 @@ async def setup_mfa(
     current_user: CurrentUser = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
+    if current_user.user.mfa_enabled:  # an open session must not be able to swap the second step
+        raise conflict("MFA_ACTIVE", "Two-step sign-in is already on", "ការចូលប្រើពីរជំហានបានបើករួចហើយ")
     secret = generate_totp_secret()
     current_user.user.mfa_secret = secret
     await db.commit()
@@ -371,6 +374,7 @@ async def setup_mfa(
         {
             "secret": secret,
             "otpauth_uri": build_totp_uri(current_user.user.username, secret),
+            "qr_svg": qr_svg(build_totp_uri(current_user.user.username, secret)),
         }
     )
 
@@ -382,7 +386,7 @@ async def enable_mfa(
     db: AsyncSession = Depends(get_db),
 ):
     if not current_user.user.mfa_secret or not verify_totp_code(current_user.user.mfa_secret, payload.code):
-        raise unauthorized("INVALID_MFA", "Invalid 6-digit verification code")
+        raise unprocessable("INVALID_MFA", "This code is not right. Wait for the next one", "លេខកូដមិនត្រឹមត្រូវ។ សូមរង់ចាំលេខកូដបន្ទាប់")
     current_user.user.mfa_enabled = True
     await db.commit()
     return ok({"mfa_enabled": True})
@@ -395,7 +399,7 @@ async def disable_mfa(
     db: AsyncSession = Depends(get_db),
 ):
     if not verify_password(payload.password, current_user.user.password_hash):
-        raise unauthorized("INVALID_CREDS", "Password is incorrect")
+        raise unprocessable("INVALID_CREDS", "The password is not right", "ពាក្យសម្ងាត់មិនត្រឹមត្រូវ")
     current_user.user.mfa_enabled = False
     current_user.user.mfa_secret = None
     await db.commit()

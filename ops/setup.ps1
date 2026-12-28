@@ -21,7 +21,7 @@ function Test-Ok([string]$what) { if ($LASTEXITCODE -ne 0) { Write-Host "Stopped
 
 if (Test-Path $envFile) { $lines = @([IO.File]::ReadAllLines($envFile)) } else { $lines = @('# Secrets of this installation. Keep a copy in a safe place, never in git.') }
 $made = @()
-foreach ($name in 'POSTGRES_PASSWORD', 'MINIO_ROOT_PASSWORD', 'JWT_SECRET_KEY', 'MESSAGING_SECRET_KEY') {
+foreach ($name in 'POSTGRES_PASSWORD', 'MINIO_ROOT_PASSWORD', 'JWT_SECRET_KEY', 'MESSAGING_SECRET_KEY', 'IDENTITY_SECRET_KEY', 'KHQR_CALLBACK_SECRET') {
     $line = $lines | Where-Object { $_ -match "^$name=" } | Select-Object -Last 1
     $value = if ($line) { $line.Substring($name.Length + 1).Trim().Trim('"') } else { '' }
     if ($value -and $value -notmatch '^change_me') { continue }
@@ -34,6 +34,7 @@ if ($made) {
     # The database keeps its password inside, so it changes first. Without a running database the new one is set at its first start.
     if ($made -contains 'POSTGRES_PASSWORD' -or $made -contains 'JWT_SECRET_KEY') {
         $env:POSTGRES_PASSWORD = 'not-used-here'; $env:MINIO_ROOT_PASSWORD = 'not-used-here'; $env:JWT_SECRET_KEY = 'not-used-here'
+        $env:IDENTITY_SECRET_KEY = 'not-used-here'; $env:KHQR_CALLBACK_SECRET = 'not-used-here'
         $running = docker compose ps -q postgres
         $volume = docker volume ls -q --filter "name=^$(((docker compose config --format json | Out-String) | ConvertFrom-Json).volumes.pg_data.name)$"
         if ($volume -and -not $running) { Write-Host 'The database is stopped. Start it first: docker compose start postgres'; exit 1 }
@@ -49,7 +50,7 @@ if ($made) {
                 Test-Ok 'the database password could not be changed.'
             }
         }
-        Remove-Item Env:POSTGRES_PASSWORD, Env:MINIO_ROOT_PASSWORD, Env:JWT_SECRET_KEY
+        Remove-Item Env:POSTGRES_PASSWORD, Env:MINIO_ROOT_PASSWORD, Env:JWT_SECRET_KEY, Env:IDENTITY_SECRET_KEY, Env:KHQR_CALLBACK_SECRET
     }
     [IO.File]::WriteAllLines($envFile, [string[]]$lines, $utf8)
     Write-Host "New secrets saved in ${envFile}: $($made -join ', ')"

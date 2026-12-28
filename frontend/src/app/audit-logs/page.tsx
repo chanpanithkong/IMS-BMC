@@ -19,7 +19,7 @@ interface Log {
 }
 
 export default function AuditLogsPage() {
-  const { tr } = useAuth();
+  const { tr, ts } = useAuth();
   const [rows, setRows] = useState<Log[]>([]);
   const [q, setQ] = useState("");
   const filtered = rows.filter((r) => [r.action, r.entity_type, r.entity_id, r.role_code, r.endpoint].join(" ").toLowerCase().includes(q.toLowerCase()));
@@ -43,6 +43,7 @@ export default function AuditLogsPage() {
                 <Th sortKey="entity_type" pager={pager}>{tr("Entity")}</Th>
                 <Th sortKey="role_code" pager={pager}>{tr("Role")}</Th>
                 <Th>{tr("Endpoint")}</Th>
+                <Th>{tr("Reason")}</Th>
                 <Th>{tr("IP")}</Th>
               </tr>
             </thead>
@@ -50,10 +51,11 @@ export default function AuditLogsPage() {
               {pager.pagedItems.map((l) => (
                 <tr key={l.id}>
                   <td className="px-2 py-2 text-xs tabular-nums">{formatDateTime(l.created_at)}</td>
-                  <td className="px-2 py-2"><Badge tone="indigo">{l.action}</Badge></td>
+                  <td className="px-2 py-2"><Badge tone={l.action === "DENIED" ? "rose" : "indigo"}>{ts(l.action)}</Badge></td>
                   <td className="px-2 py-2 text-xs">{l.entity_type} <span className="font-mono text-muted-foreground">{l.entity_id?.slice(0, 8)}</span></td>
-                  <td className="px-2 py-2 text-xs">{l.role_code}</td>
-                  <td className="px-2 py-2 font-mono text-xs">{l.endpoint}</td>
+                  <td className="px-2 py-2 text-xs">{l.role_code ? ts(l.role_code) : "-"}</td>
+                  <td className="max-w-44 truncate px-2 py-2 font-mono text-xs">{l.endpoint}</td>
+                  <td className="px-2 py-2 text-xs">{l.reason ?? "-"}</td>
                   <td className="px-2 py-2 font-mono text-xs">{l.client_ip}</td>
                 </tr>
               ))}

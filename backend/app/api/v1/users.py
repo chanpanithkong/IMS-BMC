@@ -12,8 +12,11 @@ from app.core.database import get_db
 from app.core.deps import CurrentUser, get_client_ip, require_permission
 from app.core.exceptions import conflict, forbidden, not_found
 from app.models.auth import AuditLog, LoginHistory, Role, RolePermission, User
+from app.models.org import BranchGrant
 from app.schemas.common import ok
 from app.services.accounts import end_sessions, set_password
+from app.services.clock import now, today
+from app.services.identity import matching_hash
 from app.services.common import next_document_number, record_audit_log
 
 router = APIRouter(tags=["Users & Access Control"])
@@ -28,11 +31,12 @@ class UserCreateRequest(BaseModel):
     phone: str = Field(..., pattern=r"^(\+855|0)[1-9][0-9]{7,8}$")
     role_id: uuid.UUID
     branch_id: Optional[uuid.UUID] = None
-    preferred_lang: str = Field(default="en", pattern="^(en|km)$")
+    preferred_lang: str = Field(default="km", pattern="^(en|km)$")
     department: Optional[str] = None
     job_title: Optional[str] = None
     hourly_cost_usd: Decimal = Field(default=Decimal("0.00"), ge=0)
     specializations: List[str] = Field(default_factory=list)
+    national_id: Optional[str] = Field(default=None, min_length=5, max_length=30)  # kept as a keyed hash only (FR-005)
 
 
 class UserUpdateRequest(BaseModel):
@@ -47,6 +51,7 @@ class UserUpdateRequest(BaseModel):
     hourly_cost_usd: Optional[Decimal] = Field(default=None, ge=0)
     specializations: Optional[List[str]] = None
     reset_password: Optional[str] = None
+    national_id: Optional[str] = Field(default=None, min_length=5, max_length=30)
 
 
 class PermissionItem(BaseModel):
@@ -97,6 +102,7 @@ async def list_users(
             "is_active": u.is_active,
             "must_change_password": u.must_change_password,
             "employee_code": u.employee_code,
+            "identity_known": bool(u.identity_hash),
             "department": u.department,
             "job_title": u.job_title,
             "hourly_cost_usd": float(u.hourly_cost_usd),
@@ -142,11 +148,14 @@ async def create_user(
         hourly_cost_usd=payload.hourly_cost_usd,
         specializations=payload.specializations,
         hire_date=date.today(),
+        identity_hash=matching_hash(payload.national_id) if payload.national_id else None,
         created_by=current_user.id,
     )
     set_password(user, payload.password, temporary=True)
     db.add(user)
     await db.flush()
+    if payload.branch_id:
+        db.add(BranchGrant(user_id=user.id, branch_id=payload.branch_id, starts_on=today(), created_by=current_user.id))
     await record_audit_log(
         db,
         user_id=current_user.id,
@@ -187,6 +196,15 @@ async def update_user(
     if payload.reset_password or payload.is_active is False:
         await end_sessions(db, user.id)
 
+    if payload.role_id and payload.role_id != user.role_id and user.id == current_user.id:
+        raise forbidden("You cannot change your own role")
+    if payload.national_id:
+        user.identity_hash = matching_hash(payload.national_id)
+    if payload.branch_id and payload.branch_id != user.branch_id:
+        # The home branch moves, and with it the grant of the old home branch
+        for grant in (await db.execute(select(BranchGrant).where(BranchGrant.user_id == user.id, BranchGrant.revoked_at.is_(None), BranchGrant.branch_id.in_([b for b in (user.branch_id, payload.branch_id) if b])))).scalars():
+            grant.revoked_at, grant.revoked_by = now(), current_user.id
+        db.add(BranchGrant(user_id=user.id, branch_id=payload.branch_id, starts_on=today(), created_by=current_user.id))
     for field in ["full_name_en", "full_name_km", "phone", "role_id", "branch_id", "is_active", "department", "job_title", "hourly_cost_usd", "specializations"]:
         val = getattr(payload, field)
         if val is not None:

@@ -42,6 +42,9 @@ services:
       BACKUP_DIR: /backups
       MESSAGING_ENABLED: ${MESSAGING_ENABLED:-true}
       MESSAGING_SECRET_KEY: ${MESSAGING_SECRET_KEY:-}
+      IDENTITY_SECRET_KEY: ${IDENTITY_SECRET_KEY:?Run ops/setup.ps1 first}
+      KHQR_PROVIDER: ${KHQR_PROVIDER:-disabled}
+      KHQR_CALLBACK_SECRET: ${KHQR_CALLBACK_SECRET:?Run ops/setup.ps1 first}
       MINIO_ACCESS_KEY: ${MINIO_ROOT_USER:-ims_minio}
       MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD:?Run ops/setup.ps1 first}
       TZ: Asia/Phnom_Penh
