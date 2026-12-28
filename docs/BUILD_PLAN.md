@@ -24,3 +24,9 @@ Inside a phase build master-data modules before transactional ones.
 - [x] **WEB Customer portal and Telegram** — depends on: CUS, PAY; type: lead: Customer; brief: `docs/srs/modules/WEB-*.md`
 
 Also completed in phase 2: late charges and waivers (FR-077, FR-078, FR-080), collector results (FR-122), recovery cases (FR-127), retention and preservation holds (FR-128).
+
+## Phase 3
+- [x] **Data-sharing approval governance** — dual-control partner data-sharing approvals with automatic connector/provider suspension on revocation
+- [x] **External accounting connectors** — QuickBooks/Xero/SAP/CSV/IIF/JSON mapped GL journal export with idempotent sync batches
+- [x] **Additional payment providers** — pluggable provider registry (Bakong KHQR, ABA PayWay, Wing, ACLEDA, Sandbox) gated by data-sharing approval
+- [x] **Separated frontends & dual-port Nginx** — `frontend-web/` (`:3000` / Nginx `:8080`) zero-PII storefront & customer portal + `frontend-admin/` (`:3001` / Nginx `:8081`) staff console + `nginx/nginx.tls.conf` TLS 1.3 HSTS blueprint

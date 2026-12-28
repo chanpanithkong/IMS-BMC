@@ -4,10 +4,11 @@ Implementation of **ICTBMC-IMS-SRS-2026-001**. Built from the SRS with the `srs-
 `docs/TRACEABILITY.md` for the requirement → code → test map and `docs/BUILD_PLAN.md` for delivery phases.
 
 ## Architecture
-- **Frontend (`frontend/`)**: Next.js App Router, TypeScript, Tailwind CSS, Lucide icons, Recharts, EN/KM bilingual dictionary.
-- **Backend (`backend/`)**: FastAPI, async SQLAlchemy 2.0, Pydantic v2, Alembic, Argon2id, JWT access + refresh tokens, role × module RBAC, PDF (fpdf2) & Excel (openpyxl) exports.
+- **Customer Portal (`frontend-web/`, `:3000` / Nginx `:8080`)**: Separated Next.js App Router public storefront (`GET /api/v1/public/storefront`) & customer self-service portal (`/portal`, zero staff bundles, namespaced `ims_web_*` tokens, EN/KM SVG flag switcher).
+- **Staff Admin Console (`frontend-admin/`, `:3001` / Nginx `:8081`)**: Next.js App Router, TypeScript, Tailwind CSS, Lucide icons, Recharts, EN/KM bilingual dictionary with SVG country flags, namespaced `ims_admin_*` tokens, and Phase 1–3 workspaces (ORG, CUS, SKU, PLN, APP, CTR, SCH, PAY, ALC, ARR, COL, SET, AMD, WEB, FIN, OPS, and External Integrations).
+- **Backend (`backend/`)**: FastAPI, async SQLAlchemy 2.0, Pydantic v2, Alembic (`0001_baseline` → `0002_phase2_modules` → `0003_phase3_integrations`), Argon2id, JWT access + refresh tokens, role × module RBAC, PDF (fpdf2) & Excel (openpyxl) exports.
 - **Database**: PostgreSQL 16 in Docker/production; SQLite for zero-config local development and tests.
-- **Storage & edge**: MinIO (S3-compatible) object storage with local-disk fallback, Nginx reverse proxy with https and rate limits. Nginx is the only entrance; no other container is open to the network.
+- **Storage & edge**: MinIO (S3-compatible) object storage with local-disk fallback, dual-port Nginx reverse proxy (`nginx/nginx.conf` + `nginx/nginx.tls.conf` TLS 1.3 HSTS blueprint). Nginx is the only entrance; no other container is open to the network.
 - **Staff alerts**: Telegram, webhook, SMS and email, set up in Settings > Messaging.
 
 ## Quick start (Docker Compose)

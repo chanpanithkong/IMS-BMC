@@ -47,6 +47,9 @@ from app.models.portal import (  # noqa: F401
     PortalDownloadToken, PortalEnrollment, PortalLink, PreservationHold,
     RecoveryCase, RetentionPolicy, SupportRequest, TelegramBotLink,
 )
+from app.models.integrations import (  # noqa: F401
+    AccountingConnector, AccountingSyncBatch, DataSharingApproval, PaymentProviderConfig,
+)
 import app.models.immutable  # noqa: F401,E402
 # __MODULE_MODEL_IMPORTS__  (add: from app.models.<module> import ...)
 

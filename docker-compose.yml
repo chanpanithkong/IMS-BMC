@@ -103,9 +103,9 @@ services:
       - minio_data:/data/minio
       - uploads:/data/storage
 
-  frontend:
+  frontend_web:
     build:
-      context: ./frontend
+      context: ./frontend-web
       args:
         NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-/api/v1}
     restart: unless-stopped
@@ -118,18 +118,37 @@ services:
     depends_on:
       - backend
 
+  frontend_admin:
+    build:
+      context: ./frontend-admin
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-/api/v1}
+    restart: unless-stopped
+    environment:
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-/api/v1}
+      BACKEND_INTERNAL_URL: http://backend:8000
+      PORT: "3001"
+      TZ: Asia/Phnom_Penh
+    expose:
+      - "3001"
+    depends_on:
+      - backend
+
   nginx:
     image: nginx:1.25-alpine
     restart: unless-stopped
     ports:
-      # Plain http for this computer only; every other device uses https, so no password crosses the Wi-Fi in the clear
-      - "127.0.0.1:${NGINX_PORT:-8080}:80"
-      - "${HTTPS_PORT:-8443}:443"
+      # Dual-port ingress: :8080 Customer Portal (frontend_web), :8081 Staff Console (frontend_admin)
+      - "127.0.0.1:${NGINX_WEB_PORT:-8080}:80"
+      - "127.0.0.1:${NGINX_ADMIN_PORT:-8081}:81"
+      - "${HTTPS_WEB_PORT:-8443}:443"
+      - "${HTTPS_ADMIN_PORT:-8444}:444"
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
       - ${CERT_FOLDER:-./nginx/certs}:/etc/nginx/certs:ro
     depends_on:
-      - frontend
+      - frontend_web
+      - frontend_admin
       - backend
 
 volumes:

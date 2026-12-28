@@ -29,6 +29,7 @@ BUSINESS_MODULES: List[str] = [
     "settlements",   # SET early payoff quotes, rebates, closure, clearance, release
     "amendments",    # AMD rescheduling, returned assets, loss review
     "portal",        # WEB customer portal enrollments, bot links, support requests
+    "integrations",  # Phase 3: data-sharing approvals, external accounting connectors, payment providers
     "drawers",       # FIN shifts and cash movements
     "finance",       # FIN bank match, period close, journal
     # __BUSINESS_MODULES__
@@ -52,13 +53,13 @@ ROLE_DEFINITIONS: Dict[str, Tuple[str, str, str]] = {
 }
 
 DEFAULT_RBAC_MATRIX: Dict[str, Dict[str, str]] = {
-    "SUPER_ADMIN": {**{m: "V,C,U,D,A,J,P,R,X,E,M" for m in CORE_MODULES}, "org": "V,C,U,P"},
+    "SUPER_ADMIN": {**{m: "V,C,U,D,A,J,P,R,X,E,M" for m in CORE_MODULES}, "org": "V,C,U,P", "integrations": "V,C,U,P"},
     "OWNER": {
         "dashboard": "V,E", "users": "V,C,U", "roles": "V", "settings": "V,U", "notifications": "V,U", "reports": "V,E",
         "org": "V,C,U,A,J,P", "customers": "V", "products": "V,C,U,A,J,P", "plans": "V,A,J", "quotes": "V",
         "applications": "V,A,J", "contracts": "V,E", "deliveries": "V", "schedules": "V,E", "payments": "V,E",
         "adjustments": "V,A,J", "arrears": "V,A,J,E", "collections": "V,A,J,E", "settlements": "V,A,J,P,E",
-        "amendments": "V,A,J,E", "portal": "V,E", "drawers": "V,A", "finance": "V,A,E",
+        "amendments": "V,A,J,E", "portal": "V,E", "integrations": "V,C,U,A,J,P,E", "drawers": "V,A", "finance": "V,A,E",
     },
     "SALES": {
         "dashboard": "V", "notifications": "V,U", "customers": "V,C,U,P", "products": "V,P", "plans": "V",
@@ -93,13 +94,13 @@ DEFAULT_RBAC_MATRIX: Dict[str, Dict[str, str]] = {
         "products": "V,C,U,A,J", "plans": "V,C,U,A,J", "quotes": "V", "applications": "V,A,J", "contracts": "V,E",
         "schedules": "V,C,U,A,E", "payments": "V,E", "adjustments": "V,C,A,J", "arrears": "V,C,U,A,J,P,E",
         "collections": "V,A,J,E", "settlements": "V,C,U,A,J,P,E", "amendments": "V,C,U,A,J,P,E",
-        "portal": "V,U,P", "drawers": "V,A", "finance": "V,C,A,P,E",
+        "portal": "V,U,P", "integrations": "V,C,U,A,J,P,E", "drawers": "V,A", "finance": "V,C,A,P,E",
     },
     "ACCOUNTANT": {
         "dashboard": "V", "notifications": "V,U", "reports": "V,E", "org": "V,C", "customers": "V", "contracts": "V,E",
         "schedules": "V,E", "payments": "V,P,E", "adjustments": "V,C,P", "arrears": "V,C,E,P",
         "collections": "V,E", "settlements": "V,C,P,E", "amendments": "V,C,P,E", "portal": "V,U",
-        "drawers": "V,A", "finance": "V,C,P,E",
+        "integrations": "V,C,U,P,E", "drawers": "V,A", "finance": "V,C,P,E",
     },
     "CUSTOMER": {
         "portal": "V,C,U",
