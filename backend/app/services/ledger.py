@@ -16,14 +16,14 @@ from app.services.store import branch_number
 # Appendix F: the controller approves the actual chart; these codes are the proposal
 ACCOUNTS = {
     "1010": "Cash in drawers", "1020": "Safe", "1030": "Bank", "1040": "KHQR clearing", "1090": "Correction clearing",
-    "1200": "Principal receivable", "1210": "Charge receivable", "1220": "Late charge receivable",
+    "1200": "Principal receivable", "1210": "Charge receivable", "1220": "Late charge receivable", "1290": "Allowance for credit losses",
     "1300": "Returned goods inventory",
     "2100": "Customer deposits", "2110": "Customer credits", "2200": "Unearned term charge",
     "4000": "Sales of goods", "4100": "Late charge income", "4200": "Early settlement rebate", "4900": "Retained deposits",
     "6100": "Provider fees", "6200": "Cash over and short", "6300": "Credit loss write-off", "6400": "Late charge waivers",
 }
 CASH, SAFE, BANK, KHQR, CLEARING = "1010", "1020", "1030", "1040", "1090"
-PRINCIPAL, CHARGE, LATE_FEE, RETURNED_INVENTORY = "1200", "1210", "1220", "1300"
+PRINCIPAL, CHARGE, LATE_FEE, LOSS_ALLOWANCE, RETURNED_INVENTORY = "1200", "1210", "1220", "1290", "1300"
 DEPOSITS, CREDITS, UNEARNED, SALES, LATE_INCOME, REBATE, RETAINED, FEES, OVER_SHORT, CREDIT_LOSS, FEE_WAIVER = \
     "2100", "2110", "2200", "4000", "4100", "4200", "4900", "6100", "6200", "6300", "6400"
 

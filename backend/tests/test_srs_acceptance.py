@@ -633,7 +633,9 @@ async def test_ts037_to_ts040_overdue(shop):
     rows = (await shop.call("collector", "GET", "/arrears", 200, params={"q": c["contract_no"]})).json()["data"]
     assert not rows or rows[0]["days_past_due"] < 5
     async with AsyncSessionLocal() as db:
-        assert (await db.execute(text("SELECT count(*) FROM ledger_entries WHERE account NOT IN ('1010','1020','1030','1040','1090','1200','1210','2100','2110','2200','4000','4900','6100','6200')"))).scalar() == 0
+        from app.services.ledger import ACCOUNTS
+        allowed = ",".join(f"'{a}'" for a in ACCOUNTS)
+        assert (await db.execute(text(f"SELECT count(*) FROM ledger_entries WHERE account NOT IN ({allowed})"))).scalar() == 0
 
 
 # ============================================================================================ FIN

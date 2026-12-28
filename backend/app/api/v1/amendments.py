@@ -459,10 +459,11 @@ async def record_loss_case(case_id: uuid.UUID, request: Request, user: CurrentUs
     if lc.status != "APPROVED":
         raise conflict("NOT_APPROVED", "Loss case must be approved before recording", "ករណីខាតបង់ត្រូវអនុម័តជាមុនសិន")
     lc.status, lc.recorded_by, lc.recorded_at = "RECORDED", user.id, now()
+    credit_acct = ledger.LOSS_ALLOWANCE if lc.decision == "ACCOUNTING_WRITE_OFF" else ledger.PRINCIPAL
     await ledger.post_journal(
         db, branch_id=c.branch_id, currency=c.currency, source_type="LOSS_WRITE_OFF", source_id=lc.id,
         contract_id=c.id, memo=f"{lc.decision} {lc.case_no} on {c.contract_no}", user_id=user.id,
-        lines=[(ledger.CREDIT_LOSS, lc.write_off_amount, ZERO), (ledger.PRINCIPAL, ZERO, lc.write_off_amount)],
+        lines=[(ledger.CREDIT_LOSS, lc.write_off_amount, ZERO), (credit_acct, ZERO, lc.write_off_amount)],
     )
     # FR-104: Accounting write-off NEVER marks contract SETTLED and NEVER issues a paid certificate!
     await audit(db, request, user, "RECORD_LOSS_CASE", lc, new={"decision": lc.decision, "contract_status": c.status})

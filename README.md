@@ -47,11 +47,17 @@ uvicorn app.main:app --reload --port 8000
 pytest            # foundation + SRS acceptance tests
 ```
 
-### Frontend
+### Frontends
 ```bash
-cd frontend
-pnpm install      # or: npm install
-pnpm dev          # http://localhost:3000 (proxies /api/v1 to the backend on :8000)
+# Customer Portal (http://localhost:3000)
+cd frontend-web
+pnpm install
+pnpm dev
+
+# Staff Admin Console (http://localhost:3001)
+cd frontend-admin
+pnpm install
+pnpm dev
 ```
 
 ## Demo accounts

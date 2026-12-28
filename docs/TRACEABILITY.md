@@ -140,10 +140,10 @@ Tests are in `backend/tests`. `test_races` (NFR-006, NFR-007, AT-03) runs only o
 |---|---|---|
 | AT-01, AT-02 | done | test_schedule.py, test_ts033_at02_partial_payments_principal_first |
 | AT-03 | done | test_races |
-| AT-04, AT-06 | deferred | Amendments and reminders are phase 2 |
+| AT-04, AT-06 | done | test_phase2_acceptance.py (atomic reschedule rollback & 1/day reminder cap) |
 | AT-05 | done for branches | test_ts002_a_cashier_sees_only_the_own_branch. There is one tenant |
 | AT-07 | done | test_ts036_refunds_never_exceed_the_credit |
-| AT-08 | deferred | FR-127 |
+| AT-08 | done | test_phase2_acceptance.py (post-restoration recovery case & write lock) |
 | NFR-001 to NFR-005, NFR-008 to NFR-010 | not measured | They need the load test and recovery exercise of SRS 9 on the target server |
 | NFR-006, NFR-007 | done | test_races: 100 callbacks with polling, 100 holds |
 | NFR-013 | done for branches | Row-level security by tenant is not used in a single-company installation |
