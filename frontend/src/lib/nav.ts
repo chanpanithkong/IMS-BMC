@@ -3,7 +3,7 @@
 // and "Navigation group" table. Labels are English source strings; Khmer comes from
 // lib/locales/km.json via tr(). `module` must match a key in backend app/core/rbac.py MODULES.
 import type { LucideIcon } from "lucide-react";
-import { AlarmClock, Banknote, Bell, Building2, CalendarDays, ClipboardCheck, Coins, FileSignature, FileSpreadsheet, Handshake, Landmark, LayoutDashboard, ListChecks, Package, Percent, ReceiptText, ScrollText, Settings, ShieldCheck, Undo2, UserCheck, Users, UsersRound, Vault } from "lucide-react";
+import { AlarmClock, Banknote, Bell, Building2, CalendarDays, ClipboardCheck, Coins, FileCheck2, FileSignature, FileSpreadsheet, Globe, Handshake, Landmark, LayoutDashboard, ListChecks, Package, Percent, PhoneCall, ReceiptText, RefreshCw, ScrollText, Settings, ShieldCheck, Undo2, UserCheck, Users, UsersRound, Vault } from "lucide-react";
 
 export interface NavItem {
   href: string;
@@ -47,6 +47,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: "/pay/list", label: "Payments & receipts", icon: ReceiptText, module: "payments" },
       { href: "/sch/list", label: "Due calendar", icon: CalendarDays, module: "schedules" },
       { href: "/arr/list", label: "Overdue agreements", icon: AlarmClock, module: "arrears" },
+      { href: "/col/list", label: "Collections", icon: PhoneCall, module: "collections" },
     ],
   },
   {
@@ -55,6 +56,8 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { href: "/pay/review", label: "Bank transfers", icon: ListChecks, module: "payments", action: "process" },
       { href: "/alc/list", label: "Credits & refunds", icon: Undo2, module: "adjustments" },
+      { href: "/set/list", label: "Early payoff & closure", icon: FileCheck2, module: "settlements" },
+      { href: "/amd/list", label: "Rescheduling & returns", icon: RefreshCw, module: "amendments" },
       { href: "/fin/review", label: "Finance control", icon: Landmark, module: "finance" },
       { href: "/ops/list", label: "Reports", icon: FileSpreadsheet, module: "reports" },
     ],
@@ -65,6 +68,7 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { href: "/sku/list", label: "Products & units", icon: Package, module: "products" },
       { href: "/pln/list", label: "Installment plans", icon: Coins, module: "plans" },
+      { href: "/web/list", label: "Customer portal", icon: Globe, module: "portal" },
       { href: "/org/list", label: "Organisation", icon: Building2, module: "org" },
     ],
   },

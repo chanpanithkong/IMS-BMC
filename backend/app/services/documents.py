@@ -216,3 +216,32 @@ def qr_svg(payload: str) -> str:
     # A viewBox instead of a fixed size: the page scales the code, and a cut code cannot be scanned
     segno.make(payload, error="m").save(out, kind="svg", border=4, omitsize=True, xmldecl=False, svgns=True, dark="#000", light="#fff")
     return out.getvalue().decode()
+
+
+def clearance_pdf(org: Any, certificate_no: str, snap: dict[str, Any]) -> bytes:
+    """FR-094: Immutable bilingual paid clearance certificate retaining its original reference."""
+    pdf = Paper("A4", 10)
+    pdf.note = f"Clearance Certificate {certificate_no}"
+    pdf.add_page()
+    _head(pdf, org, snap.get("branch"), "CLEARANCE CERTIFICATE / វិញ្ញាបនបត្របង់ផ្តាច់", certificate_no)
+    cust = snap.get("customer") or {}
+    goods = snap.get("goods") or {}
+    c = snap.get("currency", "USD")
+    pdf.pairs([
+        ("Agreement number / លេខកិច្ចសន្យា", snap.get("agreement_no", "-")),
+        ("Customer / អតិថិជន", f"{cust.get('name_en', '-')} / {cust.get('name_km', '-')}"),
+        ("Goods / ទំនិញ", f"{goods.get('name_en', '-')} ({goods.get('serial', '-')})"),
+        ("Paid date / ថ្ងៃបង់ផ្តាច់", snap.get("paid_date", "-")),
+        ("Verified balance / សមតុល្យបានផ្ទៀងផ្ទាត់", label(snap.get("verified_balance", "0"), c)),
+    ])
+    pdf.ln(5)
+    pdf.line_text(
+        "This certifies that the installment obligation under the above agreement has been paid in full and verified at zero balance. "
+        "Any separate title or ownership document release is recorded under its own controlled release receipt.",
+        9, gap=2,
+    )
+    pdf.line_text(
+        "វិញ្ញាបនបត្រនេះបញ្ជាក់ថាកាតព្វកិច្ចបង់រំលស់ក្រោមកិច្ចសន្យាខាងលើត្រូវបានបង់ផ្តាច់ពេញលេញ និងផ្ទៀងផ្ទាត់សមតុល្យសូន្យ។",
+        9, gap=6,
+    )
+    return pdf.done()

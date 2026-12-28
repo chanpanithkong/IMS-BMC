@@ -33,6 +33,20 @@ from app.models.payments import (  # noqa: F401
 from app.models.finance import (  # noqa: F401
     BankBatch, CashMove, Journal, LedgerEntry, PeriodClose, ReportJob, Shift,
 )
+from app.models.settlement import (  # noqa: F401
+    ChargePause, ChargeRule, ChargeWaiver, ClearanceCertificate, ContractClosure,
+    DocumentRelease, LateAssessment, PayoffQuote, PayoffRebate,
+)
+from app.models.amendments import (  # noqa: F401
+    Amendment, AssetReturn, LossCase,
+)
+from app.models.collections import (  # noqa: F401
+    CollectionCase, ContactLog, DisputeCase, HardshipRequest, PaymentPromise, ReminderMessage,
+)
+from app.models.portal import (  # noqa: F401
+    PortalDownloadToken, PortalEnrollment, PortalLink, PreservationHold,
+    RecoveryCase, RetentionPolicy, SupportRequest, TelegramBotLink,
+)
 import app.models.immutable  # noqa: F401,E402
 # __MODULE_MODEL_IMPORTS__  (add: from app.models.<module> import ...)
 

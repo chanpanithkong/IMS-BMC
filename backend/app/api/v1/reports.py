@@ -114,7 +114,7 @@ def _xlsx(r: dict) -> bytes:
 
 
 MONEY = {"Principal", "Term charge", "Deposit", "Total", "Overdue amount", "Principal outstanding", "Principal at risk", "Active principal", "Percent", "Received", "Reversed", "Net", "Unused credit", "Refunded", "Difference",
-         "Amount", "Gross", "Fees", "Refunds", "Expected", "Deposited", "Float", "Net receipts", "To the safe", "Other movements", "Counted", "Outstanding"}
+         "Amount", "Gross", "Fees", "Refunds", "Expected", "Deposited", "Float", "Net receipts", "To the safe", "Other movements", "Counted", "Outstanding", "Promised", "Collected", "Disputed"}
 
 
 class JobIn(Body):

@@ -9,7 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.api.v1 import auth, dashboard, messaging as messaging_router, notifications, settings as settings_router, users
-from app.api.v1 import adjustments, applications, contracts, customers, finance, org, payments, plans, products, reports
+from app.api.v1 import adjustments, amendments, applications, collections, contracts, customers, finance, ops_phase2, org, payments, plans, portal, products, reports, settlements
 # __MODULE_ROUTER_IMPORTS__  (add: from app.api.v1 import customers, invoices, ...)
 from app.core.config import get_settings
 from app.core.database import AsyncSessionLocal, Base, engine
@@ -185,6 +185,11 @@ api_routers = [
     contracts.router,
     payments.router,
     adjustments.router,
+    settlements.router,
+    amendments.router,
+    collections.router,
+    portal.router,
+    ops_phase2.router,
     finance.router,
     reports.router,
     # __MODULE_ROUTERS__

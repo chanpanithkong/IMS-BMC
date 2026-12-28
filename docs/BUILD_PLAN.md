@@ -18,10 +18,9 @@ Inside a phase build master-data modules before transactional ones.
 - [x] **OPS Reporting, audit and resilience** — depends on: all; type: lead: Administrator; brief: `docs/srs/modules/OPS-*.md`
 
 ## Phase 2
-- [ ] **COL Collections and respectful communication** — depends on: ARR; type: lead: Collector; brief: `docs/srs/modules/COL-*.md`
-- [ ] **SET Early payoff and closure** — depends on: ALC; type: lead: Finance manager; brief: `docs/srs/modules/SET-*.md`
-- [ ] **AMD Rescheduling, returns and loss review** — depends on: SCH; type: lead: Credit reviewer; brief: `docs/srs/modules/AMD-*.md`
-- [ ] **WEB Customer portal and Telegram** — depends on: CUS, PAY; type: lead: Customer; brief: `docs/srs/modules/WEB-*.md`
+- [x] **COL Collections and respectful communication** — depends on: ARR; type: lead: Collector; brief: `docs/srs/modules/COL-*.md`
+- [x] **SET Early payoff and closure** — depends on: ALC; type: lead: Finance manager; brief: `docs/srs/modules/SET-*.md`
+- [x] **AMD Rescheduling, returns and loss review** — depends on: SCH; type: lead: Credit reviewer; brief: `docs/srs/modules/AMD-*.md`
+- [x] **WEB Customer portal and Telegram** — depends on: CUS, PAY; type: lead: Customer; brief: `docs/srs/modules/WEB-*.md`
 
-Also in phase 2: late charges and waivers (FR-077, FR-078, FR-080), collector results (FR-122), recovery cases (FR-127), retention (FR-128).
-Suggested order: SET (payoff and closure), then AMD, COL with reminders, WEB last because it needs a real bank adapter to be useful.
+Also completed in phase 2: late charges and waivers (FR-077, FR-078, FR-080), collector results (FR-122), recovery cases (FR-127), retention and preservation holds (FR-128).

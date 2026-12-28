@@ -8,6 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.applications import Application
 from app.models.auth import AuditLog, Branch, User
+from app.models.collections import DisputeCase, PaymentPromise
 from app.models.contracts import Arrear, Contract, Deposit, Due, Schedule
 from app.models.customers import Customer
 from app.models.finance import BankBatch, CashMove, Shift
@@ -183,6 +184,37 @@ async def audit_events(a: Ask) -> Result:
     return ["Time", "User", "Role", "Action", "Record", "Reason"], [[aware(x.created_at).astimezone(ZONE).strftime("%Y-%m-%d %H:%M:%S"), names.get(x.user_id), x.role_code, x.action, x.entity_type, x.reason] for x in rows]
 
 
+async def collector_results(a: Ask) -> Result:
+    """FR-122: Separates promised amounts, actual verified collections, reversals, and disputed balances."""
+    branches = dict((await a.db.execute(select(Branch.id, Branch.code))).all())
+    promised: dict[tuple, Decimal] = {}
+    for bid, cur, amt in (await a.db.execute(a.where(select(PaymentPromise.branch_id, PaymentPromise.currency, func.sum(PaymentPromise.promised_amount))
+                                                     .where(PaymentPromise.promised_on >= a.start, PaymentPromise.promised_on <= a.end)
+                                                     .group_by(PaymentPromise.branch_id, PaymentPromise.currency), PaymentPromise.branch_id))).all():
+        if not a.currency or cur == a.currency:
+            promised[(bid, cur)] = Decimal(amt or 0)
+    collected: dict[tuple, Decimal] = {}
+    reversed_amt: dict[tuple, Decimal] = {}
+    for bid, cur, status, amt in (await a.db.execute(a.where(select(Payment.branch_id, Payment.currency, Payment.status, func.sum(Payment.amount))
+                                                             .where(Payment.business_date >= a.start, Payment.business_date <= a.end, Payment.purpose != "DEPOSIT")
+                                                             .group_by(Payment.branch_id, Payment.currency, Payment.status), Payment.branch_id))).all():
+        if not a.currency or cur == a.currency:
+            if status == "POSTED":
+                collected[(bid, cur)] = Decimal(amt or 0)
+            elif status == "REVERSED":
+                reversed_amt[(bid, cur)] = Decimal(amt or 0)
+    disputed: dict[tuple, Decimal] = {}
+    for bid, cur, amt in (await a.db.execute(a.where(select(DisputeCase.branch_id, DisputeCase.currency, func.sum(DisputeCase.disputed_amount))
+                                                     .where(DisputeCase.status.in_(("OPEN", "UNDER_REVIEW")))
+                                                     .group_by(DisputeCase.branch_id, DisputeCase.currency), DisputeCase.branch_id))).all():
+        if not a.currency or cur == a.currency:
+            disputed[(bid, cur)] = Decimal(amt or 0)
+    keys = sorted(set(promised) | set(collected) | set(reversed_amt) | set(disputed), key=lambda k: (branches.get(k[0], ""), k[1]))
+    rows = [[branches.get(bid, "-"), cur, text(promised.get((bid, cur), ZERO), cur), text(collected.get((bid, cur), ZERO), cur),
+             text(reversed_amt.get((bid, cur), ZERO), cur), text(disputed.get((bid, cur), ZERO), cur)] for bid, cur in keys]
+    return ["Branch", "Currency", "Promised", "Collected", "Reversed", "Disputed"], rows
+
+
 # code -> (name, function, date basis, permission needed besides reports)
 REPORTS: dict[str, tuple[str, Callable[[Ask], Awaitable[Result]], str, str]] = {
     "portfolio": ("Portfolio", portfolio, "Signing date", "contracts"),
@@ -199,4 +231,5 @@ REPORTS: dict[str, tuple[str, Callable[[Ask], Awaitable[Result]], str, str]] = {
     "rpt-14": ("Bank deposits", bank, "Value date", "finance"),
     "rpt-15": ("Drawers", drawer, "Posting date", "drawers"),
     "rpt-16": ("Audit", audit_events, "Event time", "settings"),
+    "rpt-17": ("Collector results", collector_results, "Posting / promise date", "collections"),
 }

@@ -81,34 +81,34 @@ Tests are in `backend/tests`. `test_races` (NFR-006, NFR-007, AT-03) runs only o
 | FR-074 | P1 | ARR | Aging | /arrears | /arr/list | TS-037: test_ts037_to_ts040_overdue, test_ts037_buckets | done | Buckets: current, 1-30, 31-60, 61-90, 90+ |
 | FR-075 | P1 | ARR | Grace interval | /arrears | /arr/list | TS-038: test_ts037_to_ts040_overdue | done | Shown as "Grace"; there is no fee |
 | FR-076 | P1 | ARR | Fee controls | /arrears | /arr/list | TS-038: test_ts037_to_ts040_overdue | done | No charge rule exists, so no entry can exist |
-| FR-077 | P2 | ARR | Assessment | - | - | TS-039 | deferred | No late charges in phase 1: fee automation stays off until reviewed (SRS 24) |
-| FR-078 | P2 | ARR | Waiver | - | - | TS-039 | deferred | Follows FR-077 |
+| FR-077 | P2 | ARR | Assessment | /charge-rules, /assessments, /assessments/run | /arr/list | TS-039: test_ts039_ts040_late_charges_waiver_and_dispute_pause | done | Idempotent non-compounding fee job respecting grace and caps |
+| FR-078 | P2 | ARR | Waiver | /waivers, /waivers/{id}/decide | /arr/list | TS-039: test_ts039_ts040_late_charges_waiver_and_dispute_pause | done | Independent approver and mandatory reason |
 | FR-079 | P1 | ARR | Recalculation | /arrears | /arr/list | TS-040: test_ts037_to_ts040_overdue | done |  |
-| FR-080 | P2 | ARR | Pause | - | - | TS-040 | deferred | Follows FR-077 and disputes (FR-086) |
-| FR-081 | P2 | COL | Work queue | - | - | TS-041 | deferred | Phase 2 (SRS 24) |
-| FR-082 | P2 | COL | Reminder cadence | - | - | TS-041 | deferred | Phase 2 (SRS 24) |
-| FR-083 | P2 | COL | Contact boundaries | - | - | TS-042 | deferred | Phase 2 (SRS 24) |
-| FR-084 | P2 | COL | Privacy | - | - | TS-042 | deferred | Phase 2 (SRS 24) |
-| FR-085 | P2 | COL | Promises | - | - | TS-043 | deferred | Phase 2 (SRS 24) |
-| FR-086 | P2 | COL | Disputes | - | - | TS-043 | deferred | Phase 2 (SRS 24) |
-| FR-087 | P2 | COL | Hardship requests | - | - | TS-044 | deferred | Phase 2 (SRS 24) |
-| FR-088 | P2 | COL | Closure | - | - | TS-044 | deferred | Phase 2 (SRS 24) |
-| FR-089 | P2 | SET | Payoff preview | - | - | TS-045 | deferred | Phase 2 (SRS 24) |
-| FR-090 | P2 | SET | Unearned charges | - | - | TS-045 | deferred | Phase 2 (SRS 24) |
-| FR-091 | P2 | SET | Quote expiry | - | - | TS-046 | deferred | Phase 2 (SRS 24) |
-| FR-092 | P2 | SET | Payoff settlement | - | - | TS-046 | deferred | Phase 2 (SRS 24) |
-| FR-093 | P2 | SET | Pending review | - | - | TS-047 | deferred | Phase 2 (SRS 24) |
-| FR-094 | P2 | SET | Clearance letter | - | - | TS-047 | deferred | Phase 2 (SRS 24) |
-| FR-095 | P2 | SET | Release tracking | - | - | TS-048 | deferred | Phase 2 (SRS 24) |
-| FR-096 | P2 | SET | Reopening | - | - | TS-048 | deferred | Phase 2 (SRS 24) |
-| FR-097 | P2 | AMD | Reschedule request | - | - | TS-049 | deferred | Phase 2 (SRS 24) |
-| FR-098 | P2 | AMD | Balance snapshot | - | - | TS-049 | deferred | Phase 2 (SRS 24) |
-| FR-099 | P2 | AMD | Comparison | - | - | TS-050 | deferred | Phase 2 (SRS 24) |
-| FR-100 | P2 | AMD | Consent | - | - | TS-050 | deferred | Phase 2 (SRS 24) |
-| FR-101 | P2 | AMD | Atomic replacement | - | - | TS-051 | deferred | Phase 2 (SRS 24) |
-| FR-102 | P2 | AMD | Returned assets | - | - | TS-051 | deferred | Phase 2 (SRS 24) |
-| FR-103 | P2 | AMD | Settlement adjustment | - | - | TS-052 | deferred | Phase 2 (SRS 24) |
-| FR-104 | P2 | AMD | Loss recognition | - | - | TS-052 | deferred | Phase 2 (SRS 24) |
+| FR-080 | P2 | ARR | Pause | /disputes, /assessments/run | /arr/list, /col/list | TS-040: test_ts039_ts040_late_charges_waiver_and_dispute_pause | done | Active dispute creates ChargePause |
+| FR-081 | P2 | COL | Work queue | /cases, /cases/{id}/assign | /col/list | TS-041: test_ts041_ts044_at06_collections_promises_disputes_hardship_reminders | done | Branch-scoped |
+| FR-082 | P2 | COL | Reminder cadence | /messages, /messages/schedule | /col/list | TS-041: test_ts041_ts044_at06_collections_promises_disputes_hardship_reminders | done | Pre-due 3d, due day, overdue |
+| FR-083 | P2 | COL | Contact boundaries | /messages/schedule, /messages/dispatch | /col/list | TS-042: test_ts041_ts044_at06_collections_promises_disputes_hardship_reminders | done | Local hours 08:00-19:00 and 1/day cap (AT-06) |
+| FR-084 | P2 | COL | Privacy | /messages | /col/list | TS-042: test_ts041_ts044_at06_collections_promises_disputes_hardship_reminders | done | Generic private account notice |
+| FR-085 | P2 | COL | Promises | /promises, /promises/{id}/complete | /col/list | TS-043: test_ts041_ts044_at06_collections_promises_disputes_hardship_reminders | done | Does not alter contract due dates |
+| FR-086 | P2 | COL | Disputes | /disputes, /disputes/{id}/resolve | /col/list | TS-043: test_ts041_ts044_at06_collections_promises_disputes_hardship_reminders | done | Cancels queued reminders and pauses fees |
+| FR-087 | P2 | COL | Hardship requests | /hardship-requests, /hardship-requests/{id}/decide | /col/list | TS-044: test_ts041_ts044_at06_collections_promises_disputes_hardship_reminders | done | Voluntary request without editing dues |
+| FR-088 | P2 | COL | Closure | /cases/{id}/close | /col/list | TS-044: test_ts041_ts044_at06_collections_promises_disputes_hardship_reminders | done | Preserves immutable contact log |
+| FR-089 | P2 | SET | Payoff preview | /payoff-quotes | /set/list | TS-045: test_ts045_ts048_early_payoff_rebate_watermark_closure_clearance_release | done | Separate component breakdown |
+| FR-090 | P2 | SET | Unearned charges | /rebates, /rebates/{id}/decide | /set/list | TS-045: test_ts045_ts048_early_payoff_rebate_watermark_closure_clearance_release | done | No double subtraction |
+| FR-091 | P2 | SET | Quote expiry | /payoff-quotes/{id} | /set/list | TS-046: test_ts045_ts048_early_payoff_rebate_watermark_closure_clearance_release | done | Bound to as_of, schedule version, ledger_seq |
+| FR-092 | P2 | SET | Payoff settlement | /payoff-quotes/{id}/settle | /set/list | TS-046: test_ts045_ts048_early_payoff_rebate_watermark_closure_clearance_release | done | Exact verified funds required |
+| FR-093 | P2 | SET | Pending review | /closures, /closures/{id}/confirm | /set/list | TS-047: test_ts045_ts048_early_payoff_rebate_watermark_closure_clearance_release | done | Blocks on open disputes, intents, or unused credits |
+| FR-094 | P2 | SET | Clearance letter | /clearances, /clearances/{id}/pdf | /set/list | TS-047: test_ts045_ts048_early_payoff_rebate_watermark_closure_clearance_release | done | Immutable certificate & bilingual A4 PDF |
+| FR-095 | P2 | SET | Release tracking | /releases, /releases/{id}/acknowledge | /set/list | TS-048: test_ts045_ts048_early_payoff_rebate_watermark_closure_clearance_release | done | Separate controlled action |
+| FR-096 | P2 | SET | Reopening | /closures/{id}/reopen | /set/list | TS-048: test_ts045_ts048_early_payoff_rebate_watermark_closure_clearance_release | done | Approver-only controlled reopening |
+| FR-097 | P2 | AMD | Reschedule request | /amendments | /amd/list | TS-049: test_ts049_ts052_at04_amendments_consent_atomic_returns_and_loss_review | done | Draft changes no posted obligation |
+| FR-098 | P2 | AMD | Balance snapshot | /amendments | /amd/list | TS-049: test_ts049_ts052_at04_amendments_consent_atomic_returns_and_loss_review | done | Excludes previously settled principal |
+| FR-099 | P2 | AMD | Comparison | /amendments | /amd/list | TS-050: test_ts049_ts052_at04_amendments_consent_atomic_returns_and_loss_review | done | Added fee shown separately, never capitalized |
+| FR-100 | P2 | AMD | Consent | /amendments/{id}/approve, /consent | /amd/list | TS-050: test_ts049_ts052_at04_amendments_consent_atomic_returns_and_loss_review | done | Digest-bound; edits invalidate approval |
+| FR-101 | P2 | AMD | Atomic replacement | /amendments/{id}/activate | /amd/list | TS-051: test_ts049_ts052_at04_amendments_consent_atomic_returns_and_loss_review | done | Atomic rollback on failure (AT-04) |
+| FR-102 | P2 | AMD | Returned assets | /returns, /returns/{id}/release-resale | /amd/list | TS-051: test_ts049_ts052_at04_amendments_consent_atomic_returns_and_loss_review | done | Held in RETURNED_REVIEW until reviewed |
+| FR-103 | P2 | AMD | Settlement adjustment | /returns/{id}/value, /apply | /amd/list | TS-052: test_ts049_ts052_at04_amendments_consent_atomic_returns_and_loss_review | done | Customer-visible calculation |
+| FR-104 | P2 | AMD | Loss recognition | /loss-cases, /decide, /record | /amd/list | TS-052: test_ts049_ts052_at04_amendments_consent_atomic_returns_and_loss_review | done | Accounting write-off never issues paid certificate |
 | FR-105 | P1 | FIN | Opening drawer | /shifts, /cash-moves, /bank-batches, /ledger-entries, /portfolio-tie-out, /period-closes | /fin/list, /fin/review | TS-053: test_ts053_ts054_blind_close | done |  |
 | FR-106 | P1 | FIN | Cash custody | /shifts, /cash-moves, /bank-batches, /ledger-entries, /portfolio-tie-out, /period-closes | /fin/list, /fin/review | TS-053: test_ts053_ts054_blind_close | done |  |
 | FR-107 | P1 | FIN | Blind close | /shifts, /cash-moves, /bank-batches, /ledger-entries, /portfolio-tie-out, /period-closes | /fin/list, /fin/review | TS-054: test_ts053_ts054_blind_close | done | The API hides the expected cash too |
@@ -117,22 +117,22 @@ Tests are in `backend/tests`. `test_races` (NFR-006, NFR-007, AT-03) runs only o
 | FR-110 | P1 | FIN | Posting integrity | /shifts, /cash-moves, /bank-batches, /ledger-entries, /portfolio-tie-out, /period-closes | /fin/list, /fin/review | TS-055: test_ts055_bank_shortage_and_balanced_journals | done |  |
 | FR-111 | P1 | FIN | Period close | /shifts, /cash-moves, /bank-batches, /ledger-entries, /portfolio-tie-out, /period-closes | /fin/list, /fin/review | TS-056: test_ts056_tie_out_and_the_signed_day | done | Later corrections are entries on the next open day |
 | FR-112 | P1 | FIN | Portfolio tie-out | /shifts, /cash-moves, /bank-batches, /ledger-entries, /portfolio-tie-out, /period-closes | /fin/list, /fin/review | TS-056: test_ts056_tie_out_and_the_signed_day | done |  |
-| FR-113 | P2 | WEB | Activation | - | - | TS-057 | deferred | Phase 2 (SRS 24) |
-| FR-114 | P2 | WEB | Dashboard | - | - | TS-057 | deferred | Phase 2 (SRS 24) |
-| FR-115 | P2 | WEB | Schedule view | - | - | TS-058 | deferred | Phase 2 (SRS 24) |
-| FR-116 | P2 | WEB | Self-service payment | - | - | TS-058 | deferred | Phase 2 (SRS 24) |
-| FR-117 | P2 | WEB | Statements | - | - | TS-059 | deferred | Phase 2 (SRS 24) |
-| FR-118 | P2 | WEB | Telegram binding | - | - | TS-059 | deferred | Phase 2 (SRS 24) |
-| FR-119 | P2 | WEB | Preferences | - | - | TS-060 | deferred | Phase 2 (SRS 24) |
-| FR-120 | P2 | WEB | Support | - | - | TS-060 | deferred | Phase 2 (SRS 24) |
+| FR-113 | P2 | WEB | Activation | /portal-links/challenge, /portal/activate | /web/list, /portal | TS-057: test_ts057_ts060_customer_portal_and_telegram | done | Single-use enrollment challenge |
+| FR-114 | P2 | WEB | Dashboard | /portal/dashboard | /portal | TS-057: test_ts057_ts060_customer_portal_and_telegram | done | Separate balances, distinct from payoff quote |
+| FR-115 | P2 | WEB | Schedule view | /portal/contracts/{id}/schedule | /portal | TS-058: test_ts057_ts060_customer_portal_and_telegram | done | Original due, effective date, paid, remaining |
+| FR-116 | P2 | WEB | Self-service payment | /portal/contracts/{id}/pay | /portal | TS-058: test_ts057_ts060_customer_portal_and_telegram | done | Strict customer contract isolation |
+| FR-117 | P2 | WEB | Statements | /portal/downloads, /portal/downloads/{token} | /portal | TS-059: test_ts057_ts060_customer_portal_and_telegram | done | Short-lived session-bound PDF download |
+| FR-118 | P2 | WEB | Telegram binding | /portal/telegram/verify | /portal | TS-059: test_ts057_ts060_customer_portal_and_telegram | done | Server-side HMAC-SHA256 initData validation |
+| FR-119 | P2 | WEB | Preferences | /portal/preferences, /portal/telegram/unlink | /portal | TS-060: test_ts057_ts060_customer_portal_and_telegram | done | EN/KM preferences and unlink |
+| FR-120 | P2 | WEB | Support | /portal/requests, /requests/{id}/resolve | /portal, /web/list | TS-060: test_ts057_ts060_customer_portal_and_telegram | done | Trackable ticket ID, read-only ledger |
 | FR-121 | P1 | OPS | Portfolio reporting | /reports, /report-jobs, /audit-logs | /ops/list, /audit-logs | TS-061: test_ts061_reports_run_and_drafts_count_nothing | done |  |
-| FR-122 | P2 | OPS | Collector results | - | - | TS-061 | deferred | Phase 2 (SRS 24), with promises (COL) |
+| FR-122 | P2 | OPS | Collector results | /reports/rpt-17 | /ops/list | TS-061: test_ts061_ts064_at08_collector_results_recovery_and_retention | done | Separates promised, collected, reversed, disputed |
 | FR-123 | P1 | OPS | Export controls | /reports, /report-jobs, /audit-logs | /ops/list, /audit-logs | TS-062: test_ts062_exports_and_history | done | CSV and Excel; downloads check the grant again |
 | FR-124 | P1 | OPS | Audit trail | /reports, /report-jobs, /audit-logs | /ops/list, /audit-logs | TS-062: test_ts062_exports_and_history | done | Database triggers refuse UPDATE and DELETE on history tables |
 | FR-125 | P1 | OPS | Outage behavior | /reports, /report-jobs, /audit-logs | /ops/list, /audit-logs | TS-063: test_ts032_copies_and_unknown_outcomes | done | There is no offline mode: without database or bank nothing is confirmed |
 | FR-126 | P1 | OPS | Continuity reconciliation | /reports, /report-jobs, /audit-logs | /ops/list, /audit-logs | TS-063: test_ts063_paper_receipts_once | done | Posted by the accountant against paper and cash in the safe; not a two-person step |
-| FR-127 | P2 | OPS | Recovery | - | - | TS-064 | deferred | Phase 2 (SRS 24). Until then: restore with ops/restore.ps1, then "Ask the bank" on open KHQR requests; the bank match shows transfers that are missing |
-| FR-128 | P2 | OPS | Retention and exit | - | - | TS-064 | deferred | Phase 2 (SRS 24) |
+| FR-127 | P2 | OPS | Recovery | /recovery-cases, /recovery-cases/{id}/reconcile | /ops/list | TS-064: test_ts061_ts064_at08_collector_results_recovery_and_retention | done | Write lock until missing bank transfers reconciled (AT-08) |
+| FR-128 | P2 | OPS | Retention and exit | /retention-policies, /preservation-holds, /retention/check-exit | /ops/list | TS-064: test_ts061_ts064_at08_collector_results_recovery_and_retention | done | Blocks archival on active holds or unresolved credits |
 
 ## Integrated gates and other requirements
 

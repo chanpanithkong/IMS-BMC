@@ -69,6 +69,9 @@ class Settings(BaseSettings):
     # Switched off only together with the demo accounts of a test system.
     REQUIRE_APPROVAL_MFA: bool = True
 
+    # FR-118: Telegram Mini App Bot Token for server-side HMAC-SHA256 initData validation
+    TELEGRAM_BOT_TOKEN: str = ""
+
 
 @lru_cache
 def get_settings() -> Settings:

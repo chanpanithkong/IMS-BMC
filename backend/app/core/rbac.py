@@ -24,7 +24,11 @@ BUSINESS_MODULES: List[str] = [
     "schedules",     # SCH and the holiday calendar
     "payments",      # PAY (process = reconcile provider events, manual receipts)
     "adjustments",   # ALC credits, refunds and reversals
-    "arrears",       # ARR
+    "arrears",       # ARR (includes late charges, waivers, pauses)
+    "collections",   # COL work queue, contacts, promises, disputes, hardship, reminders
+    "settlements",   # SET early payoff quotes, rebates, closure, clearance, release
+    "amendments",    # AMD rescheduling, returned assets, loss review
+    "portal",        # WEB customer portal enrollments, bot links, support requests
     "drawers",       # FIN shifts and cash movements
     "finance",       # FIN bank match, period close, journal
     # __BUSINESS_MODULES__
@@ -41,9 +45,10 @@ ROLE_DEFINITIONS: Dict[str, Tuple[str, str, str]] = {
     "CREDIT_REVIEWER": ("Credit Reviewer", "អ្នកពិនិត្យឥណទាន", "Reviews customers and applications"),
     "BRANCH_MANAGER": ("Branch Manager", "ប្រធានសាខា", "Issues contracts and authorises delivery"),
     "CASHIER": ("Cashier", "បេឡាករ", "Assigned drawer and receipts"),
-    "COLLECTOR": ("Collector", "អ្នកតាមដានបំណុល", "Overdue agreements of the assigned branch, read only"),
-    "FINANCE_MANAGER": ("Finance Manager", "ប្រធានហិរញ្ញវត្ថុ", "Plans, approvals and period close"),
-    "ACCOUNTANT": ("Accountant", "គណនេយ្យករ", "Reconciles transfers, adjustments and bank deposits"),
+    "COLLECTOR": ("Collector", "អ្នកតាមដានបំណុល", "Overdue agreements, collection work queue, promises and respectful outreach"),
+    "FINANCE_MANAGER": ("Finance Manager", "ប្រធានហិរញ្ញវត្ថុ", "Plans, approvals, payoff closure, loss review and period close"),
+    "ACCOUNTANT": ("Accountant", "គណនេយ្យករ", "Reconciles transfers, adjustments, recoveries and bank deposits"),
+    "CUSTOMER": ("Customer", "អតិថិជន", "Self-service portal access to own agreements, receipts and support"),
 }
 
 DEFAULT_RBAC_MATRIX: Dict[str, Dict[str, str]] = {
@@ -52,41 +57,52 @@ DEFAULT_RBAC_MATRIX: Dict[str, Dict[str, str]] = {
         "dashboard": "V,E", "users": "V,C,U", "roles": "V", "settings": "V,U", "notifications": "V,U", "reports": "V,E",
         "org": "V,C,U,A,J,P", "customers": "V", "products": "V,C,U,A,J,P", "plans": "V,A,J", "quotes": "V",
         "applications": "V,A,J", "contracts": "V,E", "deliveries": "V", "schedules": "V,E", "payments": "V,E",
-        "adjustments": "V,A,J", "arrears": "V,E", "drawers": "V,A", "finance": "V,A,E",
+        "adjustments": "V,A,J", "arrears": "V,A,J,E", "collections": "V,A,J,E", "settlements": "V,A,J,P,E",
+        "amendments": "V,A,J,E", "portal": "V,E", "drawers": "V,A", "finance": "V,A,E",
     },
     "SALES": {
         "dashboard": "V", "notifications": "V,U", "customers": "V,C,U,P", "products": "V,P", "plans": "V",
-        "quotes": "V,C,U,E", "applications": "V,C,U,X", "contracts": "V", "schedules": "V",
+        "quotes": "V,C,U,E", "applications": "V,C,U,X", "contracts": "V", "schedules": "V", "portal": "V,C",
     },
     "INVENTORY": {
         "dashboard": "V", "notifications": "V,U", "products": "V,C,U,P", "contracts": "V", "deliveries": "V,C",
+        "amendments": "V,C,U",
     },
     "CREDIT_REVIEWER": {
         "dashboard": "V", "notifications": "V,U", "customers": "V,A,J,P", "products": "V", "plans": "V", "quotes": "V",
-        "applications": "V,A,J", "contracts": "V", "schedules": "V", "arrears": "V",
+        "applications": "V,A,J", "contracts": "V", "schedules": "V", "arrears": "V,A,J",
+        "collections": "V,A,J", "amendments": "V,C,U,A,J,P",
     },
     "BRANCH_MANAGER": {
         "dashboard": "V", "notifications": "V,U", "reports": "V,E", "org": "V", "customers": "V,C,U,A,J,P",
         "products": "V,P", "plans": "V", "quotes": "V,C,U,E", "applications": "V", "contracts": "V,C,P,X,E",
-        "deliveries": "V,C,P", "schedules": "V,E", "payments": "V,E", "adjustments": "V,C", "arrears": "V,E", "drawers": "V,A",
+        "deliveries": "V,C,P", "schedules": "V,E", "payments": "V,E", "adjustments": "V,C",
+        "arrears": "V,C,E", "collections": "V,C,U,A,J,P,E", "settlements": "V,C,P,E", "amendments": "V,C,U,P",
+        "portal": "V,C,U,P", "drawers": "V,A",
     },
     "CASHIER": {
         "dashboard": "V", "notifications": "V,U", "customers": "V", "contracts": "V", "schedules": "V",
-        "payments": "V,C,E", "adjustments": "V,C", "drawers": "V,C,P",
+        "payments": "V,C,E", "adjustments": "V,C", "settlements": "V,C,P", "drawers": "V,C,P",
     },
     "COLLECTOR": {
-        "dashboard": "V", "notifications": "V,U", "customers": "V", "contracts": "V", "schedules": "V", "payments": "V", "arrears": "V",
+        "dashboard": "V", "notifications": "V,U", "customers": "V", "contracts": "V", "schedules": "V",
+        "payments": "V", "arrears": "V,C", "collections": "V,C,U,P", "amendments": "V,C", "portal": "V,U",
     },
     "FINANCE_MANAGER": {
         "dashboard": "V,E", "notifications": "V,U", "reports": "V,E", "org": "V,A,J", "customers": "V",
         "products": "V,C,U,A,J", "plans": "V,C,U,A,J", "quotes": "V", "applications": "V,A,J", "contracts": "V,E",
-        "schedules": "V,C,U,A,E", "payments": "V,E", "adjustments": "V,C,A,J", "arrears": "V,E,P", "drawers": "V,A",
-        "finance": "V,C,A,P,E",
+        "schedules": "V,C,U,A,E", "payments": "V,E", "adjustments": "V,C,A,J", "arrears": "V,C,U,A,J,P,E",
+        "collections": "V,A,J,E", "settlements": "V,C,U,A,J,P,E", "amendments": "V,C,U,A,J,P,E",
+        "portal": "V,U,P", "drawers": "V,A", "finance": "V,C,A,P,E",
     },
     "ACCOUNTANT": {
         "dashboard": "V", "notifications": "V,U", "reports": "V,E", "org": "V,C", "customers": "V", "contracts": "V,E",
-        "schedules": "V,E", "payments": "V,P,E", "adjustments": "V,C,P", "arrears": "V,E,P", "drawers": "V,A",
-        "finance": "V,C,P,E",
+        "schedules": "V,E", "payments": "V,P,E", "adjustments": "V,C,P", "arrears": "V,C,E,P",
+        "collections": "V,E", "settlements": "V,C,P,E", "amendments": "V,C,P,E", "portal": "V,U",
+        "drawers": "V,A", "finance": "V,C,P,E",
+    },
+    "CUSTOMER": {
+        "portal": "V,C,U",
     },
 }
 

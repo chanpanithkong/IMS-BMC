@@ -3,7 +3,10 @@ from sqlalchemy import DDL, event
 
 from app.core.database import Base
 
-APPEND_ONLY = ("audit_logs", "decisions", "allocations", "ledger_entries", "journal_headers", "signatures", "period_closes", "consent_history")
+APPEND_ONLY = (
+    "audit_logs", "decisions", "allocations", "ledger_entries", "journal_headers",
+    "signatures", "period_closes", "consent_history", "clearance_certificates", "contacts_log",
+)
 
 _PG_FUNCTION = DDL("""
 CREATE OR REPLACE FUNCTION refuse_change() RETURNS trigger LANGUAGE plpgsql AS $$
